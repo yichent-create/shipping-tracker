@@ -28,7 +28,7 @@ carriers:
 
 # 查询靠泊/挂靠船舶的港口 (UN/LOCODE)
 ports: [CNSHA, CNNGB, CNYTN, CNSHK, CNTAO, CNTXG, CNXMN]
-port_days: 14
+port_days: 7
 
 # 点到点航线 [起运港, 目的港]
 lanes:

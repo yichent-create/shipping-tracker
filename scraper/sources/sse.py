@@ -13,6 +13,21 @@ from common import get, to_float
 BASE = "https://www.sse.net.cn/index/singleIndex?indexType="
 
 DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
+PERIOD_RE = re.compile(r"(\d{4}-\d{2}(?:-\d{2})?)")  # 准班率为月度：2026-11
+
+
+class NoValues(ValueError):
+    """页面能打开但解析不出任何数值。"""
+
+
+def table_titles(html: str) -> list[str]:
+    """每个 table.lb1 之前最近的 div.title2 标题（数据期常写在这里）。"""
+    soup = BeautifulSoup(html, "html.parser")
+    out = []
+    for t in soup.select("table.lb1"):
+        prev = t.find_previous("div", class_="title2")
+        out.append(re.sub(r"\s+", " ", prev.get_text(" ")).strip() if prev else "")
+    return out
 
 
 def parse_tables(html: str) -> list[list[list[str]]]:
@@ -29,9 +44,11 @@ def parse_tables(html: str) -> list[list[list[str]]]:
     return tables
 
 
-def extract_series(tables: list[list[list[str]]]):
-    """Find '本期<date>' header column; return (period_date, {row_name: value}, prev_date)."""
-    for rows in tables:
+def extract_series(tables: list[list[list[str]]], titles: list[str] | None = None):
+    """找到 '本期' 列，返回 (数据期, {行名: 本期值}, 上期日期, {行名: 上期值})。
+    数据期优先取表头里的日期，否则取表格上方标题里的日期；都没有则跳过该表。"""
+    titles = titles or []
+    for ti, rows in enumerate(tables):
         header = rows[0]
         cur_idx = next((i for i, c in enumerate(header) if "本期" in c), None)
         if cur_idx is None:  # 例如 CDFI 表头为 "指数/运价 2026-12-18"
@@ -39,6 +56,8 @@ def extract_series(tables: list[list[list[str]]]):
         if cur_idx is None:
             continue
         m = DATE_RE.search(header[cur_idx])
+        if not m and ti < len(titles):
+            m = PERIOD_RE.search(titles[ti])
         if not m:
             continue
         period = m.group(1)
@@ -68,9 +87,11 @@ def fetch_index(s, code: str) -> dict:
     r = get(s, BASE + code)
     r.encoding = r.apparent_encoding or "utf-8"
     tables = parse_tables(r.text)
-    period, values, prev_date, prev_values = extract_series(tables)
     if not tables:
-        raise ValueError("页面中未找到数据表")
+        raise NoValues("页面中未找到数据表")
+    period, values, prev_date, prev_values = extract_series(tables, table_titles(r.text))
+    if not values or not period:
+        raise NoValues("页面能打开，但未解析出带数据期的数值（可能需要登录或页面改版）")
     return {
         "code": code,
         "url": BASE + code,

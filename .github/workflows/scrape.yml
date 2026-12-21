@@ -18,7 +18,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: scrape
+  # 定时/手动/主分支任务共用一个组（串行写数据）；PR 试抓取按分支单独分组，不会挤掉定时任务
+  group: ${{ github.event_name == 'pull_request' && format('scrape-pr-{0}', github.ref) || 'scrape-main' }}
   cancel-in-progress: false
 
 jobs:
@@ -67,8 +68,18 @@ jobs:
           git add docs/data
           if git diff --cached --quiet; then
             echo "数据无变化，不提交"
-          else
-            git commit -m "data: $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
-            git pull --rebase -X ours origin main || true
-            git push
+            exit 0
           fi
+          git commit -m "data: $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
+          # 远端若有新提交则变基后推送。rebase 时 -X theirs 指"正在重放的本次提交"，
+          # 即冲突时以本次刚抓到的数据为准。失败先 abort 再重试，3 次仍失败则任务失败。
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "第 $i 次推送失败，10 秒后重试"
+            sleep 10
+          done
+          echo "推送失败 3 次" >&2
+          exit 1

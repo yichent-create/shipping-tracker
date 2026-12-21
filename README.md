@@ -10,8 +10,8 @@
 | 散货与油运 CBFI / CDFI / CTFI / FDI | 上海航运交易所 | 每 3 小时检查 |
 | 班轮准班率 GCSPI | 上海航运交易所 | 每 3 小时检查（官方每月发布） |
 | Drewry 世界集装箱指数 WCI（综合 + 主要航线） | [Drewry](https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry) | 每 3 小时检查（官方每周四发布） |
-| 港口挂靠船舶、航次、**靠泊码头**、预计/实际到离港时间 | 船公司官方 DCSA 船期接口（需免费 API Key） | 每小时 |
-| 点到点航线船期（开航、抵达、航程、中转） | 同上 | 每小时 |
+| 港口挂靠船舶、航次、**靠泊码头**、预计/实际到离港时间（未来 7 天） | 船公司官方 DCSA 船期接口（需免费 API Key） | 每 3 小时 |
+| 点到点航线船期（开航、抵达、航程、中转） | 同上 | 每 3 小时 |
 | 全球集装箱码头目录（约 1,200 个码头，含运营商、坐标、官网） | [SMDG 码头代码表](https://github.com/smdg-org/Terminal-Code-List) | 每天 |
 | 行业动态（集运、船公司、港口、散货油气） | [国际船舶网](https://www.eworldship.com/shipping) 航运频道（国内可直接打开） | 每小时 |
 

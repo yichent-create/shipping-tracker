@@ -63,3 +63,42 @@ def test_news_eworldship():
     assert [i["time"] for i in items] == ["2026-12-19", "2026-12-18"]
     assert items[0]["link"] == "https://www.eworldship.com/html/2026/port_1219/230010.html"
     assert items[0]["topic"] == "港口与码头" and items[1]["topic"] == "集运与船公司"
+
+
+def _series(name):
+    html = (FX / name).read_text(encoding="utf-8")
+    return sse.extract_series(sse.parse_tables(html), sse.table_titles(html))
+
+
+def test_sse_ctfi_period_from_title():
+    period, values, _, _ = _series("sse_ctfi.html")
+    assert period == "2026-12-18"
+    assert values["综合指数"] == 8756.51
+    assert values["中东湾拉斯坦努拉—中国宁波(CT1) ME Gulf Ras Tannura to China Ningbo(CT1)"] == 11542.23
+    assert len(values) == 2  # rowspan 子行（WS 等）不混入
+
+
+def test_sse_gcspi_monthly_period():
+    period, values, _, _ = _series("sse_gcspi.html")
+    assert period == "2026-11"
+    assert values == {"综合准班率指数(%)": 27.27, "到离港服务准班率指数(%)": 24.42, "收发货服务准班率指数(%)": 30.12}
+
+
+def test_sse_no_values_raises(monkeypatch):
+    import pytest
+
+    class R:
+        text = '<table class="lb1"><tr><td>班轮公司</td><td>本期</td></tr><tr><td>本期</td><td>与上期比涨跌</td></tr></table>'
+        apparent_encoding = "utf-8"
+        encoding = "utf-8"
+
+    monkeypatch.setattr(sse, "get", lambda s, url: R())
+    with pytest.raises(sse.NoValues):
+        sse.fetch_index(None, "gcspi_ca")
+
+
+def test_drewry_no_date_raises():
+    import pytest
+    html = (FX / "drewry.html").read_text(encoding="utf-8").replace(" - 17 Dec", "")
+    with pytest.raises(ValueError):
+        drewry.parse(html)

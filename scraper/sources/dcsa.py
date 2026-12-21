@@ -93,7 +93,7 @@ def parse_p2p(payload, carrier: str, pol: str, pod: str) -> list[dict]:
             "pol": pol, "pod": pod,
             "departure": dep.get("dateTime"),
             "arrival": arr.get("dateTime"),
-            "transit_days": route.get("transitTime"),
+            "transit_days": route.get("transitTime"),  # DCSA CS v1: transitTime 单位为天
             "transshipments": max(0, len([l for l in legs if (l.get("transport") or {}).get("modeOfTransport") == "VESSEL"]) - 1),
             "vessels": vessels,
             "service": svc,

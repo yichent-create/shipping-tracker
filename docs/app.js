@@ -30,13 +30,22 @@
   }
 
   /* 来源 + 抓取时间 + 是否过期 */
+  // 数据期过旧提示：周更指数超过 10 天、月度准班率超过 75 天
+  function periodStale(period) {
+    if (!period) return '';
+    const monthly = /^\d{4}-\d{2}$/.test(period);
+    const d = new Date((monthly ? period + '-01' : period) + 'T00:00:00+08:00');
+    const days = (Date.now() - d.getTime()) / 86400000;
+    const limit = monthly ? 75 : 10;
+    return days > limit ? ` <span style="color:#c98a00">● 数据期已超过 ${Math.floor(days)} 天，来源可能停更</span>` : '';
+  }
   function srcLine(statusKey, url, label, period) {
     const st = (DATA.status || {})[statusKey] || {};
     let state;
     if (st.ok) state = `<span class="ok">● 正常</span> 数据更新于 ${esc(st.time)}`;
     else if (st.time) state = `<span class="bad">● 过期</span> 最近一次抓取失败（${esc(st.time)}），显示的是 ${esc(st.last_ok || '更早')} 的数据`;
     else state = '<span class="muted">尚未抓取</span>';
-    return `<div class="muted" style="margin:-4px 0 10px">来源：<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>${period ? ' · 数据期：' + esc(period) : ''} · ${state}</div>`;
+    return `<div class="muted" style="margin:-4px 0 10px">来源：<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>${period ? ' · 数据期：' + esc(period) : ''} · ${state}${statusKey.startsWith('sse') || statusKey === 'drewry' ? periodStale(period) : ''}</div>`;
   }
 
   function lineChart(el, seriesMap, names, opts = {}) {
@@ -188,7 +197,7 @@
     $('#sch-q').oninput = drawCalls;
     drawCalls();
     $('#sch-routes').innerHTML = routes.length
-      ? `<div class="tablebox"><table><thead><tr><th>船公司</th><th>起运港</th><th>目的港</th><th>开航</th><th>抵达</th><th class="n">航程(天)</th><th class="n">中转</th><th>船名</th><th>航线</th></tr></thead><tbody>${routes.map((r) => `<tr><td>${esc(r.carrier)}</td><td>${esc(pn(r.pol))}</td><td>${esc(pn(r.pod))}</td><td>${dt(r.departure)}</td><td>${dt(r.arrival)}</td><td class="n">${r.transit_days != null ? Math.round(r.transit_days / (r.transit_days > 100 ? 1440 : 1)) : '—'}</td><td class="n">${r.transshipments === 0 ? '直达' : esc(r.transshipments)}</td><td>${esc((r.vessels || []).join(' → '))}</td><td>${esc(r.service || '—')}</td></tr>`).join('')}</tbody></table></div>`
+      ? `<div class="tablebox"><table><thead><tr><th>船公司</th><th>起运港</th><th>目的港</th><th>开航</th><th>抵达</th><th class="n">航程(天)</th><th class="n">中转</th><th>船名</th><th>航线</th></tr></thead><tbody>${routes.map((r) => `<tr><td>${esc(r.carrier)}</td><td>${esc(pn(r.pol))}</td><td>${esc(pn(r.pod))}</td><td>${dt(r.departure)}</td><td>${dt(r.arrival)}</td><td class="n">${r.transit_days != null ? esc(r.transit_days) : '—'}</td><td class="n">${r.transshipments === 0 ? '直达' : esc(r.transshipments)}</td><td>${esc((r.vessels || []).join(' → '))}</td><td>${esc(r.service || '—')}</td></tr>`).join('')}</tbody></table></div>`
       : '<div class="empty">暂无数据</div>';
   }
 

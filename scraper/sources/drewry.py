@@ -54,10 +54,12 @@ def parse(html: str) -> dict:
 
     if composite is None:
         raise ValueError("未能从页面解析出 WCI 综合指数")
+    if period is None:
+        raise ValueError(f"未能从页面标题解析出数据期：{title!r}")
     return {
         "url": URL,
         "title": title,
-        "period": period or now_cst().strftime("%Y-%m-%d"),
+        "period": period,
         "composite": composite,
         "routes": routes,
         "commentary": paras[:6],

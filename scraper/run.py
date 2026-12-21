@@ -18,7 +18,7 @@ from sources import dcsa, drewry, news, sse, terminals  # noqa: E402
 CONFIG = yaml.safe_load((Path(__file__).parent / "config.yaml").read_text(encoding="utf-8"))
 
 # 各数据源最短抓取间隔（小时）。定时任务每小时运行，周更指数不必每次都请求。
-INTERVAL = {"sse": 3, "drewry": 3, "terminals": 24, "schedule": 1, "news": 1}
+INTERVAL = {"sse": 3, "drewry": 3, "terminals": 24, "schedule": 3, "news": 1}
 
 
 STATE_PATH = Path(__file__).resolve().parent.parent / ".state" / "checked.json"  # 不提交，由 Actions 缓存保存
@@ -107,7 +107,7 @@ def main(only: set[str] | None = None) -> int:
     sched = latest.setdefault("schedules", {})
     for c in CONFIG["carriers"]:
         def job_c(c=c):
-            res = dcsa.fetch_carrier(s, c, CONFIG["ports"], CONFIG["lanes"], tmap, CONFIG.get("port_days", 14))
+            res = dcsa.fetch_carrier(s, c, CONFIG["ports"], CONFIG["lanes"], tmap, CONFIG.get("port_days", 7))
             if res is None:
                 sched[c["name"]] = {"configured": False}
                 return
@@ -121,7 +121,7 @@ def main(only: set[str] | None = None) -> int:
         latest["news"] = news.fetch(s, CONFIG["news"])
     run("news", job_news)
 
-    latest["config"] = {"ports": CONFIG["ports"], "lanes": CONFIG["lanes"], "port_days": CONFIG.get("port_days", 14),
+    latest["config"] = {"ports": CONFIG["ports"], "lanes": CONFIG["lanes"], "port_days": CONFIG.get("port_days", 7),
                         "carriers": [c["name"] for c in CONFIG["carriers"]]}
     if _snap(latest) != before_all or "updated_at" not in latest:
         latest["updated_at"] = now_iso()

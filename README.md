@@ -41,6 +41,29 @@ python -m http.server -d docs 8000 # 浏览 http://localhost:8000
 
 API Key **只存放在 GitHub Secrets**，不会出现在代码、日志或网页里。其他支持 DCSA 标准的船公司（赫伯罗特、MSC 等）可在 `scraper/config.yaml` 的 `carriers` 中按同样格式添加。要查询的港口、航线也在 `config.yaml` 中修改。
 
+## 备用定时触发（cron-job.org）
+
+GitHub 自带的定时任务（`schedule`）在新仓库上可能延迟数小时甚至不触发，因此另设一路外部触发：cron-job.org 每小时第 17 分钟调用 `workflow_dispatch`。
+
+1. **生成细粒度令牌**（由仓库所有者本人操作）：GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token。
+   - Expiration：90 天
+   - Repository access：Only select repositories → 只选 `shipping-tracker`
+   - Repository permissions：只开 **Actions: Read and write**（Metadata 只读为自动附带）
+   - 不要使用经典令牌（classic PAT）。
+2. **cron-job.org 任务**：
+   - `POST https://api.github.com/repos/yichent-create/shipping-tracker/actions/workflows/scrape.yml/dispatches`
+   - 请求头：`Authorization: Bearer <令牌>`、`Accept: application/vnd.github+json`、`X-GitHub-Api-Version: 2022-11-28`
+   - 请求体：`{"ref":"main"}`；成功返回 `204`
+   - 打开失败邮件通知。
+3. **续期**：到期前 GitHub 会发邮件提醒；过期后 cron-job.org 会收到 `401` 并发失败邮件。在同一令牌页面点 Regenerate，把新令牌替换到 cron-job.org 的 `Authorization` 头即可。
+4. **风险**：令牌保存在第三方。泄露后只能触发、取消、重跑本仓库的 Actions，不能改代码，也读不到 Secrets。发现异常时在 GitHub 上撤销令牌。令牌不得写入仓库、日志或聊天记录。
+5. **与原生定时同时运行没有副作用**：
+   - 两路触发共用 `scrape-main` 并发组（`cancel-in-progress: false`），按顺序依次执行。
+   - 各数据源的抓取间隔记录在 `.state` 缓存中，后一次运行会跳过未到间隔的来源。
+   - 数据没有变化时不提交。
+   - 手动触发时 `force` 默认为 false。
+   - 原生定时稳定运行后，可以停用 cron-job.org 任务。
+
 ## 国内访问
 
 - 正式地址：GitHub Pages https://yichent-create.github.io/shipping-tracker/ 。2026-12-21 用 boce 测试国内 92 个节点，86 个能打开（约 93%），平均 1.4 秒；个别电信节点打不开，联通和东北偏慢。

@@ -20,7 +20,7 @@
 ## 运行方式
 
 - `.github/workflows/scrape.yml`：GitHub Actions 每小时运行一次 `scraper/run.py`，把结果写入 `docs/data/`，**数据有变化才提交**。
-- `docs/`：网页本体（`index.html` + `app.js` + `style.css`），由 GitHub Pages 发布。图表库 ECharts 放在 `docs/vendor/`，**页面没有任何外部 CDN、字体或 Google 资源**，国内打开不会卡在外部资源上。
+- `docs/`：网页本体（`index.html` + `app.js` + `style.css`），由 GitHub Pages 发布。图表库 ECharts 精简版（仅折线图和柱状图，约 190KB gzip）放在 `docs/vendor/`，用 `tools/echarts/build.sh` 重新生成，**页面没有任何外部 CDN、字体或 Google 资源**，国内打开不会卡在外部资源上。
 - 每个数据源单独处理异常，一个失败不影响其他；请求有超时（40 秒）和重试（3 次）。
 
 本地运行：

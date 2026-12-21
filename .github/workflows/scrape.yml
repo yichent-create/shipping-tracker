@@ -43,9 +43,37 @@ jobs:
       - name: 解析器测试
         run: python -m pytest -q tests
       - name: 抓取
+        if: github.event_name != 'pull_request'
         env:
           MAERSK_CONSUMER_KEY: ${{ secrets.MAERSK_CONSUMER_KEY }}
-        run: python scraper/run.py ${{ ((github.event_name == 'workflow_dispatch' && inputs.force) || github.event_name == 'pull_request') && '--force' || '' }}
+        run: python scraper/run.py ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && '--force' || '' }}
+      # PR 只试抓本次改动过的来源，避免每次推送都把所有网站抓一遍被限流（如 Drewry 429）。
+      # 改了公共代码（common.py / run.py / config.yaml）时，只试抓 GitHub 上的码头表，验证流程能跑通。
+      - name: 试抓取（仅本 PR 改动的来源）
+        if: github.event_name == 'pull_request'
+        env:
+          MAERSK_CONSUMER_KEY: ${{ secrets.MAERSK_CONSUMER_KEY }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch -q --depth=1 origin "$BASE_SHA"
+          changed=$(git diff --name-only "$BASE_SHA" HEAD)
+          echo "$changed"
+          src=""
+          for f in $changed; do
+            case "$f" in
+              scraper/sources/sse.py) src="$src sse" ;;
+              scraper/sources/drewry.py) src="$src drewry" ;;
+              scraper/sources/sino.py|scraper/data/country_zh.json) src="$src sino" ;;
+              scraper/sources/terminals.py) src="$src terminals" ;;
+              scraper/sources/dcsa.py) src="$src schedule" ;;
+              scraper/sources/news.py) src="$src news" ;;
+              scraper/common.py|scraper/run.py|scraper/config.yaml) src="$src terminals" ;;
+            esac
+          done
+          src=$(echo $src | tr ' ' '\n' | sort -u | tr '\n' ' ')
+          if [ -z "$src" ]; then echo "本 PR 未改动抓取来源，跳过试抓"; exit 0; fi
+          echo "试抓：$src"
+          python scraper/run.py $src
       - name: 试抓取结果摘要
         if: github.event_name == 'pull_request'
         run: |

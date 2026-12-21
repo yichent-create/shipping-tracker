@@ -53,7 +53,7 @@ def parse(html: str) -> dict:
         period = d.strftime("%Y-%m-%d")
 
     if composite is None:
-        raise ValueError("未能从页面解析出 WCI 综合指数")
+        raise ValueError(f"未能从页面解析出 WCI 综合指数（页面标题：{title!r}，匹配段落 {len(paras)} 个，长度 {len(html)}）")
     if period is None:
         raise ValueError(f"未能从页面标题解析出数据期：{title!r}")
     return {
@@ -68,6 +68,8 @@ def parse(html: str) -> dict:
 
 def fetch(s) -> dict:
     r = get(s, URL)
+    if r.status_code != 200:
+        raise ValueError(f"HTTP {r.status_code}（最终地址 {r.url}）")
     return parse(r.text)
 
 

@@ -11,7 +11,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["scraper/**", ".github/workflows/scrape.yml"]
+    paths: ["scraper/**", "docs/**", "!docs/data/**", ".github/workflows/scrape.yml"]
   pull_request:   # PR 中只做测试和试抓取，不提交数据
 
 permissions:
@@ -83,3 +83,11 @@ jobs:
           done
           echo "推送失败 3 次" >&2
           exit 1
+      - name: 同步到香港镜像（阿里云 OSS，未配置则跳过）
+        if: github.event_name != 'pull_request'
+        env:
+          ALIYUN_OSS_AK_ID: ${{ secrets.ALIYUN_OSS_AK_ID }}
+          ALIYUN_OSS_AK_SECRET: ${{ secrets.ALIYUN_OSS_AK_SECRET }}
+          ALIYUN_OSS_BUCKET: ${{ secrets.ALIYUN_OSS_BUCKET }}
+          ALIYUN_OSS_ENDPOINT: ${{ secrets.ALIYUN_OSS_ENDPOINT }}
+        run: python scraper/deploy_oss.py

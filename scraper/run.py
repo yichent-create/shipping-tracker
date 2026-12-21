@@ -24,8 +24,8 @@ INTERVAL = {"sse": 3, "drewry": 3, "terminals": 24, "schedule": 1, "news": 1}
 STATE_PATH = Path(__file__).resolve().parent.parent / ".state" / "checked.json"  # 不提交，由 Actions 缓存保存
 
 
-def _due(checked: dict, name: str, force: bool) -> bool:
-    if force or name not in checked:
+def _due(checked: dict, status: dict, name: str, force: bool) -> bool:
+    if force or name not in checked or name not in status:  # 本地无数据时总是抓取
         return True
     hours = INTERVAL.get(name.split(":")[0], 1)
     try:
@@ -53,7 +53,7 @@ def main(only: set[str] | None = None) -> int:
         nonlocal ok_count
         if only and name not in only:
             return
-        if not _due(checked, name, bool(only) or FORCE):
+        if not _due(checked, status, name, bool(only) or FORCE):
             print(f"[SKIP] {name}（未到抓取间隔）")
             return
         checked[name] = now_iso()

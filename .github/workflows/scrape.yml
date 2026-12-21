@@ -44,7 +44,7 @@ jobs:
       - name: 抓取
         env:
           MAERSK_CONSUMER_KEY: ${{ secrets.MAERSK_CONSUMER_KEY }}
-        run: python scraper/run.py ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && '--force' || '' }}
+        run: python scraper/run.py ${{ ((github.event_name == 'workflow_dispatch' && inputs.force) || github.event_name == 'pull_request') && '--force' || '' }}
       - name: 试抓取结果摘要
         if: github.event_name == 'pull_request'
         run: |

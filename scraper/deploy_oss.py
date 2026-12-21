@@ -5,6 +5,9 @@
   ALIYUN_OSS_BUCKET                        存储空间名
   ALIYUN_OSS_ENDPOINT                      例如 https://oss-cn-hongkong.aliyuncs.com
 未配置时直接跳过。
+
+注意：同步会删除存储空间中所有不在 docs/ 里的文件，该存储空间只能用于本镜像；
+OSS 访问日志不要投递到同一个存储空间。
 """
 from __future__ import annotations
 
@@ -67,8 +70,8 @@ def main() -> int:
         bucket.put_object(key, data, headers={"Content-Type": content_type(p), "Cache-Control": cache_control(key)})
         uploaded += 1
     stale = [k for k in remote if k not in local]
-    if stale:
-        bucket.batch_delete_objects(stale[:1000])
+    for i in range(0, len(stale), 1000):  # 接口每次最多删除 1000 个
+        bucket.batch_delete_objects(stale[i:i + 1000])
     print(f"镜像同步完成：上传 {uploaded} 个，删除 {len(stale)} 个，共 {len(local)} 个文件")
     return 0
 

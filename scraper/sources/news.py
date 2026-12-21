@@ -1,4 +1,6 @@
-"""航运行业新闻：Google News RSS（在 GitHub 服务器上抓取，生成到网站数据里，国内访问网站不受影响）。"""
+"""航运行业新闻：Google News RSS（在 GitHub 服务器上抓取，生成到网站数据里）。
+
+Google 新闻链接在国内打不开，网页上标题默认链接到百度搜索该标题，另附原文链接。"""
 from __future__ import annotations
 
 import re
@@ -8,11 +10,6 @@ from urllib.parse import quote
 from bs4 import BeautifulSoup
 
 from common import CST, get
-
-
-def _bing(q: str, lang: str) -> str:
-    mkt = "zh-CN" if lang == "zh" else "en-US"
-    return f"https://www.bing.com/news/search?q={quote(q)}&format=rss&mkt={mkt}"
 
 
 def _rss(q: str, lang: str) -> str:
@@ -42,15 +39,7 @@ def parse(xml: str, topic: str) -> list[dict]:
 def fetch(s, topics: list[dict], per_topic: int = 15) -> list[dict]:
     items, seen = [], set()
     for t in topics:
-        # 优先 Bing（链接在国内可打开），失败再用 Google News
-        found = []
-        for url in (_bing(t["query"], t.get("lang", "zh")), _rss(t["query"], t.get("lang", "zh"))):
-            try:
-                found = parse(get(s, url, retries=2).text, t["name"])
-            except Exception:  # noqa: BLE001
-                found = []
-            if found:
-                break
+        found = parse(get(s, _rss(t["query"], t.get("lang", "zh"))).text, t["name"])
         for n in found[:per_topic]:
             key = re.sub(r"\W", "", n["title"])[:40]
             if key in seen:

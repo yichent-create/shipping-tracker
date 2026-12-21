@@ -120,7 +120,7 @@
         series: [{ type: 'bar', data: pct.map((v) => ({ value: v, itemStyle: { color: v >= 0 ? '#d63b3b' : '#1a9b5b' } })), label: { show: true, position: 'right', formatter: '{c}%' } }],
       });
     }
-    $('#ov-news').innerHTML = newsHtml((DATA.news || []).slice(0, 8)) + srcLine('news', 'https://www.bing.com/news', '新闻聚合');
+    $('#ov-news').innerHTML = newsHtml((DATA.news || []).slice(0, 8)) + srcLine('news', 'https://news.google.com/', 'Google 新闻聚合');
   }
 
   /* ---------- 指数分组页 ---------- */
@@ -212,7 +212,9 @@
   /* ---------- 新闻 ---------- */
   function newsHtml(list) {
     if (!list.length) return '<div class="empty">暂无数据</div>';
-    return list.map((n) => `<div class="news-item"><span class="tag">${esc(n.topic)}</span><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a><div class="m">${esc(n.source)} · ${esc(n.time)}</div></div>`).join('');
+    // 标题链接到百度搜索（国内可打开）；"原文"为 Google 新闻跳转链接（国内可能打不开）
+    const bd = (n) => 'https://www.baidu.com/s?wd=' + encodeURIComponent(n.title + ' ' + (n.source || ''));
+    return list.map((n) => `<div class="news-item"><span class="tag">${esc(n.topic)}</span><a href="${esc(bd(n))}" target="_blank" rel="noopener">${esc(n.title)}</a><div class="m">${esc(n.source)} · ${esc(n.time)} · <a class="muted" href="${esc(n.link)}" target="_blank" rel="noopener">原文</a></div></div>`).join('');
   }
   function renderNews() {
     const all = DATA.news || [];
@@ -220,7 +222,7 @@
     let cur = '全部';
     const draw = () => {
       $('#news-filter').innerHTML = topics.map((t) => `<button class="chip ${t === cur ? 'on' : ''}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
-      $('#news-list').innerHTML = srcLine('news', 'https://www.bing.com/news', '新闻聚合') + newsHtml(all.filter((n) => cur === '全部' || n.topic === cur));
+      $('#news-list').innerHTML = srcLine('news', 'https://news.google.com/', 'Google 新闻聚合') + newsHtml(all.filter((n) => cur === '全部' || n.topic === cur));
       $('#news-filter').querySelectorAll('.chip').forEach((b) => (b.onclick = () => { cur = b.dataset.t; draw(); }));
     };
     draw();
@@ -228,7 +230,7 @@
 
   function renderStatus() {
     const st = DATA.status || {};
-    $('#status-table').innerHTML = `<table class="plain"><tr><th>数据项</th><th>状态</th><th>时间</th><th>说明</th></tr>${Object.entries(st).sort().map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.ok ? '<span class="ok">正常</span>' : '<span class="bad">失败</span>'}</td><td>${esc(v.time)}</td><td class="muted">${esc(v.error || '')}</td></tr>`).join('')}</table>`;
+    $('#status-table').innerHTML = `<table class="plain"><tr><th>数据项</th><th>状态</th><th>时间</th><th>说明</th></tr>${Object.entries(st).sort().map(([k, v]) => `<tr><td>${esc(k)}</td><td>${k.startsWith('schedule:') && !((DATA.schedules || {})[k.slice(9)] || {}).configured ? '<span class="muted">未配置 API Key</span>' : v.ok ? '<span class="ok">正常</span>' : '<span class="bad">失败</span>'}</td><td>${esc(v.time)}</td><td class="muted">${esc(v.error || '')}</td></tr>`).join('')}</table>`;
   }
 
   /* ---------- 路由 ---------- */

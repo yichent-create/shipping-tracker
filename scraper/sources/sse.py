@@ -34,6 +34,8 @@ def extract_series(tables: list[list[list[str]]]):
     for rows in tables:
         header = rows[0]
         cur_idx = next((i for i, c in enumerate(header) if "本期" in c), None)
+        if cur_idx is None:  # 例如 CDFI 表头为 "指数/运价 2026-12-18"
+            cur_idx = next((i for i, c in enumerate(header) if DATE_RE.search(c) and "上期" not in c), None)
         if cur_idx is None:
             continue
         m = DATE_RE.search(header[cur_idx])

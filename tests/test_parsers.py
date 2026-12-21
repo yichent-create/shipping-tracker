@@ -48,3 +48,10 @@ def test_terminals_csv():
                 "CNXXX,,OLD,OLD TERMINAL,X,,,,,,2000-01-01,2010-01-01,,,\n")
     t = terminals.parse(csv_text)
     assert [x["code"] for x in t] == ["YICT"]
+
+
+def test_sse_date_only_header():
+    html = ('<table class="lb1"><tr><td>航线</td><td>单位</td><td>指数/运价 2026-12-18</td><td>与上期比涨跌</td></tr>'
+            '<tr><td>综合指数</td><td>点</td><td>1627.42</td><td>1.12</td></tr></table>')
+    period, values, _, _ = sse.extract_series(sse.parse_tables(html))
+    assert period == "2026-12-18" and values == {"综合指数": 1627.42}

@@ -1,0 +1,50 @@
+"""用保存的页面样本测试解析器（不联网）。"""
+import json
+from pathlib import Path
+
+from sources import dcsa, drewry, sse, terminals
+
+FX = Path(__file__).parent / "fixtures"
+
+
+def test_sse_ccfi():
+    tables = sse.parse_tables((FX / "sse_ccfi.html").read_text(encoding="utf-8"))
+    period, values, prev, prev_values = sse.extract_series(tables)
+    assert period == "2026-12-18" and prev == "2026-12-11"
+    assert values["中国出口集装箱运价综合指数"] == 1889.10
+    assert prev_values["欧洲航线 (EUROPE SERVICE)"] == 1891.75
+    hist = sse.merge_history({}, {"period": period, "values": values, "prev_period": prev, "prev_values": prev_values})
+    assert hist["series"]["日本航线 (JAPAN SERVICE)"] == {"2026-12-11": 1066.93, "2026-12-18": 1049.10}
+
+
+def test_sse_scfi_skips_blank_rows():
+    tables = sse.parse_tables((FX / "sse_scfi.html").read_text(encoding="utf-8"))
+    period, values, _, _ = sse.extract_series(tables)
+    assert period == "2026-12-18"
+    assert values == {"综合指数 Comprehensive Index": 3812.91}
+
+
+def test_drewry():
+    d = drewry.parse((FX / "drewry.html").read_text(encoding="utf-8"))
+    assert d["composite"] == 4609
+    assert d["routes"] == {"上海 → 鹿特丹": 4869, "上海 → 热那亚": 6670, "上海 → 洛杉矶": 6316, "上海 → 纽约": 7660}
+    assert d["period"].endswith("-12-17")
+
+
+def test_dcsa_port_schedule():
+    tmap = terminals.lookup([{"port": "CNSGH", "alt_port": "CNSHA", "code": "SECT", "name": "SHANGHAI EAST CONTAINER TERMINAL"}])
+    rows = dcsa.parse_port_schedules(json.loads((FX / "port_schedules.json").read_text()), "马士基", tmap)
+    assert len(rows) == 1
+    r = rows[0]
+    assert r["terminal"] == "SHANGHAI EAST CONTAINER TERMINAL"
+    assert r["eta"].startswith("2026-12-22T10") and r["eta_type"] == "预计"
+    assert r["voyage_out"] == "452E" and r["service"] == "AE7"
+
+
+def test_terminals_csv():
+    csv_text = ("UNLOCODE,Alternative UNLOCODE,Terminal Code,Terminal Facility Name,Terminal Company Name,Latitude (DMS),"
+                "Longitude (DMS),Latitude,Longitude,Last change,Valid from,Valid to,Terminal Website,Terminal Address,Remarks\n"
+                "CNYTN,,YICT,YANTIAN INTERNATIONAL CONTAINER TERMINAL,YICT,,,22.57,114.27,,2020-01-01,,https://www.yict.com.cn,,\n"
+                "CNXXX,,OLD,OLD TERMINAL,X,,,,,,2000-01-01,2010-01-01,,,\n")
+    t = terminals.parse(csv_text)
+    assert [x["code"] for x in t] == ["YICT"]

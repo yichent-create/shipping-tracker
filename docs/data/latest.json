@@ -10,7 +10,7 @@
   },
   "sse:scfis": {
    "ok": true,
-   "time": "2026-12-21 12:11"
+   "time": "2026-12-21 20:51"
   },
   "sse:cicfi": {
    "ok": true,
@@ -373,37 +373,37 @@
   "scfis": {
    "code": "scfis",
    "url": "https://www.sse.net.cn/index/singleIndex?indexType=scfis",
-   "period": "2026-12-14",
+   "period": "2026-12-21",
    "prev_period": null,
    "tables": [
     [
      [
       "航线",
       "单位",
-      "本期 2026-12-14",
+      "本期 2026-12-21",
       "与上期比涨跌(%)"
      ],
      [
       "欧洲航线（基本港）Europe (Base port)",
       "点",
-      "2497.00",
-      "10.1"
+      "2900.68",
+      "16.2"
      ],
      [
       "美西航线（基本港）USWC (Base port)",
       "点",
-      "3555.47",
-      "-6.5"
+      "3841.11",
+      "8.0"
      ]
     ]
    ],
    "values": {
-    "欧洲航线（基本港）Europe (Base port)": 2497.0,
-    "美西航线（基本港）USWC (Base port)": 3555.47
+    "欧洲航线（基本港）Europe (Base port)": 2900.68,
+    "美西航线（基本港）USWC (Base port)": 3841.11
    },
    "prev_values": {
-    "欧洲航线（基本港）Europe (Base port)": 10.1,
-    "美西航线（基本港）USWC (Base port)": -6.5
+    "欧洲航线（基本港）Europe (Base port)": 16.2,
+    "美西航线（基本港）USWC (Base port)": 8.0
    },
    "name": "上海出口集装箱结算运价指数 SCFIS",
    "group": "集装箱"
@@ -776,7 +776,7 @@
    "马士基 Maersk"
   ]
  },
- "updated_at": "2026-12-21 13:26",
+ "updated_at": "2026-12-21 20:51",
  "sino": {
   "url": "https://www.sino-shipping.com/lane-tracker/latest.json",
   "page": "https://www.sino-shipping.com/zh/lane-tracker/",

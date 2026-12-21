@@ -41,3 +41,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .prose p{color:#3a4254}
 footer{padding:16px;text-align:center}
 @media (max-width:760px){.grid2{grid-template-columns:1fr}.chart{height:260px}h1{font-size:17px}.kpi .v{font-size:20px}}
+tr.est td{color:#8a909c;font-style:italic}
+.tag.est-tag{background:#eceef2;color:#6b7385;font-style:italic}
+.pending{color:#3a4254;padding:4px 0}
+#sources summary{cursor:pointer;color:var(--brand)}
+.toolbar label{display:flex;align-items:center;gap:6px;font-size:13px}
+.toolbar label select{min-width:140px}

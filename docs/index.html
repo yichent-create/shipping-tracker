@@ -11,17 +11,14 @@
   <div class="wrap head">
     <div>
       <h1>航运数据看板</h1>
-      <div class="sub">运价指数 · 船期 · 靠泊码头 · 准班率 · 行业动态　<span id="updated">加载中…</span></div>
+      <div class="sub">海运运价 · 空运运价 · 船期 · 靠泊码头　<span id="updated">加载中…</span></div>
     </div>
     <nav id="tabs">
       <button data-tab="overview" class="on">总览</button>
       <button data-tab="container">集装箱运价</button>
+      <button data-tab="air">空运</button>
       <button data-tab="schedule">船期与靠泊</button>
-      <button data-tab="bulk">散货与油运</button>
-      <button data-tab="reliability">准班率</button>
       <button data-tab="terminals">码头目录</button>
-      <button data-tab="news">行业动态</button>
-      <button data-tab="about">数据说明</button>
     </nav>
   </div>
 </header>
@@ -34,13 +31,11 @@
       <div class="card"><h3>Drewry WCI 世界集装箱指数 · 走势（美元/40尺）</h3><div id="ch-ov-wci" class="chart"></div></div>
     </div>
     <div class="card"><h3>CCFI 各航线本周涨跌</h3><div id="ch-ov-bars" class="chart tall"></div></div>
-    <div class="card"><h3>最新行业动态</h3><div id="ov-news"></div></div>
   </section>
 
-  <section id="tab-container" class="tab"><div id="container-body"></div></section>
+  <section id="tab-container" class="tab"><div id="rates-sea"></div><div id="container-body"></div></section>
+  <section id="tab-air" class="tab"><div id="rates-air"></div></section>
   <section id="tab-schedule" class="tab"><div id="schedule-body"></div></section>
-  <section id="tab-bulk" class="tab"><div id="bulk-body"></div></section>
-  <section id="tab-reliability" class="tab"><div id="reliability-body"></div></section>
 
   <section id="tab-terminals" class="tab">
     <div class="card">
@@ -53,30 +48,24 @@
     </div>
   </section>
 
-  <section id="tab-news" class="tab">
-    <div class="card"><div class="toolbar" id="news-filter"></div><div id="news-list"></div></div>
-  </section>
-
-  <section id="tab-about" class="tab">
-    <div class="card prose">
-      <h3>数据来源与更新频率</h3>
-      <table class="plain">
-        <tr><th>板块</th><th>来源</th><th>官方更新</th></tr>
-        <tr><td>CCFI / SCFI / SCFIS / CICFI / SEAFI / TWFI</td><td>上海航运交易所 sse.net.cn</td><td>每周五（SCFIS 每周一，CICFI/TWFI 每周三）</td></tr>
-        <tr><td>CBFI / CDFI / CTFI / FDI</td><td>上海航运交易所</td><td>每周或每日</td></tr>
-        <tr><td>班轮准班率 GCSPI</td><td>上海航运交易所</td><td>每月</td></tr>
-        <tr><td>WCI 世界集装箱指数</td><td>Drewry 德鲁里</td><td>每周四</td></tr>
-        <tr><td>船期、挂靠港口、靠泊码头</td><td>船公司官方 DCSA 船期接口（马士基等）</td><td>实时，本站每 3 小时抓取</td></tr>
-        <tr><td>码头目录</td><td>SMDG 国际码头代码表</td><td>不定期</td></tr>
-        <tr><td>行业动态</td><td>国际船舶网 eworldship.com 航运频道</td><td>每小时</td></tr>
-      </table>
-      <p>本站每小时自动运行一次：新闻每小时抓取，船期和靠泊每 3 小时（避免触发船公司接口限流）；运价指数官方每周发布，每 3 小时检查一次；码头目录每天检查一次。指数历史走势从本站上线后开始逐周累积。</p>
-      <h3>抓取状态</h3>
-      <div id="status-table"></div>
-    </div>
-  </section>
 </main>
-<footer class="wrap muted">数据仅供参考，以各官方发布为准。</footer>
+<footer class="wrap muted">
+  <details id="sources">
+    <summary>数据来源与抓取状态</summary>
+    <div class="card prose" style="text-align:left;margin-top:10px">
+      <table class="plain">
+        <tr><th>板块</th><th>来源</th><th>官方更新</th><th>本站抓取</th></tr>
+        <tr><td>各国海运 20GP/40GP、空运每公斤价格</td><td><a href="https://www.sino-shipping.com/zh/lane-tracker/" target="_blank" rel="noopener">SINO Shipping Lane Tracker</a>（CC BY 4.0）</td><td>每月</td><td>每天检查</td></tr>
+        <tr><td>CCFI / SCFI / SCFIS / CICFI / SEAFI / TWFI</td><td><a href="https://www.sse.net.cn" target="_blank" rel="noopener">上海航运交易所</a></td><td>每周</td><td>每 3 小时检查</td></tr>
+        <tr><td>WCI 世界集装箱指数</td><td><a href="https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry" target="_blank" rel="noopener">Drewry</a></td><td>每周四</td><td>每 3 小时检查</td></tr>
+        <tr><td>船期、靠泊码头</td><td>船公司官方 DCSA 船期接口</td><td>实时</td><td>每 3 小时（需开通 API Key）</td></tr>
+        <tr><td>码头目录</td><td><a href="https://github.com/smdg-org/Terminal-Code-List" target="_blank" rel="noopener">SMDG 码头代码表</a></td><td>不定期</td><td>每天检查</td></tr>
+      </table>
+      <div id="status-table" style="margin-top:10px"></div>
+    </div>
+  </details>
+  <div style="margin-top:8px">数据仅供参考，以各官方发布为准。</div>
+</footer>
 
 <script src="vendor/echarts.lite.min.js"></script>
 <script src="app.js"></script>

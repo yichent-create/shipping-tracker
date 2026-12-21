@@ -8,11 +8,6 @@ sse_indices:
   - {code: cicfi, name: 中国进口集装箱运价指数 CICFI, group: 集装箱}
   - {code: seafi, name: 东南亚集装箱运价指数 SEAFI, group: 集装箱}
   - {code: twfi,  name: 台湾海峡两岸间集装箱运价指数 TWFI, group: 集装箱}
-  - {code: gcspi, name: 全球集装箱班轮准班率 GCSPI, group: 准班率}
-  - {code: cbfi,  name: 中国沿海散货运价指数 CBFI, group: 散货油运}
-  - {code: cdfi,  name: 中国进口干散货运价指数 CDFI, group: 散货油运}
-  - {code: ctfi,  name: 中国进口原油运价指数 CTFI, group: 散货油运}
-  - {code: fdi,   name: 远东干散货指数 FDI, group: 散货油运}
 
 # 船期：DCSA 标准接口。secret_env 为 GitHub Secrets 中的名字，未配置的船公司自动跳过。
 carriers:
@@ -40,6 +35,7 @@ lanes:
   - [CNYTN, USLGB]
   - [CNSHA, SGSIN]
 
-# 新闻来源（国内可直接打开原文）
-news:
-  - {name: 国际船舶网·航运, url: "https://www.eworldship.com/shipping"}
+# 新闻：Tang 要求页面不显示行业动态，暂停抓取（如需恢复，填回下面这一行）
+# news:
+#   - {name: 国际船舶网·航运, url: "https://www.eworldship.com/shipping"}
+news: []

@@ -86,6 +86,14 @@ def parse_p2p(payload, carrier: str, pol: str, pod: str) -> list[dict]:
             sp = tr.get("servicePartners") or []
             if sp and not svc:
                 svc = sp[0].get("carrierServiceName") or sp[0].get("carrierServiceCode")
+        # 中转港：各段船舶运输之间的衔接港（上一段到达地）
+        vessel_legs = [l for l in legs if (l.get("transport") or {}).get("modeOfTransport") == "VESSEL"]
+        via = []
+        for l in vessel_legs[:-1]:
+            loc = ((l.get("arrival") or {}).get("location") or {})
+            name = loc.get("UNLocationCode") or loc.get("locationName")
+            if name:
+                via.append(name)
         dep = (first.get("departure") or {})
         arr = (last.get("arrival") or {})
         out.append({
@@ -94,7 +102,8 @@ def parse_p2p(payload, carrier: str, pol: str, pod: str) -> list[dict]:
             "departure": dep.get("dateTime"),
             "arrival": arr.get("dateTime"),
             "transit_days": route.get("transitTime"),  # DCSA CS v1: transitTime 单位为天
-            "transshipments": max(0, len([l for l in legs if (l.get("transport") or {}).get("modeOfTransport") == "VESSEL"]) - 1),
+            "transshipments": max(0, len(vessel_legs) - 1),
+            "via": via,
             "vessels": vessels,
             "service": svc,
             "cutoffs": {c.get("cutOffDateTimeCode"): c.get("cutOffDateTime") for c in route.get("cutOffTimes") or []},

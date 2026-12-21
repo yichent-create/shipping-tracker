@@ -46,7 +46,7 @@ API Key **只存放在 GitHub Secrets**，不会出现在代码、日志或网�
 - 主站：GitHub Pages（`https://<用户名>.github.io/shipping-tracker/`）。国内大多数网络可以直接打开，但个别地区/运营商偶尔解析失败或较慢。
 - 备用镜像（按需开通，二选一）：
   - **Cloudflare Pages**：在 Cloudflare 免费账号中连接本仓库，构建目录填 `docs`，即可得到 `*.pages.dev` 镜像。注意 `pages.dev` 默认域名在国内同样时通时断，绑定自有域名后效果更好。
-  - **阿里云 / 腾讯云对象存储（香港区域）+ 自有域名**：香港区域无需 ICP 备案；把 `docs/` 目录同步到存储桶并开启静态网站托管即可。内地区域则需要已备案域名。
+  - **阿里云 OSS（香港区域）+ 自有域名（已选用）**：免备案。每次抓取后 `scraper/deploy_oss.py` 自动把 `docs/` 中有变化的文件同步过去。需要在 Secrets 中配置 `ALIYUN_OSS_AK_ID`、`ALIYUN_OSS_AK_SECRET`（仅对该存储空间有权限的 RAM 子账号）、`ALIYUN_OSS_BUCKET`、`ALIYUN_OSS_ENDPOINT`（如 `https://oss-cn-hongkong.aliyuncs.com`）。注意 OSS 默认域名会强制下载 HTML，必须绑定自有域名访问。**同步会删除存储空间里不在 `docs/` 中的文件，这个存储空间只能放镜像，OSS 访问日志也不要投递到这里。**内地区域 OSS + CDN 效果更好，但需要 ICP 备案。
 - 旧方案 Gitee Pages 已于 2024 年停止服务，不再可用。
 
 ## 目录结构

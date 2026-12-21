@@ -40,9 +40,6 @@ lanes:
   - [CNYTN, USLGB]
   - [CNSHA, SGSIN]
 
-# 新闻主题
+# 新闻来源（国内可直接打开原文）
 news:
-  - {name: 运价与涨价, query: "集装箱 运价 OR 涨价 OR GRI OR 附加费 船公司", lang: zh}
-  - {name: 船公司动态, query: "马士基 OR 中远海运 OR 达飞 OR 赫伯罗特 OR 地中海航运 OR 长荣海运", lang: zh}
-  - {name: 港口与码头, query: "港口 拥堵 OR 码头 OR 靠泊 集装箱", lang: zh}
-  - {name: International, query: "container shipping rates carriers", lang: en}
+  - {name: 国际船舶网·航运, url: "https://www.eworldship.com/shipping"}

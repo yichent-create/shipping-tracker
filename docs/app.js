@@ -120,7 +120,7 @@
         series: [{ type: 'bar', data: pct.map((v) => ({ value: v, itemStyle: { color: v >= 0 ? '#d63b3b' : '#1a9b5b' } })), label: { show: true, position: 'right', formatter: '{c}%' } }],
       });
     }
-    $('#ov-news').innerHTML = newsHtml((DATA.news || []).slice(0, 8)) + srcLine('news', 'https://news.google.com/', 'Google 新闻聚合');
+    $('#ov-news').innerHTML = newsHtml((DATA.news || []).slice(0, 8)) + srcLine('news', 'https://www.eworldship.com/shipping', '国际船舶网');
   }
 
   /* ---------- 指数分组页 ---------- */
@@ -212,9 +212,7 @@
   /* ---------- 新闻 ---------- */
   function newsHtml(list) {
     if (!list.length) return '<div class="empty">暂无数据</div>';
-    // 标题链接到百度搜索（国内可打开）；"原文"为 Google 新闻跳转链接（国内可能打不开）
-    const bd = (n) => 'https://www.baidu.com/s?wd=' + encodeURIComponent(n.title + ' ' + (n.source || ''));
-    return list.map((n) => `<div class="news-item"><span class="tag">${esc(n.topic)}</span><a href="${esc(bd(n))}" target="_blank" rel="noopener">${esc(n.title)}</a><div class="m">${esc(n.source)} · ${esc(n.time)} · <a class="muted" href="${esc(n.link)}" target="_blank" rel="noopener">原文</a></div></div>`).join('');
+    return list.map((n) => `<div class="news-item"><span class="tag">${esc(n.topic)}</span><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a><div class="m">${esc(n.source)} · ${esc(n.time)}</div></div>`).join('');
   }
   function renderNews() {
     const all = DATA.news || [];
@@ -222,7 +220,7 @@
     let cur = '全部';
     const draw = () => {
       $('#news-filter').innerHTML = topics.map((t) => `<button class="chip ${t === cur ? 'on' : ''}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
-      $('#news-list').innerHTML = srcLine('news', 'https://news.google.com/', 'Google 新闻聚合') + newsHtml(all.filter((n) => cur === '全部' || n.topic === cur));
+      $('#news-list').innerHTML = srcLine('news', 'https://www.eworldship.com/shipping', '国际船舶网') + newsHtml(all.filter((n) => cur === '全部' || n.topic === cur));
       $('#news-filter').querySelectorAll('.chip').forEach((b) => (b.onclick = () => { cur = b.dataset.t; draw(); }));
     };
     draw();

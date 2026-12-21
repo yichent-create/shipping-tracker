@@ -55,3 +55,11 @@ def test_sse_date_only_header():
             '<tr><td>综合指数</td><td>点</td><td>1627.42</td><td>1.12</td></tr></table>')
     period, values, _, _ = sse.extract_series(sse.parse_tables(html))
     assert period == "2026-12-18" and values == {"综合指数": 1627.42}
+
+
+def test_news_eworldship():
+    from sources import news
+    items = news.parse((FX / "eworldship.html").read_text(encoding="utf-8"), "https://www.eworldship.com/shipping")
+    assert [i["time"] for i in items] == ["2026-12-19", "2026-12-18"]
+    assert items[0]["link"] == "https://www.eworldship.com/html/2026/port_1219/230010.html"
+    assert items[0]["topic"] == "港口与码头" and items[1]["topic"] == "集运与船公司"

@@ -52,7 +52,7 @@ def main(only: set[str] | None = None) -> int:
     def run(name: str, fn):
         """status[name].time = 数据最近一次发生变化的时间（无变化不改写，避免空提交）。"""
         nonlocal ok_count, tried
-        if only and name not in only:
+        if only and name not in only and name.split(":")[0] not in only:
             return
         if not _due(checked, status, name, bool(only) or FORCE):
             print(f"[SKIP] {name}（未到抓取间隔）")

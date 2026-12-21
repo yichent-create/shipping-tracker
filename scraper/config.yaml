@@ -1,0 +1,45 @@
+# 抓取配置。修改后提交即可，下一次定时任务自动生效。
+
+# 上海航运交易所指数 (代码: 中文名, 分组)
+sse_indices:
+  - {code: ccfi,  name: 中国出口集装箱运价指数 CCFI, group: 集装箱}
+  - {code: scfi,  name: 上海出口集装箱运价指数 SCFI, group: 集装箱}
+  - {code: scfis, name: 上海出口集装箱结算运价指数 SCFIS, group: 集装箱}
+  - {code: cicfi, name: 中国进口集装箱运价指数 CICFI, group: 集装箱}
+  - {code: seafi, name: 东南亚集装箱运价指数 SEAFI, group: 集装箱}
+  - {code: twfi,  name: 台湾海峡两岸间集装箱运价指数 TWFI, group: 集装箱}
+  - {code: gcspi, name: 全球集装箱班轮准班率 GCSPI, group: 准班率}
+  - {code: cbfi,  name: 中国沿海散货运价指数 CBFI, group: 散货油运}
+  - {code: cdfi,  name: 中国进口干散货运价指数 CDFI, group: 散货油运}
+  - {code: ctfi,  name: 中国进口原油运价指数 CTFI, group: 散货油运}
+  - {code: fdi,   name: 远东干散货指数 FDI, group: 散货油运}
+
+# 船期：DCSA 标准接口。secret_env 为 GitHub Secrets 中的名字，未配置的船公司自动跳过。
+carriers:
+  - name: 马士基 Maersk
+    base_url: https://api.maersk.com/dcsa/cs/v1
+    auth_header: Consumer-Key
+    secret_env: MAERSK_CONSUMER_KEY
+  # 其他支持 DCSA 船期接口的船公司（赫伯罗特、MSC、达飞等）注册后，按上面格式添加：
+  # - name: 赫伯罗特 Hapag-Lloyd
+  #   base_url: <开发者平台给出的 Commercial Schedules 接口地址>
+  #   auth_header: X-IBM-Client-Id
+  #   secret_env: HLAG_CLIENT_ID
+
+# 查询靠泊/挂靠船舶的港口 (UN/LOCODE)
+ports: [CNSHA, CNNGB, CNYTN, CNSHK, CNTAO, CNTXG, CNXMN]
+port_days: 7
+
+# 点到点航线 [起运港, 目的港]
+lanes:
+  - [CNSHA, NLRTM]
+  - [CNSHA, DEHAM]
+  - [CNSHA, USLAX]
+  - [CNSHA, USNYC]
+  - [CNNGB, NLRTM]
+  - [CNYTN, USLGB]
+  - [CNSHA, SGSIN]
+
+# 新闻来源（国内可直接打开原文）
+news:
+  - {name: 国际船舶网·航运, url: "https://www.eworldship.com/shipping"}

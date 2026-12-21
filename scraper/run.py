@@ -1,0 +1,141 @@
+"""主程序：抓取所有数据源，写入 docs/data/ 供网页读取。单个数据源失败不影响其他数据源。"""
+from __future__ import annotations
+
+import json
+import sys
+import traceback
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from datetime import datetime  # noqa: E402
+
+from common import CST, DATA_DIR, HISTORY_DIR, now_cst, now_iso, read_json, session, write_json  # noqa: E402
+from sources import dcsa, drewry, news, sse, terminals  # noqa: E402
+
+CONFIG = yaml.safe_load((Path(__file__).parent / "config.yaml").read_text(encoding="utf-8"))
+
+# 各数据源最短抓取间隔（小时）。定时任务每小时运行，周更指数不必每次都请求。
+INTERVAL = {"sse": 3, "drewry": 3, "terminals": 24, "schedule": 3, "news": 1}
+
+
+STATE_PATH = Path(__file__).resolve().parent.parent / ".state" / "checked.json"  # 不提交，由 Actions 缓存保存
+
+
+def _due(checked: dict, status: dict, name: str, force: bool) -> bool:
+    if force or name not in checked or name not in status:  # 本地无数据时总是抓取
+        return True
+    hours = INTERVAL.get(name.split(":")[0], 1)
+    try:
+        last = datetime.strptime(checked[name], "%Y-%m-%d %H:%M").replace(tzinfo=CST)
+    except ValueError:
+        return True
+    return (now_cst() - last).total_seconds() >= hours * 3600 - 300
+
+
+def _snap(d: dict) -> str:
+    return json.dumps({k: v for k, v in d.items() if k not in ("status", "updated_at")}, sort_keys=True, ensure_ascii=False)
+
+
+def main(only: set[str] | None = None) -> int:
+    s = session()
+    latest_path = DATA_DIR / "latest.json"
+    latest = read_json(latest_path, {})
+    status = latest.setdefault("status", {})
+    checked = read_json(STATE_PATH, {})
+    before_all = _snap(latest)
+    ok_count = 0
+
+    def run(name: str, fn):
+        """status[name].time = 数据最近一次发生变化的时间（无变化不改写，避免空提交）。"""
+        nonlocal ok_count
+        if only and name not in only:
+            return
+        if not _due(checked, status, name, bool(only) or FORCE):
+            print(f"[SKIP] {name}（未到抓取间隔）")
+            return
+        checked[name] = now_iso()
+        prev = status.get(name, {})
+        before = _snap(latest)
+        try:
+            fn()
+            ok_count += 1
+            changed = _snap(latest) != before
+            if changed or not prev.get("ok"):
+                status[name] = {"ok": True, "time": now_iso()}
+            print(f"[OK]   {name}{'' if changed else '（无变化）'}")
+        except Exception as e:  # noqa: BLE001
+            err = f"{type(e).__name__}: {e}"[:300]
+            if prev.get("ok") or "ok" not in prev:
+                status[name] = {"ok": False, "time": now_iso(), "error": err,
+                                "last_ok": prev.get("time") if prev.get("ok") else None}
+            print(f"[FAIL] {name}: {e}")
+            traceback.print_exc()
+
+    # 1. 上海航交所指数
+    sse_out = latest.setdefault("sse", {})
+    for ix in CONFIG["sse_indices"]:
+        def job(ix=ix):
+            d = sse.fetch_index(s, ix["code"])
+            d.update(name=ix["name"], group=ix["group"])
+            sse_out[ix["code"]] = d
+            hp = HISTORY_DIR / f"sse_{ix['code']}.json"
+            write_json(hp, sse.merge_history(read_json(hp, {}), d))
+        run(f"sse:{ix['code']}", job)
+
+    # 2. Drewry WCI
+    def job_drewry():
+        d = drewry.fetch(s)
+        latest["drewry"] = d
+        hp = HISTORY_DIR / "drewry_wci.json"
+        write_json(hp, drewry.merge_history(read_json(hp, {}), d))
+    run("drewry", job_drewry)
+
+    # 3. 码头目录
+    term_list: list = read_json(DATA_DIR / "terminals.json", [])
+
+    def job_terms():
+        nonlocal term_list
+        term_list = terminals.fetch(s)
+        write_json(DATA_DIR / "terminals.json", term_list)
+    run("terminals", job_terms)
+    tmap = terminals.lookup(term_list)
+
+    # 4. 船期 / 靠泊（需 API Key）
+    sched = latest.setdefault("schedules", {})
+    for c in CONFIG["carriers"]:
+        def job_c(c=c):
+            res = dcsa.fetch_carrier(s, c, CONFIG["ports"], CONFIG["lanes"], tmap, CONFIG.get("port_days", 7))
+            if res is None:
+                sched[c["name"]] = {"configured": False}
+                return
+            if not res["port_calls"] and not res["routes"] and res["errors"]:
+                raise RuntimeError("; ".join(res["errors"][:3]))
+            sched[c["name"]] = {"configured": True, "updated": now_iso(), **res}
+        run(f"schedule:{c['name']}", job_c)
+
+    # 5. 新闻
+    def job_news():
+        latest["news"] = news.fetch(s, CONFIG["news"])
+    run("news", job_news)
+
+    latest["config"] = {"ports": CONFIG["ports"], "lanes": CONFIG["lanes"], "port_days": CONFIG.get("port_days", 7),
+                        "carriers": [c["name"] for c in CONFIG["carriers"]]}
+    if _snap(latest) != before_all or "updated_at" not in latest:
+        latest["updated_at"] = now_iso()
+    write_json(latest_path, latest)
+    write_json(STATE_PATH, checked)
+    print(f"完成：{ok_count} 项成功")
+    return 0 if ok_count else 1
+
+
+FORCE = False
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if "--force" in args:
+        FORCE = True
+        args.remove("--force")
+    sys.exit(main(set(args) or None))

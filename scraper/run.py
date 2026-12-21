@@ -47,15 +47,17 @@ def main(only: set[str] | None = None) -> int:
     checked = read_json(STATE_PATH, {})
     before_all = _snap(latest)
     ok_count = 0
+    tried = 0
 
     def run(name: str, fn):
         """status[name].time = 数据最近一次发生变化的时间（无变化不改写，避免空提交）。"""
-        nonlocal ok_count
+        nonlocal ok_count, tried
         if only and name not in only:
             return
         if not _due(checked, status, name, bool(only) or FORCE):
             print(f"[SKIP] {name}（未到抓取间隔）")
             return
+        tried += 1
         checked[name] = now_iso()
         prev = status.get(name, {})
         before = _snap(latest)
@@ -127,8 +129,9 @@ def main(only: set[str] | None = None) -> int:
         latest["updated_at"] = now_iso()
     write_json(latest_path, latest)
     write_json(STATE_PATH, checked)
-    print(f"完成：{ok_count} 项成功")
-    return 0 if ok_count else 1
+    print(f"完成：尝试 {tried} 项，成功 {ok_count} 项")
+    # 全部跳过属于正常情况；尝试了却全部失败才算任务失败
+    return 0 if ok_count or not tried else 1
 
 
 FORCE = False

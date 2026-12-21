@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+tools/echarts/node_modules/
+tools/echarts/package*.json

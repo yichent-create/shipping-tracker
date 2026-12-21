@@ -102,3 +102,52 @@ def test_drewry_no_date_raises():
     html = (FX / "drewry.html").read_text(encoding="utf-8").replace(" - 17 Dec", "")
     with pytest.raises(ValueError):
         drewry.parse(html)
+
+
+def test_sino_latest():
+    from sources import sino
+    d = sino.parse(json.loads((FX / "sino_latest.json").read_text(encoding="utf-8")))
+    assert d["month"] == "2026-12" and d["attribution"] == "SINO Shipping Lane Tracker, 2026-12"
+    by = {r["slug"]: r for r in d["rows"]}
+    assert "china" not in by  # 起运地本身不列为目的地
+    de = by["germany"]
+    assert de["name"] == "德国" and de["sea_20gp"] == [2250, 2750] and de["sea_40gp"] == [3555, 4345]
+    assert de["transit_sea"] == [25, 33] and de["provenance_cn"] == "实测"
+    assert de["air_perkg"] == 7.1 and de["transit_air"] == [5, 6] and de["provenance_air_cn"] == "实测"
+    af = by["afghanistan"]
+    assert af["provenance_cn"] == "推算" and af["air_perkg"] is None and af["provenance_air_cn"] == "未知"
+
+
+def test_shanghai_terminal_alias():
+    t = terminals.lookup([
+        {"port": "CNSGH", "alt_port": "CNSHG", "code": "SGICT", "name": "SHANGHAI GUANDONG INTERNATIONAL CONTAINER TERMINAL"},
+        {"port": "CNSGH", "alt_port": "", "code": "WAIG", "name": "SIPG ZHENDONG CONTAINER TERMINAL"},
+    ])
+    assert (t["CNSHA:SGICT"]["name_cn"], t["CNSHA:SGICT"]["area"]) == ("冠东（洋山三期）", "洋山")
+    assert t["CNSHA:WAIG"]["area"] == "外高桥"
+    assert t["CNSHG:WAIG"]["name_cn"].startswith("振东")
+
+
+def test_sino_schema_errors():
+    import pytest
+    from sources import sino
+    good = json.loads((FX / "sino_latest.json").read_text(encoding="utf-8"))
+    bad = dict(good, license="")
+    with pytest.raises(ValueError):
+        sino.parse(bad)
+    bad2 = json.loads(json.dumps(good))
+    del bad2["countries"][0]["rates"]["sea_20gp_usd"]
+    with pytest.raises(ValueError):
+        sino.parse(bad2)
+
+
+def test_dcsa_p2p_transshipment_ports():
+    payload = [{"transitTime": 30, "legs": [
+        {"transport": {"modeOfTransport": "VESSEL", "vessel": {"name": "A"}},
+         "departure": {"location": {"UNLocationCode": "CNSHA"}, "dateTime": "2026-12-22T00:00:00Z"},
+         "arrival": {"location": {"UNLocationCode": "SGSIN"}, "dateTime": "2026-12-28T00:00:00Z"}},
+        {"transport": {"modeOfTransport": "VESSEL", "vessel": {"name": "B"}},
+         "departure": {"location": {"UNLocationCode": "SGSIN"}, "dateTime": "2026-12-30T00:00:00Z"},
+         "arrival": {"location": {"UNLocationCode": "NLRTM"}, "dateTime": "2027-01-21T00:00:00Z"}}]}]
+    r = dcsa.parse_p2p(payload, "马士基", "CNSHA", "NLRTM")[0]
+    assert r["transshipments"] == 1 and r["via"] == ["SGSIN"] and r["vessels"] == ["A", "B"]

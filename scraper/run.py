@@ -13,12 +13,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from datetime import datetime  # noqa: E402
 
 from common import CST, DATA_DIR, HISTORY_DIR, now_cst, now_iso, read_json, session, write_json  # noqa: E402
-from sources import dcsa, drewry, news, sse, terminals  # noqa: E402
+from sources import dcsa, drewry, news, sino, sse, terminals  # noqa: E402
 
 CONFIG = yaml.safe_load((Path(__file__).parent / "config.yaml").read_text(encoding="utf-8"))
 
 # 各数据源最短抓取间隔（小时）。定时任务每小时运行，周更指数不必每次都请求。
-INTERVAL = {"sse": 3, "drewry": 3, "terminals": 24, "schedule": 3, "news": 1}
+INTERVAL = {"sse": 3, "drewry": 3, "terminals": 24, "schedule": 3, "news": 1, "sino": 24}
 
 
 STATE_PATH = Path(__file__).resolve().parent.parent / ".state" / "checked.json"  # 不提交，由 Actions 缓存保存
@@ -95,6 +95,11 @@ def main(only: set[str] | None = None) -> int:
         write_json(hp, drewry.merge_history(read_json(hp, {}), d))
     run("drewry", job_drewry)
 
+    # 2b. SINO 各国海运/空运月度基准价（每月发布，每天最多检查一次）
+    def job_sino():
+        latest["sino"] = sino.fetch(s)
+    run("sino", job_sino)
+
     # 3. 码头目录
     term_list: list = read_json(DATA_DIR / "terminals.json", [])
 
@@ -118,10 +123,21 @@ def main(only: set[str] | None = None) -> int:
             sched[c["name"]] = {"configured": True, "updated": now_iso(), **res}
         run(f"schedule:{c['name']}", job_c)
 
-    # 5. 新闻
-    def job_news():
-        latest["news"] = news.fetch(s, CONFIG["news"])
-    run("news", job_news)
+    # 5. 新闻（config 中 news 为空时不抓取）
+    if CONFIG.get("news"):
+        def job_news():
+            latest["news"] = news.fetch(s, CONFIG["news"])
+        run("news", job_news)
+
+    # 清理已从配置中移除的数据项，避免页面显示停更的旧数据
+    keep_sse = {ix["code"] for ix in CONFIG["sse_indices"]}
+    for code in list(latest.get("sse", {})):
+        if code not in keep_sse:
+            latest["sse"].pop(code)
+            status.pop(f"sse:{code}", None)
+    if not CONFIG.get("news"):
+        latest.pop("news", None)
+        status.pop("news", None)
 
     latest["config"] = {"ports": CONFIG["ports"], "lanes": CONFIG["lanes"], "port_days": CONFIG.get("port_days", 7),
                         "carriers": [c["name"] for c in CONFIG["carriers"]]}

@@ -25,10 +25,8 @@
    "time": "2026-12-21 12:11"
   },
   "drewry": {
-   "ok": false,
-   "time": "2026-12-22 19:22",
-   "error": "ValueError: HTTP 429（最终地址 https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry）",
-   "last_ok": "2026-12-21 12:11"
+   "ok": true,
+   "time": "2026-12-23 03:10"
   },
   "terminals": {
    "ok": true,

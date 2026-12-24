@@ -293,7 +293,7 @@
       const c = CARRIERS[PREFIX[no.slice(0, 4)]];
       const links = [];
       if (c) links.push(`<a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])} 官网</a>（首页"货物追踪 / Tracking"）`);
-      links.push(`<a href="${SW_QSP}" target="_blank" rel="noopener">单一窗口 · 通关全流程状态查询</a>（支持进口 / 出口，可只填提单号或报关单号；查询时需要自己完成滑块验证；不能按箱号查询）`);
+      links.push(`<a href="${SW_QSP}" target="_blank" rel="noopener">单一窗口 · 通关全流程状态查询</a>（支持进口 / 出口，可只填提单号或报关单号；查询时需要自己完成滑块验证；不能按箱号查询${type === 'ctn' ? '。请先在船公司官网用箱号查到提单号，再到单一窗口查询' : ''}）`);
       $('#cus-result').innerHTML = `<div class="result">${notes.map((n) => `<div>${n}</div>`).join('')}
         <div>${c ? `按号码前缀判断船公司：<b>${esc(c[0])}</b>` : '无法从前缀判断船公司，请到对应船公司官网查询。'}</div>
         <div class="rline"><span class="l">去官方查询：</span><br>${links.map((l) => '· ' + l).join('<br>')}</div></div>`;

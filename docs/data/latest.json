@@ -39,6 +39,10 @@
   "kpl": {
    "ok": true,
    "time": "2026-12-24 09:16"
+  },
+  "quotes": {
+   "ok": true,
+   "time": "2026-12-24 10:04"
   }
  },
  "sse": {
@@ -448,7 +452,7 @@
    "马士基 Maersk"
   ]
  },
- "updated_at": "2026-12-24 09:16",
+ "updated_at": "2026-12-24 10:04",
  "sino": {
   "url": "https://www.sino-shipping.com/lane-tracker/latest.json",
   "page": "https://www.sino-shipping.com/zh/lane-tracker/",
@@ -9919,5 +9923,11 @@
     ]
    }
   }
+ },
+ "quotes": {
+  "source": "本公司报价（人工录入）",
+  "rows": [],
+  "skipped": [],
+  "latest_entry": null
  }
 }

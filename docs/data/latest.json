@@ -42,7 +42,7 @@
   },
   "quotes": {
    "ok": true,
-   "time": "2026-12-24 15:30"
+   "time": "2026-12-24 15:32"
   }
  },
  "sse": {
@@ -452,7 +452,7 @@
    "马士基 Maersk"
   ]
  },
- "updated_at": "2026-12-24 15:30",
+ "updated_at": "2026-12-24 15:32",
  "sino": {
   "url": "https://www.sino-shipping.com/lane-tracker/latest.json",
   "page": "https://www.sino-shipping.com/zh/lane-tracker/",
@@ -9926,25 +9926,9 @@
  },
  "quotes": {
   "source": "本公司报价（人工录入）",
-  "rows": [
-   {
-    "pol": "CNSHA",
-    "pod": "USLAX",
-    "container": "40HQ",
-    "price": 1.0,
-    "currency": "USD",
-    "carrier": "测试样例",
-    "valid_from": "2026-12-24",
-    "valid_to": "2026-12-31",
-    "entered": "2026-12-24",
-    "by": "TEST",
-    "id": "WNGYAHA34",
-    "expired": false,
-    "stale": false
-   }
-  ],
+  "rows": [],
   "skipped": [],
-  "deleted": 0,
-  "latest_entry": "2026-12-24"
+  "deleted": 1,
+  "latest_entry": null
  }
 }

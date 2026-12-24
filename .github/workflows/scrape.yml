@@ -2,7 +2,7 @@ name: 抓取航运数据
 
 on:
   schedule:
-    - cron: "7 * * * *"   # 每小时第 7 分钟（UTC），避开整点高峰
+    - cron: "7 */4 * * *"   # 每 4 小时尝试一次（UTC 第 7 分钟）；各来源按 run.py 的间隔约 12 小时更新，漏跑一次也不耽误
   workflow_dispatch:
     inputs:
       force:

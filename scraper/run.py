@@ -17,8 +17,8 @@ from sources import airports, dcsa, drewry, kpl, news, sino, sse, terminals  # n
 
 CONFIG = yaml.safe_load((Path(__file__).parent / "config.yaml").read_text(encoding="utf-8"))
 
-# 各数据源最短抓取间隔（小时）。定时任务每小时运行，周更指数不必每次都请求。
-INTERVAL = {"sse": 3, "drewry": 3, "terminals": 24, "schedule": 3, "news": 1, "sino": 24, "airports": 720, "kpl": 6}
+# 各数据源最短抓取间隔（小时）。Tang 要求约 12 小时更新一次；定时任务每 4 小时尝试，未到间隔的来源跳过。
+INTERVAL = {"sse": 12, "drewry": 12, "terminals": 24, "schedule": 12, "news": 12, "sino": 24, "airports": 720, "kpl": 12}
 
 
 STATE_PATH = Path(__file__).resolve().parent.parent / ".state" / "checked.json"  # 不提交，由 Actions 缓存保存

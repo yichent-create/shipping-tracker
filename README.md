@@ -99,6 +99,15 @@
 - Cloudflare 部署令牌 1 年后过期。过期后只影响修改 Worker 代码后的自动部署，不影响录入。重新做第 4、5 步即可。
 - 域名 shipping-tracker.com 在 2027-12-24 到期（每年 $11.17）。Cloudflare Registrar 已开启自动续费，扣款用账户里的付款方式；如果付款方式失效，域名到期后录入表单就打不开了。WHOIS 注册人信息由 Cloudflare 默认隐去。
 
+### 应急：发现乱填或刷单时
+
+上线后前 1～2 周，每隔几天看一下 `scraper/data/quotes/company.csv`，检查有没有乱填的报价。发现滥用时，下面任选一步都能立刻让网页表单失效（已有报价不受影响）：
+
+1. **停用 Worker**：Cloudflare → Workers & Pages → shipping-quotes → Settings → 最下方 Danger zone，停用或删除这个 Worker；或者在 Domains 页把 `quotes.shipping-tracker.com` 移除。
+2. **撤销 GitHub 令牌**：GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens，找到 `shipping-quotes-worker`，点 Revoke。之后提交都会报“写入报价表失败 401”。
+
+乱填的行用“已删除”列标成“是”（软删除），不要直接删掉，方便事后查看。
+
 ## 税率数据（申报要素查询）
 
 - 原件：国务院关税税则委员会公告 2025 年第 12 号《中华人民共和国进出口税则（2026）》，2025-12-31 发布，2026-01-01 起实施。

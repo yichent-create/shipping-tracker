@@ -99,6 +99,25 @@
   const pendingLine = (t) => `<div class="pending">· ${esc(t)}</div>`;
   const schedConfigured = () => Object.values(DATA.schedules || {}).filter((v) => v.configured);
 
+  /* ---------- 1a. 本公司报价（人工录入的 CSV） ---------- */
+  function quotesBlock(pol, pod) {
+    const q = DATA.quotes;
+    const head = '<div class="qhead"><b>本公司报价</b>';
+    if (!q) return `${head} <span class="muted">暂无（报价表还没有生成）</span></div>`;
+    const bad = q.skipped && q.skipped.length
+      ? `<div class="qbad">报价表有 ${q.skipped.length} 行格式错误，未显示：${q.skipped.slice(0, 5).map((s) => `第 ${s.line} 行（${esc(s.reason)}）`).join('；')}${q.skipped.length > 5 ? ' 等' : ''}</div>` : '';
+    const note = `<span class="muted">人工录入${q.latest_entry ? '，最近录入 ' + esc(q.latest_entry) : ''}，以实际询价为准</span>`;
+    if (!q.rows.length) return `${head} ${note}</div><div class="muted">报价表还没有录入任何报价。</div>${bad}`;
+    const rows = q.rows.filter((r) => r.pol === pol && (!pod || r.pod === pod));
+    const where = `${esc(pn(pol))} → ${pod ? esc(pn(pod)) : '全部目的港'}`;
+    if (!rows.length) return `${head} ${note}</div><div class="muted">${where}：暂无本公司报价，下方为国家级参考价。</div>${bad}`;
+    const money = (r) => `${r.price.toLocaleString('en-US')} ${esc(r.currency)}`;
+    return `${head} ${note}</div>
+      <div class="tablebox"><table><thead><tr><th>航线</th><th>箱型</th><th class="n">价格</th><th>船公司</th><th>有效期</th><th>录入</th></tr></thead><tbody>${rows.slice(0, 50).map((r) =>
+        `<tr${r.expired ? ' class="expired"' : ''}><td>${esc(pn(r.pol))} → ${esc(pn(r.pod))}</td><td>${esc(r.container)}</td><td class="n">${money(r)}</td><td>${esc(r.carrier || '—')}</td><td>${esc(r.valid_from)} 至 ${esc(r.valid_to)}${r.expired ? ' <span class="tag gray">已过期</span>' : ''}</td><td>${esc(r.entered)} ${esc(r.by)}${r.stale && !r.expired ? ' <span class="tag warn">录入超过 7 天</span>' : ''}</td></tr>`).join('')}</tbody></table></div>
+      ${rows.length > 50 ? `<div class="muted">共 ${rows.length} 条，只显示前 50 条</div>` : ''}${bad}`;
+  }
+
   /* ---------- 1. 海运价格 ---------- */
   function renderSea() {
     const el = $('#sea-body');
@@ -118,7 +137,7 @@
     }
     const routes = schedConfigured().flatMap((v) => v.routes || []);
     el.innerHTML = `
-      <div class="notice"><b>价格为中国各港统一基准价（未分港口）</b>：数据源按"中国 → 目的国"统计，同一国家各港口价格相同。来源是单一货代 SINO Shipping 的月度基准区间，不是船公司报价，实际以询价为准。目的港为本站整理的常用基本港。</div>
+      <div class="notice"><b>"本公司报价"是我们自己录入的报价；"国家级参考价"是中国各港统一基准价（未分港口）</b>：参考价数据源按"中国 → 目的国"统计，同一国家各港口价格相同。来源是单一货代 SINO Shipping 的月度基准区间，不是船公司报价，实际以询价为准。目的港为本站整理的常用基本港。</div>
       ${srcLine('sino', d.page, 'SINO Shipping Lane Tracker', d.month)}
       <div class="toolbar">
         <label>起运港 <select id="sea-pol">${ORIGINS.map((c) => `<option value="${c}">${esc(pn(c))}</option>`).join('')}</select></label>
@@ -126,7 +145,9 @@
         <input id="sea-q" placeholder="搜索目的港 / 国家 / 港口代码，例如 汉堡、德国、DEHAM">
         <label><input type="checkbox" id="sea-measured"> 只看实测</label>
       </div>
-      <div class="muted" style="margin:-4px 0 8px">起运港只影响下方"直达 / 中转"的船期信息，不影响价格。</div>
+      <div class="muted" style="margin:-4px 0 8px">起运港用于筛选本公司报价和"直达 / 中转"船期，不影响下方国家级参考价。</div>
+      <div id="sea-quotes" class="quotes"></div>
+      <div class="qhead"><b>国家级参考价</b> <span class="muted">SINO Shipping 月度基准</span></div>
       <div id="sea-result"></div>
       <div class="muted" style="margin-top:8px">许可（原文）：${esc(d.license)}</div>`;
     const fillSelect = () => {
@@ -151,6 +172,7 @@
       const list = fillSelect();
       const v = $('#sea-pod').value;
       const pol = $('#sea-pol').value;
+      $('#sea-quotes').innerHTML = quotesBlock(pol, v ? v.split('|')[1] : '');
       if (v) {
         const x = dests.find((y) => y.v === v);
         const r = bySlug[x.slug];

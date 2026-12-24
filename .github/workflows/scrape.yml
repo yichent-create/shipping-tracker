@@ -69,6 +69,7 @@ jobs:
               scraper/sources/news.py) src="$src news" ;;
               scraper/sources/kpl.py) src="$src kpl" ;;
               scraper/sources/airports.py|scraper/data/airport_city_zh.json) src="$src airports" ;;
+              scraper/sources/quotes.py|scraper/data/quotes/*) src="$src quotes" ;;
               scraper/common.py|scraper/run.py|scraper/config.yaml|.github/workflows/scrape.yml) src="$src terminals" ;;
             esac
           done

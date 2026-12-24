@@ -71,7 +71,7 @@ function fakeGitHub(initial = '起运港,目的港,箱型,价格,币种,船公�
 const NOW = Date.parse('2026-12-24T02:00:00Z');
 const post = (body, ip = '203.0.113.5', raw) => new Request('https://w.example/quote', { method: 'POST', body: raw ?? JSON.stringify(body), headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': ip } });
 
-test('写入路径固定、追加一行、触发工作流、IP 计数 1 小时过期', async () => {
+test('写入路径固定、追加一行、不调用 Actions、IP 计数 1 小时过期', async () => {
   const env = fakeEnv();
   const gh = fakeGitHub(undefined, 1);
   const r = await handle(post({ ...good(), path: 'docs/index.html' }), env, NOW);
@@ -81,7 +81,7 @@ test('写入路径固定、追加一行、触发工作流、IP 计数 1 小时�
   const lines = gh.text.trim().split('\n');
   assert.equal(lines.length, 2);
   assert.ok(lines[1].startsWith('CNSHA,DEHAM,40HQ,1111,USD,'));
-  assert.ok(gh.calls.some(([m, u]) => m === 'POST' && u.endsWith('/actions/workflows/scrape.yml/dispatches')));
+  assert.ok(gh.calls.every(([, u]) => !u.includes('/actions/')));
   assert.ok(gh.calls.every(([, u]) => !u.includes('docs/index.html')));
   assert.equal(env.kv.ttl['ip:203.0.113.5:2026-12-24T02'], 3600);
   assert.equal(r.headers.get('Access-Control-Allow-Origin'), 'https://yichent-create.github.io');

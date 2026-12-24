@@ -1,12 +1,11 @@
 // 网页报价录入：Cloudflare Worker。只能新增一行到 scraper/data/quotes/company.csv，不能删除或修改。
-// 环境：GITHUB_TOKEN（Secret，细粒度令牌：仅本仓库 Contents + Actions 读写）、QUOTES_KV（KV，限流计数）。
+// 环境：GITHUB_TOKEN（Secret，细粒度令牌：仅本仓库 Contents 读写）、QUOTES_KV（KV，限流计数）。
 import { csvLine, newId, validate } from './validate.js';
 
 export const CONFIG = {
   repo: 'yichent-create/shipping-tracker',
   path: 'scraper/data/quotes/company.csv', // 写死，不受请求参数影响
   branch: 'main',
-  workflow: 'scrape.yml',
   origin: 'https://yichent-create.github.io',
   maxBody: 2048,
   perIpHour: 20,
@@ -91,8 +90,7 @@ export async function handle(request, env, now = Date.now()) {
   }
   await bump(env, ipKey, 3600);
   await bump(env, dayKey, 2 * 86400);
-  // 触发抓取工作流，几分钟内网页即可显示（失败不影响已写入的数据）
-  await gh(env, 'POST', `/actions/workflows/${CONFIG.workflow}/dispatches`, { ref: CONFIG.branch }).catch(() => {});
+  // 不需要再触发工作流：用 PAT 提交到 scraper/** 会触发 scrape.yml 的 push 事件，几分钟内网页即可显示
   return json({ ok: true, id });
 }
 

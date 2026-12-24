@@ -1,0 +1,8786 @@
+[
+ {
+  "iata": "ABV",
+  "name": "Nnamdi Azikiwe International Airport",
+  "city": "Abuja",
+  "city_zh": "阿布贾",
+  "iso": "NG",
+  "country": "nigeria"
+ },
+ {
+  "iata": "ACC",
+  "name": "Kotoka International Airport",
+  "city": "Accra",
+  "city_zh": "阿克拉",
+  "iso": "GH",
+  "country": "ghana"
+ },
+ {
+  "iata": "ADD",
+  "name": "Addis Ababa Bole International Airport",
+  "city": "Addis Ababa",
+  "city_zh": "亚的斯亚贝巴",
+  "iso": "ET",
+  "country": "ethiopia"
+ },
+ {
+  "iata": "ADL",
+  "name": "Adelaide International Airport",
+  "city": "Adelaide",
+  "city_zh": "阿德莱德",
+  "iso": "AU",
+  "country": "australia"
+ },
+ {
+  "iata": "AKL",
+  "name": "Auckland International Airport",
+  "city": "Auckland",
+  "city_zh": "奥克兰",
+  "iso": "NZ",
+  "country": "new-zealand"
+ },
+ {
+  "iata": "ALA",
+  "name": "Almaty International Airport",
+  "city": "Almaty",
+  "city_zh": "阿拉木图",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "ALG",
+  "name": "Houari Boumediene Airport",
+  "city": "Algiers",
+  "city_zh": "阿尔及尔",
+  "iso": "DZ",
+  "country": "algeria"
+ },
+ {
+  "iata": "AMM",
+  "name": "Queen Alia International Airport",
+  "city": "Amman",
+  "city_zh": "安曼",
+  "iso": "JO",
+  "country": "jordan"
+ },
+ {
+  "iata": "AMS",
+  "name": "Amsterdam Airport Schiphol",
+  "city": "Amsterdam",
+  "city_zh": "阿姆斯特丹",
+  "iso": "NL",
+  "country": "netherlands"
+ },
+ {
+  "iata": "ANC",
+  "name": "Ted Stevens Anchorage International Airport",
+  "city": "Anchorage",
+  "city_zh": "安克雷奇",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "ARN",
+  "name": "Stockholm-Arlanda Airport",
+  "city": "Stockholm",
+  "city_zh": "斯德哥尔摩",
+  "iso": "SE",
+  "country": "sweden"
+ },
+ {
+  "iata": "ASB",
+  "name": "Ashgabat International Airport",
+  "city": "Ashgabat",
+  "city_zh": "阿什哈巴德",
+  "iso": "TM",
+  "country": "turkmenistan"
+ },
+ {
+  "iata": "ATH",
+  "name": "Athens Eleftherios Venizelos International Airport",
+  "city": "Spata-Artemida",
+  "city_zh": "雅典",
+  "iso": "GR",
+  "country": "greece"
+ },
+ {
+  "iata": "ATL",
+  "name": "Hartsfield Jackson Atlanta International Airport",
+  "city": "Atlanta",
+  "city_zh": "亚特兰大",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "AUH",
+  "name": "Zayed International Airport",
+  "city": "Abu Dhabi",
+  "city_zh": "阿布扎比",
+  "iso": "AE",
+  "country": "united-arab-emirates"
+ },
+ {
+  "iata": "BAH",
+  "name": "Bahrain International Airport",
+  "city": "Manama",
+  "city_zh": "麦纳麦",
+  "iso": "BH",
+  "country": "bahrain"
+ },
+ {
+  "iata": "BCN",
+  "name": "Josep Tarradellas Barcelona-El Prat Airport",
+  "city": "Barcelona",
+  "city_zh": "巴塞罗那",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "BEG",
+  "name": "Belgrade Nikola Tesla Airport",
+  "city": "Belgrade",
+  "city_zh": "贝尔格莱德",
+  "iso": "RS",
+  "country": "serbia"
+ },
+ {
+  "iata": "BER",
+  "name": "Berlin Brandenburg Airport",
+  "city": "Berlin",
+  "city_zh": "柏林",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "BEY",
+  "name": "Beirut Rafic Hariri International Airport",
+  "city": "Beirut",
+  "city_zh": "贝鲁特",
+  "iso": "LB",
+  "country": "lebanon"
+ },
+ {
+  "iata": "BGW",
+  "name": "Baghdad International Airport / New Al Muthana Air Base",
+  "city": "Baghdad",
+  "city_zh": "巴格达",
+  "iso": "IQ",
+  "country": "iraq"
+ },
+ {
+  "iata": "BHX",
+  "name": "Birmingham Airport",
+  "city": "Birmingham, West Midlands",
+  "city_zh": "伯明翰",
+  "iso": "GB",
+  "country": "united-kingdom"
+ },
+ {
+  "iata": "BKK",
+  "name": "Suvarnabhumi Airport",
+  "city": "Bangkok",
+  "city_zh": "曼谷",
+  "iso": "TH",
+  "country": "thailand"
+ },
+ {
+  "iata": "BLQ",
+  "name": "Bologna Guglielmo Marconi Airport",
+  "city": "Bologna",
+  "city_zh": "博洛尼亚",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "BLR",
+  "name": "Kempegowda International Airport Bengaluru",
+  "city": "Bengaluru",
+  "city_zh": "班加罗尔",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "BNE",
+  "name": "Brisbane International Airport",
+  "city": "Brisbane",
+  "city_zh": "布里斯班",
+  "iso": "AU",
+  "country": "australia"
+ },
+ {
+  "iata": "BOG",
+  "name": "El Dorado International Airport",
+  "city": "Bogota",
+  "city_zh": "波哥大",
+  "iso": "CO",
+  "country": "colombia"
+ },
+ {
+  "iata": "BOM",
+  "name": "Chhatrapati Shivaji Maharaj International Airport",
+  "city": "Mumbai",
+  "city_zh": "孟买",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "BOS",
+  "name": "Boston Logan International Airport",
+  "city": "Boston",
+  "city_zh": "波士顿",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "BRU",
+  "name": "Brussels Airport",
+  "city": "Zaventem",
+  "city_zh": "布鲁塞尔",
+  "iso": "BE",
+  "country": "belgium"
+ },
+ {
+  "iata": "BSL",
+  "name": "EuroAirport Basel–Mulhouse–Freiburg",
+  "city": "Bâle / Mulhouse",
+  "city_zh": "巴塞尔",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "BUD",
+  "name": "Budapest Liszt Ferenc International Airport",
+  "city": "Budapest",
+  "city_zh": "布达佩斯",
+  "iso": "HU",
+  "country": "hungary"
+ },
+ {
+  "iata": "CAI",
+  "name": "Cairo International Airport",
+  "city": "Cairo",
+  "city_zh": "开罗",
+  "iso": "EG",
+  "country": "egypt"
+ },
+ {
+  "iata": "CCU",
+  "name": "Netaji Subhash Chandra Bose International Airport",
+  "city": "Kolkata",
+  "city_zh": "加尔各答",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "CDG",
+  "name": "Charles de Gaulle International Airport",
+  "city": "Paris (Roissy-en-France, Val-d'Oise)",
+  "city_zh": "巴黎",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "CEB",
+  "name": "Mactan Cebu International Airport",
+  "city": "Cebu City/Lapu-Lapu City",
+  "city_zh": "宿务",
+  "iso": "PH",
+  "country": "philippines"
+ },
+ {
+  "iata": "CGK",
+  "name": "Soekarno-Hatta International Airport",
+  "city": "Jakarta",
+  "city_zh": "雅加达",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "CGN",
+  "name": "Cologne Bonn Airport",
+  "city": "Köln (Cologne)",
+  "city_zh": "科隆",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "CHC",
+  "name": "Christchurch International Airport",
+  "city": "Christchurch",
+  "city_zh": "基督城",
+  "iso": "NZ",
+  "country": "new-zealand"
+ },
+ {
+  "iata": "CMB",
+  "name": "Bandaranaike International Colombo Airport",
+  "city": "Colombo",
+  "city_zh": "科伦坡",
+  "iso": "LK",
+  "country": "sri-lanka"
+ },
+ {
+  "iata": "CMN",
+  "name": "Mohammed V International Airport",
+  "city": "Casablanca",
+  "city_zh": "卡萨布兰卡",
+  "iso": "MA",
+  "country": "morocco"
+ },
+ {
+  "iata": "CNX",
+  "name": "Chiang Mai International Airport",
+  "city": "Chiang Mai",
+  "city_zh": "清迈",
+  "iso": "TH",
+  "country": "thailand"
+ },
+ {
+  "iata": "CPH",
+  "name": "Copenhagen Kastrup Airport",
+  "city": "Copenhagen",
+  "city_zh": "哥本哈根",
+  "iso": "DK",
+  "country": "denmark"
+ },
+ {
+  "iata": "CPT",
+  "name": "Cape Town International Airport",
+  "city": "Cape Town",
+  "city_zh": "开普敦",
+  "iso": "ZA",
+  "country": "south-africa"
+ },
+ {
+  "iata": "CTS",
+  "name": "New Chitose Airport",
+  "city": "Sapporo",
+  "city_zh": "札幌",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "CUN",
+  "name": "Cancún International Airport",
+  "city": "Cancún",
+  "city_zh": "坎昆",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "CVG",
+  "name": "Cincinnati Northern Kentucky International Airport",
+  "city": "Cincinnati / Covington",
+  "city_zh": "辛辛那提",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "DAC",
+  "name": "Hazrat Shahjalal International Airport",
+  "city": "Dhaka",
+  "city_zh": "达卡",
+  "iso": "BD",
+  "country": "bangladesh"
+ },
+ {
+  "iata": "DAD",
+  "name": "Da Nang International Airport",
+  "city": "Da Nang",
+  "city_zh": "岘港",
+  "iso": "VN",
+  "country": "vietnam"
+ },
+ {
+  "iata": "DAR",
+  "name": "Julius Nyerere International Airport",
+  "city": "Dar es Salaam",
+  "city_zh": "达累斯萨拉姆",
+  "iso": "TZ",
+  "country": "tanzania"
+ },
+ {
+  "iata": "DEL",
+  "name": "Indira Gandhi International Airport",
+  "city": "New Delhi",
+  "city_zh": "新德里",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "DEN",
+  "name": "Denver International Airport",
+  "city": "Denver",
+  "city_zh": "丹佛",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "DFW",
+  "name": "Dallas Fort Worth International Airport",
+  "city": "Dallas-Fort Worth",
+  "city_zh": "达拉斯",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "DME",
+  "name": "Domodedovo International Airport",
+  "city": "Moscow",
+  "city_zh": "莫斯科",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "DMK",
+  "name": "Don Mueang International Airport",
+  "city": "Bangkok",
+  "city_zh": "曼谷",
+  "iso": "TH",
+  "country": "thailand"
+ },
+ {
+  "iata": "DMM",
+  "name": "King Fahd International Airport",
+  "city": "Ad Dammam",
+  "city_zh": "达曼",
+  "iso": "SA",
+  "country": "saudi-arabia"
+ },
+ {
+  "iata": "DOH",
+  "name": "Hamad International Airport",
+  "city": "Doha",
+  "city_zh": "多哈",
+  "iso": "QA",
+  "country": "qatar"
+ },
+ {
+  "iata": "DPS",
+  "name": "Denpasar I Gusti Ngurah Rai International Airport",
+  "city": "Kuta, Badung",
+  "city_zh": "巴厘岛",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "DSS",
+  "name": "Blaise Diagne International Airport",
+  "city": "Dakar",
+  "city_zh": "达喀尔",
+  "iso": "SN",
+  "country": "senegal"
+ },
+ {
+  "iata": "DTW",
+  "name": "Detroit Metropolitan Wayne County Airport",
+  "city": "Detroit",
+  "city_zh": "底特律",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "DUB",
+  "name": "Dublin Airport",
+  "city": "Dublin",
+  "city_zh": "都柏林",
+  "iso": "IE",
+  "country": "ireland"
+ },
+ {
+  "iata": "DUR",
+  "name": "King Shaka International Airport",
+  "city": "Durban",
+  "city_zh": "德班",
+  "iso": "ZA",
+  "country": "south-africa"
+ },
+ {
+  "iata": "DUS",
+  "name": "Düsseldorf Airport",
+  "city": "Düsseldorf",
+  "city_zh": "杜塞尔多夫",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "DWC",
+  "name": "Al Maktoum International Airport",
+  "city": "Dubai(Jebel Ali)",
+  "city_zh": "迪拜",
+  "iso": "AE",
+  "country": "united-arab-emirates"
+ },
+ {
+  "iata": "DXB",
+  "name": "Dubai International Airport",
+  "city": "Dubai",
+  "city_zh": "迪拜",
+  "iso": "AE",
+  "country": "united-arab-emirates"
+ },
+ {
+  "iata": "DYU",
+  "name": "Dushanbe International Airport",
+  "city": "Dushanbe",
+  "city_zh": "杜尚别",
+  "iso": "TJ",
+  "country": "tajikistan"
+ },
+ {
+  "iata": "EBB",
+  "name": "Entebbe International Airport",
+  "city": "Entebbe",
+  "city_zh": "恩德培（坎帕拉）",
+  "iso": "UG",
+  "country": "uganda"
+ },
+ {
+  "iata": "EDI",
+  "name": "Edinburgh Airport",
+  "city": "Ingliston, Edinburgh",
+  "city_zh": "爱丁堡",
+  "iso": "GB",
+  "country": "united-kingdom"
+ },
+ {
+  "iata": "ESB",
+  "name": "Esenboğa International Airport",
+  "city": "Ankara",
+  "city_zh": "安卡拉",
+  "iso": "TR",
+  "country": "turkey"
+ },
+ {
+  "iata": "EVN",
+  "name": "Zvartnots International Airport",
+  "city": "Yerevan",
+  "city_zh": "埃里温",
+  "iso": "AM",
+  "country": "armenia"
+ },
+ {
+  "iata": "EWR",
+  "name": "Newark Liberty International Airport",
+  "city": "Newark",
+  "city_zh": "纽约",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "EZE",
+  "name": "Ezeiza International Airport - Ministro Pistarini",
+  "city": "Buenos Aires (Ezeiza)",
+  "city_zh": "布宜诺斯艾利斯",
+  "iso": "AR",
+  "country": "argentina"
+ },
+ {
+  "iata": "FCO",
+  "name": "Rome–Fiumicino Leonardo da Vinci International Airport",
+  "city": "Rome",
+  "city_zh": "罗马",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "FRA",
+  "name": "Frankfurt Main Airport",
+  "city": "Frankfurt am Main",
+  "city_zh": "法兰克福",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "FUK",
+  "name": "Fukuoka Airport",
+  "city": "Fukuoka",
+  "city_zh": "福冈",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "GDL",
+  "name": "Guadalajara International Airport",
+  "city": "Guadalajara",
+  "city_zh": "瓜达拉哈拉",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "GIG",
+  "name": "Rio de Janeiro Galeão – Tom Jobim International Airport",
+  "city": "Rio De Janeiro",
+  "city_zh": "里约热内卢",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "GMP",
+  "name": "Seoul Gimpo International Airport",
+  "city": "Seoul",
+  "city_zh": "首尔",
+  "iso": "KR",
+  "country": "south-korea"
+ },
+ {
+  "iata": "GRU",
+  "name": "São Paulo/Guarulhos–Governor André Franco Montoro International Airport",
+  "city": "São Paulo",
+  "city_zh": "圣保罗",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "GVA",
+  "name": "Geneva International Airport",
+  "city": "Geneva",
+  "city_zh": "日内瓦",
+  "iso": "CH",
+  "country": "switzerland"
+ },
+ {
+  "iata": "GYD",
+  "name": "Heydar Aliyev International Airport",
+  "city": "Baku",
+  "city_zh": "巴库",
+  "iso": "AZ",
+  "country": "azerbaijan"
+ },
+ {
+  "iata": "GYE",
+  "name": "José Joaquín de Olmedo International Airport",
+  "city": "Guayaquil",
+  "city_zh": "瓜亚基尔",
+  "iso": "EC",
+  "country": "ecuador"
+ },
+ {
+  "iata": "HAM",
+  "name": "Hamburg Helmut Schmidt Airport",
+  "city": "Hamburg",
+  "city_zh": "汉堡",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "HAN",
+  "name": "Noi Bai International Airport",
+  "city": "Hanoi (Soc Son)",
+  "city_zh": "河内",
+  "iso": "VN",
+  "country": "vietnam"
+ },
+ {
+  "iata": "HEL",
+  "name": "Helsinki Vantaa Airport",
+  "city": "Helsinki (Vantaa)",
+  "city_zh": "赫尔辛基",
+  "iso": "FI",
+  "country": "finland"
+ },
+ {
+  "iata": "HKG",
+  "name": "Hong Kong International Airport",
+  "city": "Hong Kong",
+  "city_zh": "香港",
+  "iso": "HK",
+  "country": "hong-kong"
+ },
+ {
+  "iata": "HKT",
+  "name": "Phuket International Airport",
+  "city": "Phuket",
+  "city_zh": "普吉",
+  "iso": "TH",
+  "country": "thailand"
+ },
+ {
+  "iata": "HND",
+  "name": "Tokyo Haneda International Airport",
+  "city": "Tokyo",
+  "city_zh": "东京",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "HNL",
+  "name": "Daniel K. Inouye International Airport",
+  "city": "Honolulu, Oahu",
+  "city_zh": "檀香山",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "HYD",
+  "name": "Rajiv Gandhi International Airport",
+  "city": "Hyderabad",
+  "city_zh": "海得拉巴",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "IAD",
+  "name": "Washington Dulles International Airport",
+  "city": "Dulles",
+  "city_zh": "华盛顿",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "IAH",
+  "name": "George Bush Intercontinental Airport",
+  "city": "Houston",
+  "city_zh": "休斯顿",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "ICN",
+  "name": "Incheon International Airport",
+  "city": "Seoul",
+  "city_zh": "首尔",
+  "iso": "KR",
+  "country": "south-korea"
+ },
+ {
+  "iata": "IKA",
+  "name": "Imam Khomeini International Airport",
+  "city": "Tehran",
+  "city_zh": "德黑兰",
+  "iso": "IR",
+  "country": "iran"
+ },
+ {
+  "iata": "ISB",
+  "name": "Islamabad International Airport",
+  "city": "Attock",
+  "city_zh": "伊斯兰堡",
+  "iso": "PK",
+  "country": "pakistan"
+ },
+ {
+  "iata": "IST",
+  "name": "İstanbul Airport",
+  "city": "Istanbul",
+  "city_zh": "伊斯坦布尔",
+  "iso": "TR",
+  "country": "turkey"
+ },
+ {
+  "iata": "JED",
+  "name": "King Abdulaziz International Airport",
+  "city": "Jeddah",
+  "city_zh": "吉达",
+  "iso": "SA",
+  "country": "saudi-arabia"
+ },
+ {
+  "iata": "JFK",
+  "name": "John F. Kennedy International Airport",
+  "city": "New York",
+  "city_zh": "纽约",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "JNB",
+  "name": "O.R. Tambo International Airport",
+  "city": "Johannesburg",
+  "city_zh": "约翰内斯堡",
+  "iso": "ZA",
+  "country": "south-africa"
+ },
+ {
+  "iata": "KBP",
+  "name": "Boryspil International Airport",
+  "city": "Boryspil",
+  "city_zh": "基辅",
+  "iso": "UA",
+  "country": "ukraine"
+ },
+ {
+  "iata": "KEF",
+  "name": "Keflavik International Airport",
+  "city": "Reykjavík",
+  "city_zh": "雷克雅未克",
+  "iso": "IS",
+  "country": "iceland"
+ },
+ {
+  "iata": "KGL",
+  "name": "Kigali International Airport",
+  "city": "Kigali",
+  "city_zh": "基加利",
+  "iso": "RW",
+  "country": "rwanda"
+ },
+ {
+  "iata": "KHH",
+  "name": "Kaohsiung International Airport",
+  "city": "Kaohsiung (Xiaogang)",
+  "city_zh": "高雄",
+  "iso": "TW",
+  "country": "taiwan"
+ },
+ {
+  "iata": "KHI",
+  "name": "Jinnah International Airport",
+  "city": "Karachi",
+  "city_zh": "卡拉奇",
+  "iso": "PK",
+  "country": "pakistan"
+ },
+ {
+  "iata": "KIX",
+  "name": "Kansai International Airport",
+  "city": "Osaka",
+  "city_zh": "大阪",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "KJA",
+  "name": "Krasnoyarsk International Airport",
+  "city": "Krasnoyarsk",
+  "city_zh": "克拉斯诺亚尔斯克",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "KRK",
+  "name": "Kraków John Paul II International Airport",
+  "city": "Balice",
+  "city_zh": "克拉科夫",
+  "iso": "PL",
+  "country": "poland"
+ },
+ {
+  "iata": "KTI",
+  "name": "Techo International Airport",
+  "city": "Phnom Penh (Boeng Khyang)",
+  "city_zh": "金边",
+  "iso": "KH",
+  "country": "cambodia"
+ },
+ {
+  "iata": "KTM",
+  "name": "Tribhuvan International Airport",
+  "city": "Kathmandu",
+  "city_zh": "加德满都",
+  "iso": "NP",
+  "country": "nepal"
+ },
+ {
+  "iata": "KUL",
+  "name": "Kuala Lumpur International Airport",
+  "city": "Sepang",
+  "city_zh": "吉隆坡",
+  "iso": "MY",
+  "country": "malaysia"
+ },
+ {
+  "iata": "KWI",
+  "name": "Kuwait International Airport",
+  "city": "Kuwait City",
+  "city_zh": "科威特城",
+  "iso": "KW",
+  "country": "kuwait"
+ },
+ {
+  "iata": "LAD",
+  "name": "Quatro de Fevereiro International Airport",
+  "city": "Luanda",
+  "city_zh": "罗安达",
+  "iso": "AO",
+  "country": "angola"
+ },
+ {
+  "iata": "LAS",
+  "name": "Harry Reid International Airport",
+  "city": "Las Vegas",
+  "city_zh": "拉斯维加斯",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "LAX",
+  "name": "Los Angeles International Airport",
+  "city": "Los Angeles",
+  "city_zh": "洛杉矶",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "LED",
+  "name": "Pulkovo Airport",
+  "city": "St. Petersburg",
+  "city_zh": "圣彼得堡",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "LEJ",
+  "name": "Leipzig/Halle Airport",
+  "city": "Schkeuditz",
+  "city_zh": "莱比锡",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "LGA",
+  "name": "LaGuardia Airport",
+  "city": "New York",
+  "city_zh": "纽约",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "LGW",
+  "name": "London Gatwick Airport",
+  "city": "London",
+  "city_zh": "伦敦",
+  "iso": "GB",
+  "country": "united-kingdom"
+ },
+ {
+  "iata": "LHE",
+  "name": "Allama Iqbal International Airport",
+  "city": "Lahore",
+  "city_zh": "拉合尔",
+  "iso": "PK",
+  "country": "pakistan"
+ },
+ {
+  "iata": "LHR",
+  "name": "London Heathrow Airport",
+  "city": "London",
+  "city_zh": "伦敦",
+  "iso": "GB",
+  "country": "united-kingdom"
+ },
+ {
+  "iata": "LIM",
+  "name": "Jorge Chávez International Airport",
+  "city": "Lima",
+  "city_zh": "利马",
+  "iso": "PE",
+  "country": "peru"
+ },
+ {
+  "iata": "LIN",
+  "name": "Milano Linate Airport",
+  "city": "Segrate (MI)",
+  "city_zh": "米兰",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "LIS",
+  "name": "Lisbon Humberto Delgado Airport",
+  "city": "Lisbon",
+  "city_zh": "里斯本",
+  "iso": "PT",
+  "country": "portugal"
+ },
+ {
+  "iata": "LOS",
+  "name": "Murtala Muhammed International Airport",
+  "city": "Lagos",
+  "city_zh": "拉各斯",
+  "iso": "NG",
+  "country": "nigeria"
+ },
+ {
+  "iata": "LUX",
+  "name": "Luxembourg-Findel International Airport",
+  "city": "Luxembourg",
+  "city_zh": "卢森堡",
+  "iso": "LU",
+  "country": "luxembourg"
+ },
+ {
+  "iata": "LYS",
+  "name": "Lyon Saint-Exupéry Airport",
+  "city": "Colombier-Saugnieu, Rhône",
+  "city_zh": "里昂",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "MAA",
+  "name": "Chennai International Airport",
+  "city": "Chennai",
+  "city_zh": "金奈",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "MAD",
+  "name": "Adolfo Suárez Madrid–Barajas Airport",
+  "city": "Madrid",
+  "city_zh": "马德里",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "MAN",
+  "name": "Manchester Airport",
+  "city": "Manchester, Greater Manchester",
+  "city_zh": "曼彻斯特",
+  "iso": "GB",
+  "country": "united-kingdom"
+ },
+ {
+  "iata": "MCT",
+  "name": "Muscat International Airport",
+  "city": "Muscat/Seeb",
+  "city_zh": "马斯喀特",
+  "iso": "OM",
+  "country": "oman"
+ },
+ {
+  "iata": "MEL",
+  "name": "Melbourne Airport",
+  "city": "Melbourne",
+  "city_zh": "墨尔本",
+  "iso": "AU",
+  "country": "australia"
+ },
+ {
+  "iata": "MEM",
+  "name": "Frederick W. Smith International Airport",
+  "city": "Memphis",
+  "city_zh": "孟菲斯",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "MEX",
+  "name": "Mexico City Benito Juárez International Airport",
+  "city": "Mexico City",
+  "city_zh": "墨西哥城",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "MFM",
+  "name": "Macau International Airport",
+  "city": "Nossa Senhora do Carmo",
+  "city_zh": "澳门",
+  "iso": "MO",
+  "country": ""
+ },
+ {
+  "iata": "MIA",
+  "name": "Miami International Airport",
+  "city": "Miami",
+  "city_zh": "迈阿密",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "MLE",
+  "name": "Velana International Airport",
+  "city": "Malé",
+  "city_zh": "马累",
+  "iso": "MV",
+  "country": "maldives"
+ },
+ {
+  "iata": "MNL",
+  "name": "Ninoy Aquino International Airport",
+  "city": "Manila (Pasay)",
+  "city_zh": "马尼拉",
+  "iso": "PH",
+  "country": "philippines"
+ },
+ {
+  "iata": "MRS",
+  "name": "Marseille Provence Airport",
+  "city": "Marignane, Bouches-du-Rhône",
+  "city_zh": "马赛",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "MRU",
+  "name": "Sir Seewoosagur Ramgoolam International Airport",
+  "city": "Plaine Magnien",
+  "city_zh": "毛里求斯",
+  "iso": "MU",
+  "country": "mauritius"
+ },
+ {
+  "iata": "MSP",
+  "name": "Minneapolis–Saint Paul International Airport / Wold–Chamberlain Field",
+  "city": "Minneapolis",
+  "city_zh": "明尼阿波利斯",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "MSQ",
+  "name": "Minsk National Airport",
+  "city": "Minsk",
+  "city_zh": "明斯克",
+  "iso": "BY",
+  "country": "belarus"
+ },
+ {
+  "iata": "MTY",
+  "name": "Monterrey International Airport",
+  "city": "Monterrey",
+  "city_zh": "蒙特雷",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "MUC",
+  "name": "Munich Airport",
+  "city": "Munich",
+  "city_zh": "慕尼黑",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "MXP",
+  "name": "Milan Malpensa International Airport",
+  "city": "Ferno (VA)",
+  "city_zh": "米兰",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "NAP",
+  "name": "Naples International Airport",
+  "city": "Napoli",
+  "city_zh": "那不勒斯",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "NBO",
+  "name": "Jomo Kenyatta International Airport",
+  "city": "Nairobi",
+  "city_zh": "内罗毕",
+  "iso": "KE",
+  "country": "kenya"
+ },
+ {
+  "iata": "NCE",
+  "name": "Nice-Côte d'Azur Airport",
+  "city": "Nice, Alpes-Maritimes",
+  "city_zh": "尼斯",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "NGO",
+  "name": "Chubu Centrair International Airport",
+  "city": "Tokoname",
+  "city_zh": "名古屋",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "NQZ",
+  "name": "Nursultan Nazarbayev International Airport",
+  "city": "Astana",
+  "city_zh": "阿斯塔纳",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "NRT",
+  "name": "Narita International Airport",
+  "city": "Narita",
+  "city_zh": "东京",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "OKA",
+  "name": "Naha International Airport",
+  "city": "Naha",
+  "city_zh": "冲绳",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "OPO",
+  "name": "Francisco de Sá Carneiro Airport",
+  "city": "Porto",
+  "city_zh": "波尔图",
+  "iso": "PT",
+  "country": "portugal"
+ },
+ {
+  "iata": "ORD",
+  "name": "Chicago O'Hare International Airport",
+  "city": "Chicago",
+  "city_zh": "芝加哥",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "ORY",
+  "name": "Paris-Orly Airport",
+  "city": "Paris (Orly, Val-de-Marne)",
+  "city_zh": "巴黎",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "OSL",
+  "name": "Oslo Airport",
+  "city": "Oslo (Gardermoen)",
+  "city_zh": "奥斯陆",
+  "iso": "NO",
+  "country": "norway"
+ },
+ {
+  "iata": "OTP",
+  "name": "Bucharest Henri Coandă International Airport",
+  "city": "Otopeni",
+  "city_zh": "布加勒斯特",
+  "iso": "RO",
+  "country": "romania"
+ },
+ {
+  "iata": "OVB",
+  "name": "Novosibirsk Tolmachevo Airport",
+  "city": "Novosibirsk",
+  "city_zh": "新西伯利亚",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "PEN",
+  "name": "Penang International Airport",
+  "city": "Penang",
+  "city_zh": "槟城",
+  "iso": "MY",
+  "country": "malaysia"
+ },
+ {
+  "iata": "PER",
+  "name": "Perth International Airport",
+  "city": "Perth",
+  "city_zh": "珀斯",
+  "iso": "AU",
+  "country": "australia"
+ },
+ {
+  "iata": "PHL",
+  "name": "Philadelphia International Airport",
+  "city": "Philadelphia",
+  "city_zh": "费城",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "PHX",
+  "name": "Phoenix Sky Harbor International Airport",
+  "city": "Phoenix",
+  "city_zh": "菲尼克斯",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "PNH",
+  "name": "Phnom Penh International Airport",
+  "city": "Phnom Penh (Pou Senchey)",
+  "city_zh": "金边",
+  "iso": "KH",
+  "country": "cambodia"
+ },
+ {
+  "iata": "PRG",
+  "name": "Václav Havel Airport Prague",
+  "city": "Prague",
+  "city_zh": "布拉格",
+  "iso": "CZ",
+  "country": "czech-republic"
+ },
+ {
+  "iata": "PTY",
+  "name": "Tocumen International Airport",
+  "city": "Tocumen",
+  "city_zh": "巴拿马城",
+  "iso": "PA",
+  "country": "panama"
+ },
+ {
+  "iata": "PUS",
+  "name": "Gimhae International Airport",
+  "city": "Busan",
+  "city_zh": "釜山",
+  "iso": "KR",
+  "country": "south-korea"
+ },
+ {
+  "iata": "RGN",
+  "name": "Yangon International Airport",
+  "city": "Yangon",
+  "city_zh": "仰光",
+  "iso": "MM",
+  "country": "myanmar"
+ },
+ {
+  "iata": "RIX",
+  "name": "Riga International Airport",
+  "city": "Riga",
+  "city_zh": "里加",
+  "iso": "LV",
+  "country": "latvia"
+ },
+ {
+  "iata": "RUH",
+  "name": "King Khalid International Airport",
+  "city": "Riyadh",
+  "city_zh": "利雅得",
+  "iso": "SA",
+  "country": "saudi-arabia"
+ },
+ {
+  "iata": "SAW",
+  "name": "Istanbul Sabiha Gökçen International Airport",
+  "city": "Pendik, Istanbul",
+  "city_zh": "伊斯坦布尔",
+  "iso": "TR",
+  "country": "turkey"
+ },
+ {
+  "iata": "SCL",
+  "name": "Comodoro Arturo Merino Benítez International Airport",
+  "city": "Santiago",
+  "city_zh": "圣地亚哥",
+  "iso": "CL",
+  "country": "chile"
+ },
+ {
+  "iata": "SDF",
+  "name": "Louisville Muhammad Ali International Airport",
+  "city": "Louisville",
+  "city_zh": "路易斯维尔",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "SEA",
+  "name": "Seattle–Tacoma International Airport",
+  "city": "Seattle",
+  "city_zh": "西雅图",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "SFO",
+  "name": "San Francisco International Airport",
+  "city": "San Francisco",
+  "city_zh": "旧金山",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "SGN",
+  "name": "Tan Son Nhat International Airport",
+  "city": "Ho Chi Minh City",
+  "city_zh": "胡志明市",
+  "iso": "VN",
+  "country": "vietnam"
+ },
+ {
+  "iata": "SHJ",
+  "name": "Sharjah International Airport",
+  "city": "Sharjah",
+  "city_zh": "沙迦",
+  "iso": "AE",
+  "country": "united-arab-emirates"
+ },
+ {
+  "iata": "SIN",
+  "name": "Singapore Changi Airport",
+  "city": "Singapore",
+  "city_zh": "新加坡",
+  "iso": "SG",
+  "country": "singapore"
+ },
+ {
+  "iata": "SOF",
+  "name": "Sofia Airport",
+  "city": "Sofia",
+  "city_zh": "索非亚",
+  "iso": "BG",
+  "country": "bulgaria"
+ },
+ {
+  "iata": "STN",
+  "name": "London Stansted Airport",
+  "city": "London, Essex",
+  "city_zh": "伦敦",
+  "iso": "GB",
+  "country": "united-kingdom"
+ },
+ {
+  "iata": "STR",
+  "name": "Stuttgart Airport",
+  "city": "Stuttgart",
+  "city_zh": "斯图加特",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "SUB",
+  "name": "Juanda International Airport",
+  "city": "Surabaya",
+  "city_zh": "泗水",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "SVO",
+  "name": "Sheremetyevo International Airport",
+  "city": "Moscow",
+  "city_zh": "莫斯科",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "SVX",
+  "name": "Koltsovo Airport",
+  "city": "Yekaterinburg",
+  "city_zh": "叶卡捷琳堡",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "SYD",
+  "name": "Sydney Kingsford Smith International Airport",
+  "city": "Sydney (Mascot)",
+  "city_zh": "悉尼",
+  "iso": "AU",
+  "country": "australia"
+ },
+ {
+  "iata": "TAS",
+  "name": "Tashkent International Airport",
+  "city": "Tashkent",
+  "city_zh": "塔什干",
+  "iso": "UZ",
+  "country": "uzbekistan"
+ },
+ {
+  "iata": "TBS",
+  "name": "Tbilisi International Airport",
+  "city": "Tbilisi",
+  "city_zh": "第比利斯",
+  "iso": "GE",
+  "country": "georgia"
+ },
+ {
+  "iata": "TLL",
+  "name": "Lennart Meri Tallinn Airport",
+  "city": "Tallinn",
+  "city_zh": "塔林",
+  "iso": "EE",
+  "country": "estonia"
+ },
+ {
+  "iata": "TLV",
+  "name": "Ben Gurion International Airport",
+  "city": "Tel Aviv",
+  "city_zh": "特拉维夫",
+  "iso": "IL",
+  "country": "israel"
+ },
+ {
+  "iata": "TNR",
+  "name": "Ivato International Airport",
+  "city": "Antananarivo",
+  "city_zh": "塔那那利佛",
+  "iso": "MG",
+  "country": "madagascar"
+ },
+ {
+  "iata": "TPE",
+  "name": "Taiwan Taoyuan International Airport",
+  "city": "Taoyuan",
+  "city_zh": "台北",
+  "iso": "TW",
+  "country": "taiwan"
+ },
+ {
+  "iata": "TUN",
+  "name": "Tunis Carthage International Airport",
+  "city": "Tunis",
+  "city_zh": "突尼斯",
+  "iso": "TN",
+  "country": "tunisia"
+ },
+ {
+  "iata": "UBN",
+  "name": "Ulaanbaatar Chinggis Khaan International Airport",
+  "city": "Ulaanbaatar (Sergelen)",
+  "city_zh": "乌兰巴托",
+  "iso": "MN",
+  "country": "mongolia"
+ },
+ {
+  "iata": "UIO",
+  "name": "Mariscal Sucre International Airport",
+  "city": "Quito",
+  "city_zh": "基多",
+  "iso": "EC",
+  "country": "ecuador"
+ },
+ {
+  "iata": "ULN",
+  "name": "Buyant-Ukhaa International Airport",
+  "city": "Ulaanbaatar",
+  "city_zh": "乌兰巴托",
+  "iso": "MN",
+  "country": "mongolia"
+ },
+ {
+  "iata": "VCE",
+  "name": "Venice Marco Polo Airport",
+  "city": "Venezia (VE)",
+  "city_zh": "威尼斯",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "VCP",
+  "name": "Viracopos International Airport",
+  "city": "Campinas",
+  "city_zh": "坎皮纳斯",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "VIE",
+  "name": "Vienna International Airport",
+  "city": "Vienna",
+  "city_zh": "维也纳",
+  "iso": "AT",
+  "country": "austria"
+ },
+ {
+  "iata": "VKO",
+  "name": "Vnukovo International Airport",
+  "city": "Moscow",
+  "city_zh": "莫斯科",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "VNO",
+  "name": "Vilnius International Airport",
+  "city": "Vilnius",
+  "city_zh": "维尔纽斯",
+  "iso": "LT",
+  "country": "lithuania"
+ },
+ {
+  "iata": "VTE",
+  "name": "Wattay International Airport",
+  "city": "Vientiane",
+  "city_zh": "万象",
+  "iso": "LA",
+  "country": "laos"
+ },
+ {
+  "iata": "VVO",
+  "name": "Vladivostok International Airport",
+  "city": "Artyom",
+  "city_zh": "符拉迪沃斯托克",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "WAW",
+  "name": "Warsaw Chopin Airport",
+  "city": "Warsaw",
+  "city_zh": "华沙",
+  "iso": "PL",
+  "country": "poland"
+ },
+ {
+  "iata": "YUL",
+  "name": "Montreal / Pierre Elliott Trudeau International Airport",
+  "city": "Montréal",
+  "city_zh": "蒙特利尔",
+  "iso": "CA",
+  "country": "canada"
+ },
+ {
+  "iata": "YVR",
+  "name": "Vancouver International Airport",
+  "city": "Vancouver",
+  "city_zh": "温哥华",
+  "iso": "CA",
+  "country": "canada"
+ },
+ {
+  "iata": "YYC",
+  "name": "Calgary International Airport",
+  "city": "Calgary",
+  "city_zh": "卡尔加里",
+  "iso": "CA",
+  "country": "canada"
+ },
+ {
+  "iata": "YYZ",
+  "name": "Toronto Pearson International Airport",
+  "city": "Toronto",
+  "city_zh": "多伦多",
+  "iso": "CA",
+  "country": "canada"
+ },
+ {
+  "iata": "ZAG",
+  "name": "Zagreb Franjo Tuđman International Airport",
+  "city": "Velika Gorica",
+  "city_zh": "萨格勒布",
+  "iso": "HR",
+  "country": "croatia"
+ },
+ {
+  "iata": "ZRH",
+  "name": "Zürich Airport",
+  "city": "Zurich",
+  "city_zh": "苏黎世",
+  "iso": "CH",
+  "country": "switzerland"
+ },
+ {
+  "iata": "AAC",
+  "name": "El Arish International Airport",
+  "city": "El Arish",
+  "city_zh": "",
+  "iso": "EG",
+  "country": "egypt"
+ },
+ {
+  "iata": "AAE",
+  "name": "Annaba Rabah Bitat Airport",
+  "city": "Annaba",
+  "city_zh": "",
+  "iso": "DZ",
+  "country": "algeria"
+ },
+ {
+  "iata": "AAL",
+  "name": "Aalborg Airport",
+  "city": "Aalborg",
+  "city_zh": "",
+  "iso": "DK",
+  "country": "denmark"
+ },
+ {
+  "iata": "AAN",
+  "name": "Al Ain International Airport",
+  "city": "Al Ain",
+  "city_zh": "",
+  "iso": "AE",
+  "country": "united-arab-emirates"
+ },
+ {
+  "iata": "AAR",
+  "name": "Aarhus Airport",
+  "city": "Aarhus",
+  "city_zh": "",
+  "iso": "DK",
+  "country": "denmark"
+ },
+ {
+  "iata": "ABA",
+  "name": "Abakan International Airport",
+  "city": "Abakan",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "ABB",
+  "name": "Asaba International Airport",
+  "city": "Asaba",
+  "city_zh": "",
+  "iso": "NG",
+  "country": "nigeria"
+ },
+ {
+  "iata": "ABD",
+  "name": "Abadan Ayatollah Jami International Airport",
+  "city": "Abadan",
+  "city_zh": "",
+  "iso": "IR",
+  "country": "iran"
+ },
+ {
+  "iata": "ABJ",
+  "name": "Félix-Houphouët-Boigny International Airport",
+  "city": "Abidjan",
+  "city_zh": "",
+  "iso": "CI",
+  "country": "ivory-coast"
+ },
+ {
+  "iata": "ABQ",
+  "name": "Albuquerque International Sunport",
+  "city": "Albuquerque",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "ABZ",
+  "name": "Aberdeen International Airport",
+  "city": "Aberdeen",
+  "city_zh": "",
+  "iso": "GB",
+  "country": "united-kingdom"
+ },
+ {
+  "iata": "ACA",
+  "name": "General Juan N. Álvarez International Airport",
+  "city": "Acapulco",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "ACE",
+  "name": "César Manrique-Lanzarote Airport",
+  "city": "San Bartolomé",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "ADB",
+  "name": "Adnan Menderes International Airport",
+  "city": "Gaziemir",
+  "city_zh": "",
+  "iso": "TR",
+  "country": "turkey"
+ },
+ {
+  "iata": "ADE",
+  "name": "Aden International Airport",
+  "city": "Aden",
+  "city_zh": "",
+  "iso": "YE",
+  "country": "yemen"
+ },
+ {
+  "iata": "ADJ",
+  "name": "Marka International (Amman Civil) Airport",
+  "city": "Amman",
+  "city_zh": "",
+  "iso": "JO",
+  "country": "jordan"
+ },
+ {
+  "iata": "ADZ",
+  "name": "Gustavo Rojas Pinilla International Airport",
+  "city": "San Andrés",
+  "city_zh": "",
+  "iso": "CO",
+  "country": "colombia"
+ },
+ {
+  "iata": "AEP",
+  "name": "Aeroparque Jorge Newbery",
+  "city": "Buenos Aires",
+  "city_zh": "",
+  "iso": "AR",
+  "country": "argentina"
+ },
+ {
+  "iata": "AER",
+  "name": "Sochi International Airport",
+  "city": "Sochi",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "AES",
+  "name": "Ålesund Airport",
+  "city": "Ålesund",
+  "city_zh": "",
+  "iso": "NO",
+  "country": "norway"
+ },
+ {
+  "iata": "AEY",
+  "name": "Akureyri International Airport",
+  "city": "Akureyri",
+  "city_zh": "",
+  "iso": "IS",
+  "country": "iceland"
+ },
+ {
+  "iata": "AGA",
+  "name": "Al Massira Airport",
+  "city": "Agadir (Temsia)",
+  "city_zh": "",
+  "iso": "MA",
+  "country": "morocco"
+ },
+ {
+  "iata": "AGP",
+  "name": "Málaga-Costa del Sol Airport",
+  "city": "Málaga",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "AGT",
+  "name": "Guaraní International Airport",
+  "city": "Ciudad del Este",
+  "city_zh": "",
+  "iso": "PY",
+  "country": "paraguay"
+ },
+ {
+  "iata": "AGU",
+  "name": "Aguascalientes International Airport",
+  "city": "Aguascalientes",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "AHB",
+  "name": "Abha International Airport",
+  "city": "Abha",
+  "city_zh": "",
+  "iso": "SA",
+  "country": "saudi-arabia"
+ },
+ {
+  "iata": "AJF",
+  "name": "Al-Jawf International Airport",
+  "city": "Al-Jawf",
+  "city_zh": "",
+  "iso": "SA",
+  "country": "saudi-arabia"
+ },
+ {
+  "iata": "AKX",
+  "name": "Aktobe International Airport",
+  "city": "Aktobe",
+  "city_zh": "",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "ALB",
+  "name": "Albany International Airport",
+  "city": "Albany",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "ALC",
+  "name": "Alicante-Elche Miguel Hernández Airport",
+  "city": "Alicante",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "ALP",
+  "name": "Aleppo International Airport",
+  "city": "Aleppo",
+  "city_zh": "",
+  "iso": "SY",
+  "country": "syria"
+ },
+ {
+  "iata": "AMD",
+  "name": "Sardar Vallabh Patel International Airport",
+  "city": "Ahmedabad",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "AMQ",
+  "name": "Pattimura International Airport",
+  "city": "Ambon",
+  "city_zh": "",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "ANF",
+  "name": "Andrés Sabella Gálvez International Airport",
+  "city": "Antofagasta",
+  "city_zh": "",
+  "iso": "CL",
+  "country": "chile"
+ },
+ {
+  "iata": "ANU",
+  "name": "V. C. Bird International Airport",
+  "city": "Osbourn",
+  "city_zh": "",
+  "iso": "AG",
+  "country": "antigua-and-barbuda"
+ },
+ {
+  "iata": "AOE",
+  "name": "Hasan Polatkan Airport",
+  "city": "Eskişehir",
+  "city_zh": "",
+  "iso": "TR",
+  "country": "turkey"
+ },
+ {
+  "iata": "AOJ",
+  "name": "Aomori Airport",
+  "city": "Aomori",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "APL",
+  "name": "Nampula Airport",
+  "city": "Nampula",
+  "city_zh": "",
+  "iso": "MZ",
+  "country": "mozambique"
+ },
+ {
+  "iata": "APW",
+  "name": "Faleolo International Airport",
+  "city": "Apia",
+  "city_zh": "",
+  "iso": "WS",
+  "country": "samoa"
+ },
+ {
+  "iata": "AQI",
+  "name": "Qaisumah–Hafar Al-Batin International Airport",
+  "city": "Qaisumah",
+  "city_zh": "",
+  "iso": "SA",
+  "country": "saudi-arabia"
+ },
+ {
+  "iata": "AQJ",
+  "name": "King Hussein International Airport",
+  "city": "Aqaba",
+  "city_zh": "",
+  "iso": "JO",
+  "country": "jordan"
+ },
+ {
+  "iata": "AQP",
+  "name": "Rodríguez Ballón International Airport",
+  "city": "Arequipa",
+  "city_zh": "",
+  "iso": "PE",
+  "country": "peru"
+ },
+ {
+  "iata": "ASF",
+  "name": "Astrakhan Narimanovo Boris M. Kustodiev International Airport",
+  "city": "Astrakhan",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "ASR",
+  "name": "Kayseri Erkilet International Airport",
+  "city": "Kayseri",
+  "city_zh": "",
+  "iso": "TR",
+  "country": "turkey"
+ },
+ {
+  "iata": "ASU",
+  "name": "Silvio Pettirossi International Airport",
+  "city": "Asunción",
+  "city_zh": "",
+  "iso": "PY",
+  "country": "paraguay"
+ },
+ {
+  "iata": "ASW",
+  "name": "Aswan International Airport",
+  "city": "Aswan",
+  "city_zh": "",
+  "iso": "EG",
+  "country": "egypt"
+ },
+ {
+  "iata": "ATQ",
+  "name": "Sri Guru Ram Das Ji International Airport",
+  "city": "Amritsar",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "ATZ",
+  "name": "Asyut International Airport",
+  "city": "Asyut",
+  "city_zh": "",
+  "iso": "EG",
+  "country": "egypt"
+ },
+ {
+  "iata": "AUA",
+  "name": "Queen Beatrix International Airport",
+  "city": "Oranjestad",
+  "city_zh": "",
+  "iso": "AW",
+  "country": ""
+ },
+ {
+  "iata": "AUS",
+  "name": "Austin Bergstrom International Airport",
+  "city": "Austin",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "AVV",
+  "name": "Melbourne Avalon International Airport",
+  "city": "Geelong/Melbourne",
+  "city_zh": "",
+  "iso": "AU",
+  "country": "australia"
+ },
+ {
+  "iata": "AWA",
+  "name": "Hawassa International Airport",
+  "city": "Hawassa",
+  "city_zh": "",
+  "iso": "ET",
+  "country": "ethiopia"
+ },
+ {
+  "iata": "AWZ",
+  "name": "Qasem Soleimani International Airport",
+  "city": "Ahvaz",
+  "city_zh": "",
+  "iso": "IR",
+  "country": "iran"
+ },
+ {
+  "iata": "AYT",
+  "name": "Antalya International Airport",
+  "city": "Antalya",
+  "city_zh": "",
+  "iso": "TR",
+  "country": "turkey"
+ },
+ {
+  "iata": "AZI",
+  "name": "Al Bateen Executive Airport",
+  "city": "Abu Dhabi",
+  "city_zh": "",
+  "iso": "AE",
+  "country": "united-arab-emirates"
+ },
+ {
+  "iata": "BAQ",
+  "name": "Ernesto Cortissoz International Airport",
+  "city": "Barranquilla",
+  "city_zh": "",
+  "iso": "CO",
+  "country": "colombia"
+ },
+ {
+  "iata": "BAX",
+  "name": "Barnaul Gherman Titov International Airport",
+  "city": "Barnaul",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "BBI",
+  "name": "Biju Patnaik International Airport",
+  "city": "Bhubaneswar",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "BBK",
+  "name": "Kasane International Airport",
+  "city": "Kasane",
+  "city_zh": "",
+  "iso": "BW",
+  "country": "botswana"
+ },
+ {
+  "iata": "BBU",
+  "name": "Bucharest Băneasa Aurel Vlaicu International Airport",
+  "city": "Bucharest",
+  "city_zh": "",
+  "iso": "RO",
+  "country": "romania"
+ },
+ {
+  "iata": "BCD",
+  "name": "Bacolod-Silay International Airport",
+  "city": "Bacolod City",
+  "city_zh": "",
+  "iso": "PH",
+  "country": "philippines"
+ },
+ {
+  "iata": "BCM",
+  "name": "Bacău George Enescu International  Airport",
+  "city": "Bacău",
+  "city_zh": "",
+  "iso": "RO",
+  "country": "romania"
+ },
+ {
+  "iata": "BCU",
+  "name": "Sir Abubakar Tafawa Balewa Bauchi State International Airport",
+  "city": "Bauchi",
+  "city_zh": "",
+  "iso": "NG",
+  "country": "nigeria"
+ },
+ {
+  "iata": "BDA",
+  "name": "L.F. Wade International Airport",
+  "city": "Hamilton",
+  "city_zh": "",
+  "iso": "BM",
+  "country": ""
+ },
+ {
+  "iata": "BDJ",
+  "name": "Syamsudin Noor International Airport",
+  "city": "Banjarbaru",
+  "city_zh": "",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "BDL",
+  "name": "Bradley International Airport",
+  "city": "Hartford",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "BDQ",
+  "name": "Vadodara International Airport",
+  "city": "Vadodara",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "BDS",
+  "name": "Brindisi Airport",
+  "city": "Brindisi",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "BEL",
+  "name": "Val de Cans/Júlio Cezar Ribeiro International Airport",
+  "city": "Belém",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "BEM",
+  "name": "Beni Mellal Airport",
+  "city": "Oulad Yaich",
+  "city_zh": "",
+  "iso": "MA",
+  "country": "morocco"
+ },
+ {
+  "iata": "BEN",
+  "name": "Benina International Airport",
+  "city": "Benina",
+  "city_zh": "",
+  "iso": "LY",
+  "country": "libya"
+ },
+ {
+  "iata": "BES",
+  "name": "Brest Bretagne airport",
+  "city": "Brest",
+  "city_zh": "",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "BEW",
+  "name": "Beira International Airport",
+  "city": "Beira",
+  "city_zh": "",
+  "iso": "MZ",
+  "country": "mozambique"
+ },
+ {
+  "iata": "BFN",
+  "name": "Bram Fischer International Airport",
+  "city": "Bloemfontein",
+  "city_zh": "",
+  "iso": "ZA",
+  "country": "south-africa"
+ },
+ {
+  "iata": "BFS",
+  "name": "Belfast International Airport",
+  "city": "Belfast",
+  "city_zh": "",
+  "iso": "GB",
+  "country": "united-kingdom"
+ },
+ {
+  "iata": "BGF",
+  "name": "Bangui M'Poko International Airport",
+  "city": "Bangui",
+  "city_zh": "",
+  "iso": "CF",
+  "country": "central-african-republic"
+ },
+ {
+  "iata": "BGI",
+  "name": "Grantley Adams International Airport",
+  "city": "Bridgetown",
+  "city_zh": "",
+  "iso": "BB",
+  "country": "barbados"
+ },
+ {
+  "iata": "BGO",
+  "name": "Bergen Airport, Flesland",
+  "city": "Bergen",
+  "city_zh": "",
+  "iso": "NO",
+  "country": "norway"
+ },
+ {
+  "iata": "BGY",
+  "name": "Il Caravaggio International Airport",
+  "city": "Orio al Serio (BG)",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "BHK",
+  "name": "Bukhara International Airport",
+  "city": "Bukhara",
+  "city_zh": "",
+  "iso": "UZ",
+  "country": "uzbekistan"
+ },
+ {
+  "iata": "BHM",
+  "name": "Birmingham-Shuttlesworth International Airport",
+  "city": "Birmingham",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "BHO",
+  "name": "Raja Bhoj International Airport",
+  "city": "Bhopal",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "BIA",
+  "name": "Bastia-Poretta International airport",
+  "city": "Bastia",
+  "city_zh": "",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "BIO",
+  "name": "Bilbao Airport",
+  "city": "Bilbao",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "BJA",
+  "name": "Soummam–Abane Ramdane Airport",
+  "city": "Béjaïa",
+  "city_zh": "",
+  "iso": "DZ",
+  "country": "algeria"
+ },
+ {
+  "iata": "BJL",
+  "name": "Banjul International Airport",
+  "city": "Banjul (Yundum)",
+  "city_zh": "",
+  "iso": "GM",
+  "country": "gambia"
+ },
+ {
+  "iata": "BJM",
+  "name": "Bujumbura Melchior Ndadaye International Airport",
+  "city": "Bujumbura",
+  "city_zh": "",
+  "iso": "BI",
+  "country": "burundi"
+ },
+ {
+  "iata": "BJV",
+  "name": "Milas Bodrum International Airport",
+  "city": "Bodrum",
+  "city_zh": "",
+  "iso": "TR",
+  "country": "turkey"
+ },
+ {
+  "iata": "BJX",
+  "name": "Guanajuato International Airport",
+  "city": "Silao",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "BKI",
+  "name": "Kota Kinabalu International Airport",
+  "city": "Kota Kinabalu",
+  "city_zh": "",
+  "iso": "MY",
+  "country": "malaysia"
+ },
+ {
+  "iata": "BKO",
+  "name": "Modibo Keita International Airport",
+  "city": "Bamako",
+  "city_zh": "",
+  "iso": "ML",
+  "country": "mali"
+ },
+ {
+  "iata": "BLA",
+  "name": "General José Antonio Anzoategui International Airport",
+  "city": "Barcelona",
+  "city_zh": "",
+  "iso": "VE",
+  "country": "venezuela"
+ },
+ {
+  "iata": "BLJ",
+  "name": "Batna Mostefa Ben Boulaid Airport",
+  "city": "Batna",
+  "city_zh": "",
+  "iso": "DZ",
+  "country": "algeria"
+ },
+ {
+  "iata": "BLL",
+  "name": "Billund Airport",
+  "city": "Billund",
+  "city_zh": "",
+  "iso": "DK",
+  "country": "denmark"
+ },
+ {
+  "iata": "BLZ",
+  "name": "Chileka International Airport",
+  "city": "Blantyre",
+  "city_zh": "",
+  "iso": "MW",
+  "country": "malawi"
+ },
+ {
+  "iata": "BME",
+  "name": "Broome International Airport",
+  "city": "Broome",
+  "city_zh": "",
+  "iso": "AU",
+  "country": "australia"
+ },
+ {
+  "iata": "BNA",
+  "name": "Nashville International Airport",
+  "city": "Nashville",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "BND",
+  "name": "Bandar Abbas International Airport",
+  "city": "Bandar Abbas",
+  "city_zh": "",
+  "iso": "IR",
+  "country": "iran"
+ },
+ {
+  "iata": "BNX",
+  "name": "Banja Luka International Airport",
+  "city": "Mahovljani",
+  "city_zh": "",
+  "iso": "BA",
+  "country": "bosnia-and-herzegovina"
+ },
+ {
+  "iata": "BOD",
+  "name": "Bordeaux–Mérignac Airport",
+  "city": "Bordeaux",
+  "city_zh": "",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "BOI",
+  "name": "Boise Air Terminal/Gowen Field",
+  "city": "Boise",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "BOJ",
+  "name": "Burgas Airport",
+  "city": "Burgas",
+  "city_zh": "",
+  "iso": "BG",
+  "country": "bulgaria"
+ },
+ {
+  "iata": "BON",
+  "name": "Flamingo International Airport",
+  "city": "Kralendijk",
+  "city_zh": "",
+  "iso": "BQ",
+  "country": ""
+ },
+ {
+  "iata": "BOO",
+  "name": "Bodø Airport",
+  "city": "Bodø",
+  "city_zh": "",
+  "iso": "NO",
+  "country": "norway"
+ },
+ {
+  "iata": "BOY",
+  "name": "Bobo Dioulasso Airport",
+  "city": "Bobo Dioulasso",
+  "city_zh": "",
+  "iso": "BF",
+  "country": "burkina-faso"
+ },
+ {
+  "iata": "BPN",
+  "name": "Sultan Aji Muhammad Sulaiman Sepinggan International Airport",
+  "city": "Balikpapan",
+  "city_zh": "",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "BPS",
+  "name": "Porto Seguro International Airport",
+  "city": "Porto Seguro",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "BQT",
+  "name": "Brest International Airport",
+  "city": "Brest",
+  "city_zh": "",
+  "iso": "BY",
+  "country": "belarus"
+ },
+ {
+  "iata": "BRC",
+  "name": "Teniente Luis Candelaria International Airport",
+  "city": "San Carlos de Bariloche",
+  "city_zh": "",
+  "iso": "AR",
+  "country": "argentina"
+ },
+ {
+  "iata": "BRE",
+  "name": "Bremen Airport",
+  "city": "Bremen",
+  "city_zh": "",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "BRI",
+  "name": "Bari Karol Wojtyła International Airport",
+  "city": "Bari",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "BRM",
+  "name": "Jacinto Lara International Airport",
+  "city": "Barquisimeto",
+  "city_zh": "",
+  "iso": "VE",
+  "country": "venezuela"
+ },
+ {
+  "iata": "BRS",
+  "name": "Bristol Airport",
+  "city": "Bristol",
+  "city_zh": "",
+  "iso": "GB",
+  "country": "united-kingdom"
+ },
+ {
+  "iata": "BSA",
+  "name": "Bender Qassim International Airport",
+  "city": "Bosaso",
+  "city_zh": "",
+  "iso": "SO",
+  "country": "somalia"
+ },
+ {
+  "iata": "BSB",
+  "name": "Presidente Juscelino Kubitschek International Airport",
+  "city": "Brasília",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "BSG",
+  "name": "Bata International Airport",
+  "city": "Bata",
+  "city_zh": "",
+  "iso": "GQ",
+  "country": "equatorial-guinea"
+ },
+ {
+  "iata": "BSK",
+  "name": "Biskra - Mohamed Khider Airport",
+  "city": "Biskra",
+  "city_zh": "",
+  "iso": "DZ",
+  "country": "algeria"
+ },
+ {
+  "iata": "BSR",
+  "name": "Basra International Airport",
+  "city": "Basra",
+  "city_zh": "",
+  "iso": "IQ",
+  "country": "iraq"
+ },
+ {
+  "iata": "BSZ",
+  "name": "Manas International Airport",
+  "city": "Bishkek",
+  "city_zh": "",
+  "iso": "KG",
+  "country": "kyrgyzstan"
+ },
+ {
+  "iata": "BTH",
+  "name": "Hang Nadim International Airport",
+  "city": "Batam",
+  "city_zh": "",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "BTJ",
+  "name": "Sultan Iskandar Muda International Airport",
+  "city": "Banda Aceh",
+  "city_zh": "",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "BTS",
+  "name": "M. R. Štefánik Airport",
+  "city": "Bratislava",
+  "city_zh": "",
+  "iso": "SK",
+  "country": "slovakia"
+ },
+ {
+  "iata": "BUF",
+  "name": "Buffalo Niagara International Airport",
+  "city": "Buffalo",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "BUQ",
+  "name": "Joshua Mqabuko Nkomo International Airport",
+  "city": "Bulawayo",
+  "city_zh": "",
+  "iso": "ZW",
+  "country": "zimbabwe"
+ },
+ {
+  "iata": "BUR",
+  "name": "Hollywood Burbank/Bob Hope Airport",
+  "city": "Burbank",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "BUS",
+  "name": "Alexander Kartveli Batumi International Airport",
+  "city": "Batumi",
+  "city_zh": "",
+  "iso": "GE",
+  "country": "georgia"
+ },
+ {
+  "iata": "BVA",
+  "name": "Beauvais-Tillé airport",
+  "city": "Beauvais",
+  "city_zh": "",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "BVC",
+  "name": "Aristides Pereira International Airport",
+  "city": "Rabil",
+  "city_zh": "",
+  "iso": "CV",
+  "country": "cabo-verde"
+ },
+ {
+  "iata": "BWA",
+  "name": "Gautam Buddha International Airport",
+  "city": "Siddharthanagar (Bhairahawa)",
+  "city_zh": "",
+  "iso": "NP",
+  "country": "nepal"
+ },
+ {
+  "iata": "BWI",
+  "name": "Baltimore/Washington International Thurgood Marshall Airport",
+  "city": "Baltimore",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "BWN",
+  "name": "Brunei International Airport",
+  "city": "Bandar Seri Begawan",
+  "city_zh": "",
+  "iso": "BN",
+  "country": "brunei"
+ },
+ {
+  "iata": "BXY",
+  "name": "Baikonur Krayniy International Airport",
+  "city": "Baikonur",
+  "city_zh": "",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "BZE",
+  "name": "Philip S. W. Goldson International Airport",
+  "city": "Belize City",
+  "city_zh": "",
+  "iso": "BZ",
+  "country": "belize"
+ },
+ {
+  "iata": "BZV",
+  "name": "Maya-Maya International Airport",
+  "city": "Brazzaville",
+  "city_zh": "",
+  "iso": "CG",
+  "country": "congo"
+ },
+ {
+  "iata": "CAG",
+  "name": "Cagliari Elmas Airport",
+  "city": "Cagliari",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "CAP",
+  "name": "Cap Haitien International Airport",
+  "city": "Cap Haitien",
+  "city_zh": "",
+  "iso": "HT",
+  "country": "haiti"
+ },
+ {
+  "iata": "CAY",
+  "name": "Cayenne – Félix Eboué Airport",
+  "city": "Matoury",
+  "city_zh": "",
+  "iso": "GF",
+  "country": ""
+ },
+ {
+  "iata": "CBB",
+  "name": "Jorge Wilsterman International Airport",
+  "city": "Cochabamba",
+  "city_zh": "",
+  "iso": "BO",
+  "country": "bolivia"
+ },
+ {
+  "iata": "CCJ",
+  "name": "Calicut International Airport",
+  "city": "Calicut",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "CCK",
+  "name": "Cocos (Keeling) Islands Airport",
+  "city": "West Island",
+  "city_zh": "",
+  "iso": "CC",
+  "country": ""
+ },
+ {
+  "iata": "CCP",
+  "name": "Carriel Sur International Airport",
+  "city": "Concepcion",
+  "city_zh": "",
+  "iso": "CL",
+  "country": "chile"
+ },
+ {
+  "iata": "CCS",
+  "name": "Maiquetía Simón Bolívar International Airport",
+  "city": "Maiquetía",
+  "city_zh": "",
+  "iso": "VE",
+  "country": "venezuela"
+ },
+ {
+  "iata": "CEI",
+  "name": "Mae Fah Luang - Chiang Rai International Airport",
+  "city": "Chiang Rai",
+  "city_zh": "",
+  "iso": "TH",
+  "country": "thailand"
+ },
+ {
+  "iata": "CEK",
+  "name": "Kurchatov Chelyabinsk International Airport",
+  "city": "Chelyabinsk",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "CFE",
+  "name": "Clermont-Ferrand Auvergne airport",
+  "city": "Clermont-Ferrand",
+  "city_zh": "",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "CFK",
+  "name": "Chlef Aboubakr Belkaid International Airport",
+  "city": "Chlef",
+  "city_zh": "",
+  "iso": "DZ",
+  "country": "algeria"
+ },
+ {
+  "iata": "CFU",
+  "name": "Corfu Ioannis Kapodistrias International Airport",
+  "city": "Kerkyra (Corfu)",
+  "city_zh": "",
+  "iso": "GR",
+  "country": "greece"
+ },
+ {
+  "iata": "CGB",
+  "name": "Várzea Grande–Marechal Rondon International Airport",
+  "city": "Cuiabá",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "CGH",
+  "name": "Congonhas–Deputado Freitas Nobre Airport",
+  "city": "São Paulo",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "CGP",
+  "name": "Shah Amanat International Airport",
+  "city": "Chattogram (Chittagong)",
+  "city_zh": "",
+  "iso": "BD",
+  "country": "bangladesh"
+ },
+ {
+  "iata": "CGY",
+  "name": "Laguindingan International Airport",
+  "city": "Laguindingan",
+  "city_zh": "",
+  "iso": "PH",
+  "country": "philippines"
+ },
+ {
+  "iata": "CHQ",
+  "name": "Chania International Airport",
+  "city": "Souda",
+  "city_zh": "",
+  "iso": "GR",
+  "country": "greece"
+ },
+ {
+  "iata": "CHS",
+  "name": "Charleston International Airport",
+  "city": "Charleston",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "CIA",
+  "name": "Ciampino–G. B. Pastine International Airport",
+  "city": "Rome",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "CIT",
+  "name": "Shymkent International Airport",
+  "city": "Shymkent",
+  "city_zh": "",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "CIX",
+  "name": "Capitán FAP José A. Quiñones González International Airport",
+  "city": "Chiclayo",
+  "city_zh": "",
+  "iso": "PE",
+  "country": "peru"
+ },
+ {
+  "iata": "CJB",
+  "name": "Coimbatore International Airport",
+  "city": "Coimbatore",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "CJJ",
+  "name": "Cheongju International Airport",
+  "city": "Cheongju",
+  "city_zh": "",
+  "iso": "KR",
+  "country": "south-korea"
+ },
+ {
+  "iata": "CJS",
+  "name": "Abraham González International Airport",
+  "city": "Ciudad Juárez",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "CJU",
+  "name": "Jeju International Airport",
+  "city": "Jeju City",
+  "city_zh": "",
+  "iso": "KR",
+  "country": "south-korea"
+ },
+ {
+  "iata": "CKY",
+  "name": "Ahmed Sékou Touré International Airport",
+  "city": "Conakry",
+  "city_zh": "",
+  "iso": "GN",
+  "country": "guinea"
+ },
+ {
+  "iata": "CLE",
+  "name": "Cleveland Hopkins International Airport",
+  "city": "Cleveland",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "CLJ",
+  "name": "Avram Iancu Cluj International Airport",
+  "city": "Cluj-Napoca",
+  "city_zh": "",
+  "iso": "RO",
+  "country": "romania"
+ },
+ {
+  "iata": "CLO",
+  "name": "Alfonso Bonilla Aragon International Airport",
+  "city": "Cali",
+  "city_zh": "",
+  "iso": "CO",
+  "country": "colombia"
+ },
+ {
+  "iata": "CLT",
+  "name": "Charlotte Douglas International Airport",
+  "city": "Charlotte",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "CMH",
+  "name": "John Glenn Columbus International Airport",
+  "city": "Columbus",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "CMW",
+  "name": "Ignacio Agramonte International Airport",
+  "city": "Camaguey",
+  "city_zh": "",
+  "iso": "CU",
+  "country": "cuba"
+ },
+ {
+  "iata": "CND",
+  "name": "Mihail Kogălniceanu International Airport",
+  "city": "Constanța",
+  "city_zh": "",
+  "iso": "RO",
+  "country": "romania"
+ },
+ {
+  "iata": "CNF",
+  "name": "Tancredo Neves International Airport",
+  "city": "Belo Horizonte",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "CNN",
+  "name": "Kannur International Airport",
+  "city": "Kannur",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "CNS",
+  "name": "Cairns International Airport",
+  "city": "Cairns",
+  "city_zh": "",
+  "iso": "AU",
+  "country": "australia"
+ },
+ {
+  "iata": "COK",
+  "name": "Cochin International Airport",
+  "city": "Kochi",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "COO",
+  "name": "Cotonou Cadjehoun International Airport",
+  "city": "Cotonou",
+  "city_zh": "",
+  "iso": "BJ",
+  "country": "benin"
+ },
+ {
+  "iata": "COR",
+  "name": "Ingeniero Aeronáutico Ambrosio L.V. Taravella International Airport",
+  "city": "Cordoba",
+  "city_zh": "",
+  "iso": "AR",
+  "country": "argentina"
+ },
+ {
+  "iata": "COS",
+  "name": "Colorado Springs Airport",
+  "city": "Colorado Springs",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "COV",
+  "name": "Çukurova International Airport",
+  "city": "Tarsus",
+  "city_zh": "",
+  "iso": "TR",
+  "country": "turkey"
+ },
+ {
+  "iata": "CRA",
+  "name": "Craiova International Airport",
+  "city": "Craiova",
+  "city_zh": "",
+  "iso": "RO",
+  "country": "romania"
+ },
+ {
+  "iata": "CRD",
+  "name": "General Enrique Mosconi International Airport",
+  "city": "Comodoro Rivadavia",
+  "city_zh": "",
+  "iso": "AR",
+  "country": "argentina"
+ },
+ {
+  "iata": "CRK",
+  "name": "Clark International Airport / Clark Air Base",
+  "city": "Mabalacat",
+  "city_zh": "",
+  "iso": "PH",
+  "country": "philippines"
+ },
+ {
+  "iata": "CRL",
+  "name": "Brussels South Charleroi Airport",
+  "city": "Charleroi",
+  "city_zh": "",
+  "iso": "BE",
+  "country": "belgium"
+ },
+ {
+  "iata": "CRZ",
+  "name": "Türkmenabat International Airport",
+  "city": "Türkmenabat",
+  "city_zh": "",
+  "iso": "TM",
+  "country": "turkmenistan"
+ },
+ {
+  "iata": "CTA",
+  "name": "Catania-Fontanarossa Airport",
+  "city": "Catania",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "CTG",
+  "name": "Rafael Nuñez International Airport",
+  "city": "Cartagena",
+  "city_zh": "",
+  "iso": "CO",
+  "country": "colombia"
+ },
+ {
+  "iata": "CUL",
+  "name": "Bachigualato Federal International Airport",
+  "city": "Culiacán",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "CUR",
+  "name": "Hato International Airport",
+  "city": "Willemstad",
+  "city_zh": "",
+  "iso": "CW",
+  "country": ""
+ },
+ {
+  "iata": "CUU",
+  "name": "General Roberto Fierro Villalobos International Airport",
+  "city": "Chihuahua",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "CUZ",
+  "name": "Alejandro Velasco Astete International Airport",
+  "city": "Cusco",
+  "city_zh": "",
+  "iso": "PE",
+  "country": "peru"
+ },
+ {
+  "iata": "CWB",
+  "name": "Curitiba-Afonso Pena International Airport",
+  "city": "Curitiba",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "CWL",
+  "name": "Cardiff International Airport",
+  "city": "Cardiff",
+  "city_zh": "",
+  "iso": "GB",
+  "country": "united-kingdom"
+ },
+ {
+  "iata": "CXI",
+  "name": "Cassidy International Airport",
+  "city": "Kiritimati",
+  "city_zh": "",
+  "iso": "KI",
+  "country": "kiribati"
+ },
+ {
+  "iata": "CXR",
+  "name": "Cam Ranh International Airport / Cam Ranh Air Base",
+  "city": "Nha Trang/nha Trang aiurportCam Ranh",
+  "city_zh": "",
+  "iso": "VN",
+  "country": "vietnam"
+ },
+ {
+  "iata": "CZL",
+  "name": "Mohamed Boudiaf International Airport",
+  "city": "Constantine",
+  "city_zh": "",
+  "iso": "DZ",
+  "country": "algeria"
+ },
+ {
+  "iata": "CZM",
+  "name": "Cozumel International Airport",
+  "city": "Cozumel",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "DAL",
+  "name": "Dallas Love Field",
+  "city": "Dallas",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "DAM",
+  "name": "Damascus International Airport",
+  "city": "Damascus",
+  "city_zh": "",
+  "iso": "SY",
+  "country": "syria"
+ },
+ {
+  "iata": "DBB",
+  "name": "El Alamein International Airport",
+  "city": "El Alamein",
+  "city_zh": "",
+  "iso": "EG",
+  "country": "egypt"
+ },
+ {
+  "iata": "DBV",
+  "name": "Dubrovnik Ruđer Bošković Airport",
+  "city": "Dubrovnik",
+  "city_zh": "",
+  "iso": "HR",
+  "country": "croatia"
+ },
+ {
+  "iata": "DCA",
+  "name": "Ronald Reagan Washington National Airport",
+  "city": "Washington",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "DEB",
+  "name": "Debrecen International Airport",
+  "city": "Debrecen",
+  "city_zh": "",
+  "iso": "HU",
+  "country": "hungary"
+ },
+ {
+  "iata": "DHA",
+  "name": "King Abdulaziz Air Base",
+  "city": "Dhahran",
+  "city_zh": "",
+  "iso": "SA",
+  "country": "saudi-arabia"
+ },
+ {
+  "iata": "DIL",
+  "name": "Presidente Nicolau Lobato International Airport",
+  "city": "Dili",
+  "city_zh": "",
+  "iso": "TL",
+  "country": "timor-leste"
+ },
+ {
+  "iata": "DIR",
+  "name": "Aba Tenna Dejazmach Yilma International Airport",
+  "city": "Dire Dawa",
+  "city_zh": "",
+  "iso": "ET",
+  "country": "ethiopia"
+ },
+ {
+  "iata": "DJE",
+  "name": "Djerba Zarzis International Airport",
+  "city": "Mellita",
+  "city_zh": "",
+  "iso": "TN",
+  "country": "tunisia"
+ },
+ {
+  "iata": "DJG",
+  "name": "Tiska Djanet Airport",
+  "city": "Djanet",
+  "city_zh": "",
+  "iso": "DZ",
+  "country": "algeria"
+ },
+ {
+  "iata": "DJJ",
+  "name": "Dortheys Hiyo Eluay International Airport",
+  "city": "Sentani",
+  "city_zh": "",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "DJT",
+  "name": "President Donald J. Trump International Airport",
+  "city": "West Palm Beach",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "DKR",
+  "name": "Léopold Sédar Senghor International Airport",
+  "city": "Dakar",
+  "city_zh": "",
+  "iso": "SN",
+  "country": "senegal"
+ },
+ {
+  "iata": "DLA",
+  "name": "Douala International Airport",
+  "city": "Douala",
+  "city_zh": "",
+  "iso": "CM",
+  "country": "cameroon"
+ },
+ {
+  "iata": "DLM",
+  "name": "Dalaman International Airport",
+  "city": "Dalaman",
+  "city_zh": "",
+  "iso": "TR",
+  "country": "turkey"
+ },
+ {
+  "iata": "DMB",
+  "name": "Taraz International Airport",
+  "city": "Taraz",
+  "city_zh": "",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "DNA",
+  "name": "Kadena Air Base",
+  "city": "Okinawa",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "DQM",
+  "name": "Duqm International Airport",
+  "city": "Duqm",
+  "city_zh": "",
+  "iso": "OM",
+  "country": "oman"
+ },
+ {
+  "iata": "DRP",
+  "name": "Bicol International Airport",
+  "city": "Legazpi",
+  "city_zh": "",
+  "iso": "PH",
+  "country": "philippines"
+ },
+ {
+  "iata": "DRS",
+  "name": "Dresden Airport",
+  "city": "Dresden",
+  "city_zh": "",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "DRW",
+  "name": "Darwin International Airport / RAAF Darwin",
+  "city": "Darwin",
+  "city_zh": "",
+  "iso": "AU",
+  "country": "australia"
+ },
+ {
+  "iata": "DSM",
+  "name": "Des Moines International Airport",
+  "city": "Des Moines",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "DSY",
+  "name": "Dara Sakor International Airport",
+  "city": "Ta Noun",
+  "city_zh": "",
+  "iso": "KH",
+  "country": "cambodia"
+ },
+ {
+  "iata": "DTM",
+  "name": "Dortmund Airport",
+  "city": "Dortmund",
+  "city_zh": "",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "DVO",
+  "name": "Francisco Bangoy International Airport",
+  "city": "Davao",
+  "city_zh": "",
+  "iso": "PH",
+  "country": "philippines"
+ },
+ {
+  "iata": "DXN",
+  "name": "Noida International Airport",
+  "city": "Gautam Buddha Nagar",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "DZA",
+  "name": "Dzaoudzi Pamandzi International Airport",
+  "city": "Dzaoudzi",
+  "city_zh": "",
+  "iso": "YT",
+  "country": ""
+ },
+ {
+  "iata": "DZN",
+  "name": "Zhezkazgan National Airport",
+  "city": "Zhezkazgan",
+  "city_zh": "",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "EBL",
+  "name": "Erbil International Airport",
+  "city": "Arbil",
+  "city_zh": "",
+  "iso": "IQ",
+  "country": "iraq"
+ },
+ {
+  "iata": "ECN",
+  "name": "Ercan International Airport",
+  "city": "Tymbou (Kirklar)",
+  "city_zh": "",
+  "iso": "CY",
+  "country": "cyprus"
+ },
+ {
+  "iata": "EDL",
+  "name": "Eldoret International Airport",
+  "city": "Eldoret",
+  "city_zh": "",
+  "iso": "KE",
+  "country": "kenya"
+ },
+ {
+  "iata": "EDO",
+  "name": "Balıkesir Koca Seyit Airport",
+  "city": "Edremit",
+  "city_zh": "",
+  "iso": "TR",
+  "country": "turkey"
+ },
+ {
+  "iata": "EFL",
+  "name": "Kefalonia International Airport \"Anna Pollatou\"",
+  "city": "Kefallinia Island",
+  "city_zh": "",
+  "iso": "GR",
+  "country": "greece"
+ },
+ {
+  "iata": "EIN",
+  "name": "Eindhoven Airport",
+  "city": "Eindhoven",
+  "city_zh": "",
+  "iso": "NL",
+  "country": "netherlands"
+ },
+ {
+  "iata": "EIS",
+  "name": "Terrance B. Lettsome International Airport",
+  "city": "Beef Island",
+  "city_zh": "",
+  "iso": "VG",
+  "country": ""
+ },
+ {
+  "iata": "ELP",
+  "name": "El Paso International Airport",
+  "city": "El Paso",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "ELQ",
+  "name": "Prince Naif bin Abdulaziz International Airport",
+  "city": "Qassim",
+  "city_zh": "",
+  "iso": "SA",
+  "country": "saudi-arabia"
+ },
+ {
+  "iata": "ELS",
+  "name": "King Phalo Airport",
+  "city": "East London",
+  "city_zh": "",
+  "iso": "ZA",
+  "country": "south-africa"
+ },
+ {
+  "iata": "EMA",
+  "name": "East Midlands Airport",
+  "city": "Nottingham, Leicestershire",
+  "city_zh": "",
+  "iso": "GB",
+  "country": "united-kingdom"
+ },
+ {
+  "iata": "ENO",
+  "name": "Teniente Ramon A. Ayub Gonzalez International Airport",
+  "city": "Encarnación",
+  "city_zh": "",
+  "iso": "PY",
+  "country": "paraguay"
+ },
+ {
+  "iata": "ENU",
+  "name": "Akanu Ibiam International Airport",
+  "city": "Enegu",
+  "city_zh": "",
+  "iso": "NG",
+  "country": "nigeria"
+ },
+ {
+  "iata": "ERF",
+  "name": "Erfurt-Weimar Airport",
+  "city": "Erfurt",
+  "city_zh": "",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "ESM",
+  "name": "Carlos Concha Torres International Airport",
+  "city": "Tachina",
+  "city_zh": "",
+  "iso": "EC",
+  "country": "ecuador"
+ },
+ {
+  "iata": "ETM",
+  "name": "Ramon International Airport",
+  "city": "Eilat",
+  "city_zh": "",
+  "iso": "IL",
+  "country": "israel"
+ },
+ {
+  "iata": "EUN",
+  "name": "Laayoune Hassan I International Airport",
+  "city": "El Aaiún",
+  "city_zh": "",
+  "iso": "EH",
+  "country": ""
+ },
+ {
+  "iata": "EVE",
+  "name": "Harstad/Narvik Airport",
+  "city": "Evenes",
+  "city_zh": "",
+  "iso": "NO",
+  "country": "norway"
+ },
+ {
+  "iata": "FAE",
+  "name": "Vágar Airport",
+  "city": "Vágar",
+  "city_zh": "",
+  "iso": "FO",
+  "country": ""
+ },
+ {
+  "iata": "FAO",
+  "name": "Faro - Gago Coutinho International Airport",
+  "city": "Faro",
+  "city_zh": "",
+  "iso": "PT",
+  "country": "portugal"
+ },
+ {
+  "iata": "FAT",
+  "name": "Fresno Yosemite International Airport",
+  "city": "Fresno",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "FBM",
+  "name": "Lubumbashi International Airport",
+  "city": "Lubumbashi",
+  "city_zh": "",
+  "iso": "CD",
+  "country": "democratic-republic-of-the-congo"
+ },
+ {
+  "iata": "FDF",
+  "name": "Martinique Aimé Césaire International Airport",
+  "city": "Fort-de-France",
+  "city_zh": "",
+  "iso": "MQ",
+  "country": ""
+ },
+ {
+  "iata": "FDH",
+  "name": "Bodensee Airport Friedrichshafen",
+  "city": "Friedrichshafen",
+  "city_zh": "",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "FEZ",
+  "name": "Fes Saïss International Airport",
+  "city": "Saïss",
+  "city_zh": "",
+  "iso": "MA",
+  "country": "morocco"
+ },
+ {
+  "iata": "FIH",
+  "name": "Ndjili International Airport",
+  "city": "Kinshasa",
+  "city_zh": "",
+  "iso": "CD",
+  "country": "democratic-republic-of-the-congo"
+ },
+ {
+  "iata": "FJR",
+  "name": "Fujairah International Airport",
+  "city": "Fujairah",
+  "city_zh": "",
+  "iso": "AE",
+  "country": "united-arab-emirates"
+ },
+ {
+  "iata": "FKB",
+  "name": "Karlsruhe Baden-Baden Airport",
+  "city": "Rheinmünster",
+  "city_zh": "",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "FKI",
+  "name": "Bangoka International Airport",
+  "city": "Kisangani",
+  "city_zh": "",
+  "iso": "CD",
+  "country": "democratic-republic-of-the-congo"
+ },
+ {
+  "iata": "FLL",
+  "name": "Fort Lauderdale Hollywood International Airport",
+  "city": "Fort Lauderdale",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "FLN",
+  "name": "Hercílio Luz International Airport",
+  "city": "Florianópolis",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "FLR",
+  "name": "Florence Airport, Peretola",
+  "city": "Firenze (FI)",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "FMM",
+  "name": "Memmingen Allgau Airport",
+  "city": "Memmingen",
+  "city_zh": "",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "FMO",
+  "name": "Münster Osnabrück Airport",
+  "city": "Greven",
+  "city_zh": "",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "FNA",
+  "name": "Lungi International Airport",
+  "city": "Freetown (Lungi-Town)",
+  "city_zh": "",
+  "iso": "SL",
+  "country": "sierra-leone"
+ },
+ {
+  "iata": "FNC",
+  "name": "Cristiano Ronaldo International Airport",
+  "city": "Funchal",
+  "city_zh": "",
+  "iso": "PT",
+  "country": "portugal"
+ },
+ {
+  "iata": "FNJ",
+  "name": "Pyongyang Sunan International Airport",
+  "city": "Pyongyang",
+  "city_zh": "",
+  "iso": "KP",
+  "country": "north-korea"
+ },
+ {
+  "iata": "FOR",
+  "name": "Pinto Martins International Airport",
+  "city": "Fortaleza",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "FPO",
+  "name": "Grand Bahama International Airport",
+  "city": "Freeport",
+  "city_zh": "",
+  "iso": "BS",
+  "country": "bahamas"
+ },
+ {
+  "iata": "FRW",
+  "name": "Phillip Gaonwe Matante International Airport",
+  "city": "Francistown",
+  "city_zh": "",
+  "iso": "BW",
+  "country": "botswana"
+ },
+ {
+  "iata": "FSC",
+  "name": "Figari Sud-Corse Airport",
+  "city": "Figari",
+  "city_zh": "",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "FSZ",
+  "name": "Mount Fuji Shizuoka Airport",
+  "city": "Makinohara / Shimada",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "FUE",
+  "name": "Fuerteventura Airport",
+  "city": "El Matorral",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "GAN",
+  "name": "Gan International Airport",
+  "city": "Gan",
+  "city_zh": "",
+  "iso": "MV",
+  "country": "maldives"
+ },
+ {
+  "iata": "GAU",
+  "name": "Lokpriya Gopinath Bordoloi International Airport",
+  "city": "Guwahati",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "GBE",
+  "name": "Sir Seretse Khama International Airport",
+  "city": "Gaborone",
+  "city_zh": "",
+  "iso": "BW",
+  "country": "botswana"
+ },
+ {
+  "iata": "GCM",
+  "name": "Owen Roberts International Airport",
+  "city": "George Town",
+  "city_zh": "",
+  "iso": "KY",
+  "country": ""
+ },
+ {
+  "iata": "GDN",
+  "name": "Gdańsk Lech Wałęsa Airport",
+  "city": "Gdańsk",
+  "city_zh": "",
+  "iso": "PL",
+  "country": "poland"
+ },
+ {
+  "iata": "GEG",
+  "name": "Spokane International Airport",
+  "city": "Spokane",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "GEO",
+  "name": "Cheddi Jagan International Airport",
+  "city": "Georgetown",
+  "city_zh": "",
+  "iso": "GY",
+  "country": "guyana"
+ },
+ {
+  "iata": "GES",
+  "name": "General Santos International Airport",
+  "city": "General Santos",
+  "city_zh": "",
+  "iso": "PH",
+  "country": "philippines"
+ },
+ {
+  "iata": "GHV",
+  "name": "Brașov-Ghimbav International Airport",
+  "city": "Brașov (Ghimbav)",
+  "city_zh": "",
+  "iso": "RO",
+  "country": "romania"
+ },
+ {
+  "iata": "GIB",
+  "name": "Gibraltar Airport",
+  "city": "Gibraltar",
+  "city_zh": "",
+  "iso": "GI",
+  "country": ""
+ },
+ {
+  "iata": "GJL",
+  "name": "Jijel Ferhat Abbas Airport",
+  "city": "Tahir",
+  "city_zh": "",
+  "iso": "DZ",
+  "country": "algeria"
+ },
+ {
+  "iata": "GLA",
+  "name": "Glasgow Airport",
+  "city": "Glasgow",
+  "city_zh": "",
+  "iso": "GB",
+  "country": "united-kingdom"
+ },
+ {
+  "iata": "GND",
+  "name": "Maurice Bishop International Airport",
+  "city": "Saint George's",
+  "city_zh": "",
+  "iso": "GD",
+  "country": "grenada"
+ },
+ {
+  "iata": "GNJ",
+  "name": "Ganja International Airport",
+  "city": "Ganja",
+  "city_zh": "",
+  "iso": "AZ",
+  "country": "azerbaijan"
+ },
+ {
+  "iata": "GNY",
+  "name": "Şanlıurfa GAP Airport",
+  "city": "Şanlıurfa",
+  "city_zh": "",
+  "iso": "TR",
+  "country": "turkey"
+ },
+ {
+  "iata": "GOA",
+  "name": "Genoa Cristoforo Colombo Airport",
+  "city": "Genova (GE)",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "GOH",
+  "name": "Nuuk International Airport",
+  "city": "Nuuk",
+  "city_zh": "",
+  "iso": "GL",
+  "country": ""
+ },
+ {
+  "iata": "GOI",
+  "name": "Goa Dabolim International Airport",
+  "city": "Vasco da Gama",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "GOJ",
+  "name": "Nizhny Novgorod / Strigino International Airport",
+  "city": "Nizhny Novgorod",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "GOM",
+  "name": "Goma International Airport",
+  "city": "Goma",
+  "city_zh": "",
+  "iso": "CD",
+  "country": "democratic-republic-of-the-congo"
+ },
+ {
+  "iata": "GOT",
+  "name": "Göteborg Landvetter Airport",
+  "city": "Göteborg",
+  "city_zh": "",
+  "iso": "SE",
+  "country": "sweden"
+ },
+ {
+  "iata": "GOU",
+  "name": "Garoua International Airport",
+  "city": "Garoua",
+  "city_zh": "",
+  "iso": "CM",
+  "country": "cameroon"
+ },
+ {
+  "iata": "GOX",
+  "name": "Manohar International Airport",
+  "city": "Mopa",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "GRJ",
+  "name": "George Airport",
+  "city": "George",
+  "city_zh": "",
+  "iso": "ZA",
+  "country": "south-africa"
+ },
+ {
+  "iata": "GRO",
+  "name": "Girona-Costa Brava Airport",
+  "city": "Girona",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "GRQ",
+  "name": "Groningen Airport Eelde",
+  "city": "Groningen",
+  "city_zh": "",
+  "iso": "NL",
+  "country": "netherlands"
+ },
+ {
+  "iata": "GRR",
+  "name": "Gerald R. Ford International Airport",
+  "city": "Grand Rapids",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "GRV",
+  "name": "Akhmat Kadyrov Grozny International Airport",
+  "city": "Grozny",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "GRZ",
+  "name": "Graz Airport",
+  "city": "Feldkirchen bei Graz",
+  "city_zh": "",
+  "iso": "AT",
+  "country": "austria"
+ },
+ {
+  "iata": "GSM",
+  "name": "Qeshm International Airport",
+  "city": "Qeshm(Dayrestan)",
+  "city_zh": "",
+  "iso": "IR",
+  "country": "iran"
+ },
+ {
+  "iata": "GSO",
+  "name": "Piedmont Triad International Airport",
+  "city": "Greensboro",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "GSV",
+  "name": "Gagarin International Airport",
+  "city": "Saratov",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "GUA",
+  "name": "La Aurora International Airport",
+  "city": "Guatemala City",
+  "city_zh": "",
+  "iso": "GT",
+  "country": "guatemala"
+ },
+ {
+  "iata": "GUM",
+  "name": "Antonio B. Won Pat International Airport",
+  "city": "Hagåtña",
+  "city_zh": "",
+  "iso": "GU",
+  "country": ""
+ },
+ {
+  "iata": "GUW",
+  "name": "Atyrau International Airport",
+  "city": "Atyrau",
+  "city_zh": "",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "GWD",
+  "name": "New Gwadar International Airport",
+  "city": "Gurandani",
+  "city_zh": "",
+  "iso": "PK",
+  "country": "pakistan"
+ },
+ {
+  "iata": "GXF",
+  "name": "Seiyun Hadhramaut International Airport",
+  "city": "Seiyun",
+  "city_zh": "",
+  "iso": "YE",
+  "country": "yemen"
+ },
+ {
+  "iata": "GYN",
+  "name": "Santa Genoveva International Airport",
+  "city": "Goiânia",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "GZT",
+  "name": "Gaziantep Oğuzeli International Airport",
+  "city": "Gaziantep",
+  "city_zh": "",
+  "iso": "TR",
+  "country": "turkey"
+ },
+ {
+  "iata": "HAJ",
+  "name": "Hannover Airport",
+  "city": "Hannover",
+  "city_zh": "",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "HAQ",
+  "name": "Hanimaadhoo International Airport",
+  "city": "Haa Dhaalu Atoll",
+  "city_zh": "",
+  "iso": "MV",
+  "country": "maldives"
+ },
+ {
+  "iata": "HAS",
+  "name": "Hail International Airport",
+  "city": "Hail",
+  "city_zh": "",
+  "iso": "SA",
+  "country": "saudi-arabia"
+ },
+ {
+  "iata": "HAV",
+  "name": "José Martí International Airport",
+  "city": "Havana",
+  "city_zh": "",
+  "iso": "CU",
+  "country": "cuba"
+ },
+ {
+  "iata": "HBA",
+  "name": "Hobart International Airport",
+  "city": "Hobart (Cambridge)",
+  "city_zh": "",
+  "iso": "AU",
+  "country": "australia"
+ },
+ {
+  "iata": "HBE",
+  "name": "Alexandria International Airport",
+  "city": "Alexandria",
+  "city_zh": "",
+  "iso": "EG",
+  "country": "egypt"
+ },
+ {
+  "iata": "HDY",
+  "name": "Hat Yai International Airport",
+  "city": "Hat Yai",
+  "city_zh": "",
+  "iso": "TH",
+  "country": "thailand"
+ },
+ {
+  "iata": "HEA",
+  "name": "Herat - Khwaja Abdullah Ansari International Airport",
+  "city": "Guzara",
+  "city_zh": "",
+  "iso": "AF",
+  "country": "afghanistan"
+ },
+ {
+  "iata": "HER",
+  "name": "Heraklion International Nikos Kazantzakis Airport",
+  "city": "Heraklion",
+  "city_zh": "",
+  "iso": "GR",
+  "country": "greece"
+ },
+ {
+  "iata": "HGA",
+  "name": "Egal International Airport",
+  "city": "Hargeisa",
+  "city_zh": "",
+  "iso": "SO",
+  "country": "somalia"
+ },
+ {
+  "iata": "HHN",
+  "name": "Frankfurt-Hahn Airport",
+  "city": "Frankfurt am Main (Lautzenhausen)",
+  "city_zh": "",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "HIJ",
+  "name": "Hiroshima Airport",
+  "city": "Hiroshima",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "HIR",
+  "name": "Honiara International Airport",
+  "city": "Honiara",
+  "city_zh": "",
+  "iso": "SB",
+  "country": "solomon-islands"
+ },
+ {
+  "iata": "HKD",
+  "name": "Hakodate Airport",
+  "city": "Hakodate",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "HLA",
+  "name": "Lanseria International Airport",
+  "city": "Johannesburg",
+  "city_zh": "",
+  "iso": "ZA",
+  "country": "south-africa"
+ },
+ {
+  "iata": "HLP",
+  "name": "Halim Perdanakusuma International Airport",
+  "city": "Jakarta",
+  "city_zh": "",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "HMB",
+  "name": "Suhaj International Airport",
+  "city": "Suhaj",
+  "city_zh": "",
+  "iso": "EG",
+  "country": "egypt"
+ },
+ {
+  "iata": "HMO",
+  "name": "General Ignacio L. Pesqueira International Airport",
+  "city": "Hermosillo",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "HOF",
+  "name": "Al-Ahsa International Airport",
+  "city": "Hofuf",
+  "city_zh": "",
+  "iso": "SA",
+  "country": "saudi-arabia"
+ },
+ {
+  "iata": "HOG",
+  "name": "Frank Pais International Airport",
+  "city": "Holguin",
+  "city_zh": "",
+  "iso": "CU",
+  "country": "cuba"
+ },
+ {
+  "iata": "HOU",
+  "name": "William P. Hobby Airport",
+  "city": "Houston",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "HPH",
+  "name": "Cat Bi International Airport",
+  "city": "Haiphong (Hai An)",
+  "city_zh": "",
+  "iso": "VN",
+  "country": "vietnam"
+ },
+ {
+  "iata": "HRE",
+  "name": "Robert Gabriel Mugabe International Airport",
+  "city": "Harare",
+  "city_zh": "",
+  "iso": "ZW",
+  "country": "zimbabwe"
+ },
+ {
+  "iata": "HRG",
+  "name": "Hurghada International Airport",
+  "city": "Hurghada",
+  "city_zh": "",
+  "iso": "EG",
+  "country": "egypt"
+ },
+ {
+  "iata": "HSA",
+  "name": "Hazrat Sultan International Airport",
+  "city": "Turkıstan",
+  "city_zh": "",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "HSG",
+  "name": "Kyushu Saga International Airport",
+  "city": "Saga",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "HSR",
+  "name": "Rajkot International Airport",
+  "city": "Rajkot",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "HSS",
+  "name": "Maharaja Agrasen International Airport",
+  "city": "Hisar",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "HTA",
+  "name": "Chita-Kadala International Airport",
+  "city": "Chita",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "HUI",
+  "name": "Phu Bai International Airport",
+  "city": "Huế",
+  "city_zh": "",
+  "iso": "VN",
+  "country": "vietnam"
+ },
+ {
+  "iata": "HUN",
+  "name": "Hualien Chiashan Airport",
+  "city": "Hualien City",
+  "city_zh": "",
+  "iso": "TW",
+  "country": "taiwan"
+ },
+ {
+  "iata": "HUX",
+  "name": "Bahías de Huatulco International Airport",
+  "city": "Huatulco",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "HWR",
+  "name": "Halwara International Airport",
+  "city": "Halwara",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "IAR",
+  "name": "Golden Ring Yaroslavl International Airport",
+  "city": "Tunoshna",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "IAS",
+  "name": "Iaşi International Airport",
+  "city": "Iaşi",
+  "city_zh": "",
+  "iso": "RO",
+  "country": "romania"
+ },
+ {
+  "iata": "IBR",
+  "name": "Ibaraki Airport",
+  "city": "Omitama",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "IBZ",
+  "name": "Ibiza Airport",
+  "city": "Ibiza (Eivissa)",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "IDR",
+  "name": "Devi Ahilya Bai Holkar International Airport",
+  "city": "Indore",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "IFN",
+  "name": "Isfahan Shahid Beheshti International Airport",
+  "city": "Isfahan",
+  "city_zh": "",
+  "iso": "IR",
+  "country": "iran"
+ },
+ {
+  "iata": "IGU",
+  "name": "Cataratas International Airport",
+  "city": "Foz do Iguaçu",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "IKT",
+  "name": "Irkutsk International Airport",
+  "city": "Irkutsk",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "IKU",
+  "name": "Issyk-Kul International Airport",
+  "city": "Tamchy",
+  "city_zh": "",
+  "iso": "KG",
+  "country": "kyrgyzstan"
+ },
+ {
+  "iata": "ILO",
+  "name": "Iloilo International Airport",
+  "city": "Cabatuan",
+  "city_zh": "",
+  "iso": "PH",
+  "country": "philippines"
+ },
+ {
+  "iata": "ILR",
+  "name": "General Tunde Idiagbon International Airport",
+  "city": "Ilorin/Ogbomosho",
+  "city_zh": "",
+  "iso": "NG",
+  "country": "nigeria"
+ },
+ {
+  "iata": "IMF",
+  "name": "Bir Tikendrajit International Airport",
+  "city": "Imphal",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "IND",
+  "name": "Indianapolis International Airport",
+  "city": "Indianapolis",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "INI",
+  "name": "Niš Constantine the Great Airport",
+  "city": "Niš",
+  "city_zh": "",
+  "iso": "RS",
+  "country": "serbia"
+ },
+ {
+  "iata": "INN",
+  "name": "Innsbruck Airport",
+  "city": "Innsbruck",
+  "city_zh": "",
+  "iso": "AT",
+  "country": "austria"
+ },
+ {
+  "iata": "IOM",
+  "name": "Isle of Man Airport",
+  "city": "Castletown, Rushen",
+  "city_zh": "",
+  "iso": "IM",
+  "country": ""
+ },
+ {
+  "iata": "IPC",
+  "name": "Mataveri International Airport",
+  "city": "Isla De Pascua",
+  "city_zh": "",
+  "iso": "CL",
+  "country": "chile"
+ },
+ {
+  "iata": "IPH",
+  "name": "Sultan Azlan Shah Airport",
+  "city": "Ipoh",
+  "city_zh": "",
+  "iso": "MY",
+  "country": "malaysia"
+ },
+ {
+  "iata": "IQQ",
+  "name": "Diego Aracena International Airport",
+  "city": "Iquique",
+  "city_zh": "",
+  "iso": "CL",
+  "country": "chile"
+ },
+ {
+  "iata": "IQT",
+  "name": "Coronel FAP Francisco Secada Vignetta International Airport",
+  "city": "Iquitos",
+  "city_zh": "",
+  "iso": "PE",
+  "country": "peru"
+ },
+ {
+  "iata": "ISK",
+  "name": "Nashik International Airport",
+  "city": "Nashik",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "ISL",
+  "name": "İstanbul Atatürk Airport",
+  "city": "Istanbul(Bakırköy)",
+  "city_zh": "",
+  "iso": "TR",
+  "country": "turkey"
+ },
+ {
+  "iata": "ITM",
+  "name": "Osaka Itami International Airport",
+  "city": "Osaka",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "IVL",
+  "name": "Ivalo Airport",
+  "city": "Ivalo",
+  "city_zh": "",
+  "iso": "FI",
+  "country": "finland"
+ },
+ {
+  "iata": "IXB",
+  "name": "Bagdogra Airport",
+  "city": "Siliguri",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "IXC",
+  "name": "Shaheed Bhagat Singh International Airport",
+  "city": "Chandigarh",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "IXE",
+  "name": "Mangaluru International Airport",
+  "city": "Mangaluru",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "IXZ",
+  "name": "Veer Savarkar International Airport / INS Utkrosh",
+  "city": "Port Blair",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "JAF",
+  "name": "Jaffna International Airport",
+  "city": "Jaffna",
+  "city_zh": "",
+  "iso": "LK",
+  "country": "sri-lanka"
+ },
+ {
+  "iata": "JAI",
+  "name": "Jaipur International Airport",
+  "city": "Jaipur",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "JAV",
+  "name": "Ilulissat Airport",
+  "city": "Ilulissat",
+  "city_zh": "",
+  "iso": "GL",
+  "country": ""
+ },
+ {
+  "iata": "JAX",
+  "name": "Jacksonville International Airport",
+  "city": "Jacksonville",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "JCL",
+  "name": "České Budějovice South Bohemian Airport",
+  "city": "České Budějovice",
+  "city_zh": "",
+  "iso": "CZ",
+  "country": "czech-republic"
+ },
+ {
+  "iata": "JHB",
+  "name": "Senai International Airport",
+  "city": "Johor Bahru",
+  "city_zh": "",
+  "iso": "MY",
+  "country": "malaysia"
+ },
+ {
+  "iata": "JIB",
+  "name": "Djibouti-Ambouli Airport",
+  "city": "Djibouti City",
+  "city_zh": "",
+  "iso": "DJ",
+  "country": "djibouti"
+ },
+ {
+  "iata": "JIJ",
+  "name": "Gerad Wilwal International Airport",
+  "city": "Jijiga",
+  "city_zh": "",
+  "iso": "ET",
+  "country": "ethiopia"
+ },
+ {
+  "iata": "JPA",
+  "name": "Presidente Castro Pinto International Airport",
+  "city": "João Pessoa",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "JRO",
+  "name": "Kilimanjaro International Airport",
+  "city": "Arusha",
+  "city_zh": "",
+  "iso": "TZ",
+  "country": "tanzania"
+ },
+ {
+  "iata": "JTR",
+  "name": "Santorini International Airport",
+  "city": "Santorini Island",
+  "city_zh": "",
+  "iso": "GR",
+  "country": "greece"
+ },
+ {
+  "iata": "JUB",
+  "name": "Juba International Airport",
+  "city": "Juba",
+  "city_zh": "",
+  "iso": "SS",
+  "country": "south-sudan"
+ },
+ {
+  "iata": "JUJ",
+  "name": "Gobernador Horacio Guzman International Airport",
+  "city": "San Salvador de Jujuy",
+  "city_zh": "",
+  "iso": "AR",
+  "country": "argentina"
+ },
+ {
+  "iata": "JUL",
+  "name": "Inca Manco Capac International Airport",
+  "city": "Juliaca",
+  "city_zh": "",
+  "iso": "PE",
+  "country": "peru"
+ },
+ {
+  "iata": "KAD",
+  "name": "Kaduna International Airport",
+  "city": "Kaduna",
+  "city_zh": "",
+  "iso": "NG",
+  "country": "nigeria"
+ },
+ {
+  "iata": "KAN",
+  "name": "Mallam Aminu Kano International Airport",
+  "city": "Kano",
+  "city_zh": "",
+  "iso": "NG",
+  "country": "nigeria"
+ },
+ {
+  "iata": "KBL",
+  "name": "Kabul International Airport",
+  "city": "Kabul",
+  "city_zh": "",
+  "iso": "AF",
+  "country": "afghanistan"
+ },
+ {
+  "iata": "KBV",
+  "name": "Krabi International Airport",
+  "city": "Krabi",
+  "city_zh": "",
+  "iso": "TH",
+  "country": "thailand"
+ },
+ {
+  "iata": "KCH",
+  "name": "Kuching International Airport",
+  "city": "Kuching",
+  "city_zh": "",
+  "iso": "MY",
+  "country": "malaysia"
+ },
+ {
+  "iata": "KCZ",
+  "name": "Kochi Ryoma Airport",
+  "city": "Nankoku",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "KDH",
+  "name": "Ahmad Shah Baba International Airport",
+  "city": "Kandahar",
+  "city_zh": "",
+  "iso": "AF",
+  "country": "afghanistan"
+ },
+ {
+  "iata": "KDU",
+  "name": "Skardu International Airport",
+  "city": "Skardu",
+  "city_zh": "",
+  "iso": "PK",
+  "country": "pakistan"
+ },
+ {
+  "iata": "KEJ",
+  "name": "Alexei Leonov Kemerovo International Airport",
+  "city": "Kemerovo",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "KER",
+  "name": "Ayatollah Hashemi Rafsanjani International Airport",
+  "city": "Kerman",
+  "city_zh": "",
+  "iso": "IR",
+  "country": "iran"
+ },
+ {
+  "iata": "KGD",
+  "name": "Khrabrovo Airport",
+  "city": "Kaliningrad",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "KGF",
+  "name": "Sary-Arka Airport",
+  "city": "Karaganda",
+  "city_zh": "",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "KGS",
+  "name": "Kos International Airport \"Ippokratis\"",
+  "city": "Kos Island",
+  "city_zh": "",
+  "iso": "GR",
+  "country": "greece"
+ },
+ {
+  "iata": "KIH",
+  "name": "Kish International Airport",
+  "city": "Kish Island",
+  "city_zh": "",
+  "iso": "IR",
+  "country": "iran"
+ },
+ {
+  "iata": "KIJ",
+  "name": "Niigata Airport",
+  "city": "Niigata",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "KIK",
+  "name": "Kirkuk International Airport",
+  "city": "Kirkuk",
+  "city_zh": "",
+  "iso": "IQ",
+  "country": "iraq"
+ },
+ {
+  "iata": "KIM",
+  "name": "Kimberley Airport",
+  "city": "Kimberley",
+  "city_zh": "",
+  "iso": "ZA",
+  "country": "south-africa"
+ },
+ {
+  "iata": "KIN",
+  "name": "Norman Manley International Airport",
+  "city": "Kingston",
+  "city_zh": "",
+  "iso": "JM",
+  "country": "jamaica"
+ },
+ {
+  "iata": "KIS",
+  "name": "Kisumu International Airport",
+  "city": "Kisumu",
+  "city_zh": "",
+  "iso": "KE",
+  "country": "kenya"
+ },
+ {
+  "iata": "KKJ",
+  "name": "Kitakyushu Airport",
+  "city": "Kitakyushu",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "KLO",
+  "name": "Kalibo International Airport",
+  "city": "Kalibo",
+  "city_zh": "",
+  "iso": "PH",
+  "country": "philippines"
+ },
+ {
+  "iata": "KLU",
+  "name": "Klagenfurt Airport",
+  "city": "Klagenfurt am Wörthersee",
+  "city_zh": "",
+  "iso": "AT",
+  "country": "austria"
+ },
+ {
+  "iata": "KMI",
+  "name": "Miyazaki Airport",
+  "city": "Miyazaki",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "KMJ",
+  "name": "Kumamoto Airport",
+  "city": "Kumamoto",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "KMQ",
+  "name": "Komatsu Airport / JASDF Komatsu Air Base",
+  "city": "Kanazawa",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "KMS",
+  "name": "Prempeh I International Airport",
+  "city": "Kumasi",
+  "city_zh": "",
+  "iso": "GH",
+  "country": "ghana"
+ },
+ {
+  "iata": "KNO",
+  "name": "Kualanamu International Airport",
+  "city": "Beringin",
+  "city_zh": "",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "KOA",
+  "name": "Ellison Onizuka Kona International Airport at Keāhole",
+  "city": "Kailua-Kona",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "KOJ",
+  "name": "Kagoshima Airport",
+  "city": "Kagoshima",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "KOS",
+  "name": "Sihanouk International Airport",
+  "city": "Preah Sihanouk",
+  "city_zh": "",
+  "iso": "KH",
+  "country": "cambodia"
+ },
+ {
+  "iata": "KOV",
+  "name": "Kokshetau International Airport",
+  "city": "Kokshetau",
+  "city_zh": "",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "KQT",
+  "name": "Bokhtar International Airport",
+  "city": "Bokhtar",
+  "city_zh": "",
+  "iso": "TJ",
+  "country": "tajikistan"
+ },
+ {
+  "iata": "KRN",
+  "name": "Kiruna Airport",
+  "city": "Kiruna",
+  "city_zh": "",
+  "iso": "SE",
+  "country": "sweden"
+ },
+ {
+  "iata": "KRR",
+  "name": "Krasnodar Pashkovsky International Airport",
+  "city": "Krasnodar",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "KRS",
+  "name": "Kristiansand Airport",
+  "city": "Kristiansand(Kjevik)",
+  "city_zh": "",
+  "iso": "NO",
+  "country": "norway"
+ },
+ {
+  "iata": "KRT",
+  "name": "Khartoum International Airport",
+  "city": "Khartoum",
+  "city_zh": "",
+  "iso": "SD",
+  "country": "sudan"
+ },
+ {
+  "iata": "KSA",
+  "name": "Kosrae International Airport",
+  "city": "Okat",
+  "city_zh": "",
+  "iso": "FM",
+  "country": "micronesia"
+ },
+ {
+  "iata": "KSF",
+  "name": "Kassel Airport",
+  "city": "Calden",
+  "city_zh": "",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "KSN",
+  "name": "Kostanay International Airport",
+  "city": "Kostanay",
+  "city_zh": "",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "KTT",
+  "name": "Kittilä International Airport",
+  "city": "Kittilä",
+  "city_zh": "",
+  "iso": "FI",
+  "country": "finland"
+ },
+ {
+  "iata": "KTW",
+  "name": "Katowice Wojciech Korfanty International Airport",
+  "city": "Katowice",
+  "city_zh": "",
+  "iso": "PL",
+  "country": "poland"
+ },
+ {
+  "iata": "KUF",
+  "name": "Kurumoch International Airport",
+  "city": "Samara",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "KUN",
+  "name": "Kaunas International Airport",
+  "city": "Kaunas",
+  "city_zh": "",
+  "iso": "LT",
+  "country": "lithuania"
+ },
+ {
+  "iata": "KUO",
+  "name": "Kuopio Airport",
+  "city": "Kuopio / Siilinjärvi",
+  "city_zh": "",
+  "iso": "FI",
+  "country": "finland"
+ },
+ {
+  "iata": "KUT",
+  "name": "David the Builder Kutaisi International Airport",
+  "city": "Kopitnari",
+  "city_zh": "",
+  "iso": "GE",
+  "country": "georgia"
+ },
+ {
+  "iata": "KVA",
+  "name": "Kavala Alexander the Great International Airport",
+  "city": "Kavala",
+  "city_zh": "",
+  "iso": "GR",
+  "country": "greece"
+ },
+ {
+  "iata": "KYA",
+  "name": "Konya Airport",
+  "city": "Konya",
+  "city_zh": "",
+  "iso": "TR",
+  "country": "turkey"
+ },
+ {
+  "iata": "KZN",
+  "name": "Kazan International Airport",
+  "city": "Kazan",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "KZO",
+  "name": "Korkyt Ata International Airport",
+  "city": "Kyzylorda",
+  "city_zh": "",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "LAE",
+  "name": "Nadzab Tomodachi International Airport",
+  "city": "Lae",
+  "city_zh": "",
+  "iso": "PG",
+  "country": "papua-new-guinea"
+ },
+ {
+  "iata": "LAO",
+  "name": "Laoag International Airport",
+  "city": "Laoag City",
+  "city_zh": "",
+  "iso": "PH",
+  "country": "philippines"
+ },
+ {
+  "iata": "LAQ",
+  "name": "Al Abraq International Airport",
+  "city": "Al Albraq",
+  "city_zh": "",
+  "iso": "LY",
+  "country": "libya"
+ },
+ {
+  "iata": "LBA",
+  "name": "Leeds Bradford Airport",
+  "city": "Leeds, West Yorkshire",
+  "city_zh": "",
+  "iso": "GB",
+  "country": "united-kingdom"
+ },
+ {
+  "iata": "LBD",
+  "name": "Khujand International Airport",
+  "city": "Khujand",
+  "city_zh": "",
+  "iso": "TJ",
+  "country": "tajikistan"
+ },
+ {
+  "iata": "LBG",
+  "name": "Paris-Le Bourget International Airport",
+  "city": "Paris",
+  "city_zh": "",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "LBV",
+  "name": "Libreville Leon M'ba International Airport",
+  "city": "Libreville",
+  "city_zh": "",
+  "iso": "GA",
+  "country": "gabon"
+ },
+ {
+  "iata": "LCA",
+  "name": "Larnaca International Airport",
+  "city": "Larnaca",
+  "city_zh": "",
+  "iso": "CY",
+  "country": "cyprus"
+ },
+ {
+  "iata": "LCJ",
+  "name": "Łódź Władysław Reymont Airport",
+  "city": "Łódź",
+  "city_zh": "",
+  "iso": "PL",
+  "country": "poland"
+ },
+ {
+  "iata": "LFW",
+  "name": "Lomé–Tokoin International Airport",
+  "city": "Lomé",
+  "city_zh": "",
+  "iso": "TG",
+  "country": "togo"
+ },
+ {
+  "iata": "LGB",
+  "name": "Long Beach International Airport",
+  "city": "Long Beach",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "LGK",
+  "name": "Langkawi International Airport",
+  "city": "Langkawi",
+  "city_zh": "",
+  "iso": "MY",
+  "country": "malaysia"
+ },
+ {
+  "iata": "LIH",
+  "name": "Lihue Airport",
+  "city": "Lihue, Kauai",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "LIL",
+  "name": "Lille Airport",
+  "city": "Lesquin",
+  "city_zh": "",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "LIR",
+  "name": "Daniel Oduber Quirós International Airport",
+  "city": "Liberia",
+  "city_zh": "",
+  "iso": "CR",
+  "country": "costa-rica"
+ },
+ {
+  "iata": "LJU",
+  "name": "Ljubljana Jože Pučnik Airport",
+  "city": "Zgornji Brnik",
+  "city_zh": "",
+  "iso": "SI",
+  "country": "slovenia"
+ },
+ {
+  "iata": "LKO",
+  "name": "Chaudhary Charan Singh International Airport",
+  "city": "Lucknow",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "LLA",
+  "name": "Luleå Airport",
+  "city": "Luleå",
+  "city_zh": "",
+  "iso": "SE",
+  "country": "sweden"
+ },
+ {
+  "iata": "LLW",
+  "name": "Kamuzu International Airport",
+  "city": "Lumbadzi",
+  "city_zh": "",
+  "iso": "MW",
+  "country": "malawi"
+ },
+ {
+  "iata": "LNZ",
+  "name": "Linz-Hörsching Airport",
+  "city": "Linz",
+  "city_zh": "",
+  "iso": "AT",
+  "country": "austria"
+ },
+ {
+  "iata": "LOP",
+  "name": "Lombok International Airport",
+  "city": "Mataram (Pujut, Lombok Tengah)",
+  "city_zh": "",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "LPA",
+  "name": "Gran Canaria Airport",
+  "city": "Gran Canaria Island",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "LPB",
+  "name": "El Alto International Airport",
+  "city": "La Paz / El Alto",
+  "city_zh": "",
+  "iso": "BO",
+  "country": "bolivia"
+ },
+ {
+  "iata": "LPI",
+  "name": "Linköping City Airport",
+  "city": "Linköping",
+  "city_zh": "",
+  "iso": "SE",
+  "country": "sweden"
+ },
+ {
+  "iata": "LPL",
+  "name": "Liverpool John Lennon Airport",
+  "city": "Liverpool",
+  "city_zh": "",
+  "iso": "GB",
+  "country": "united-kingdom"
+ },
+ {
+  "iata": "LPP",
+  "name": "Lappeenranta Airport",
+  "city": "Lappeenranta",
+  "city_zh": "",
+  "iso": "FI",
+  "country": "finland"
+ },
+ {
+  "iata": "LPQ",
+  "name": "Luang Phabang International Airport",
+  "city": "Luang Phabang",
+  "city_zh": "",
+  "iso": "LA",
+  "country": "laos"
+ },
+ {
+  "iata": "LPX",
+  "name": "Liepāja International Airport",
+  "city": "Liepāja",
+  "city_zh": "",
+  "iso": "LV",
+  "country": "latvia"
+ },
+ {
+  "iata": "LRL",
+  "name": "Niamtougou International Airport",
+  "city": "Niamtougou",
+  "city_zh": "",
+  "iso": "TG",
+  "country": "togo"
+ },
+ {
+  "iata": "LRM",
+  "name": "Casa De Campo International Airport",
+  "city": "La Romana",
+  "city_zh": "",
+  "iso": "DO",
+  "country": "dominican-republic"
+ },
+ {
+  "iata": "LTH",
+  "name": "Long Thanh International Airport (Under Construction)",
+  "city": "Ho Chi Minh City (Long Thanh)",
+  "city_zh": "",
+  "iso": "VN",
+  "country": "vietnam"
+ },
+ {
+  "iata": "LTN",
+  "name": "London Luton Airport",
+  "city": "Luton, Luton",
+  "city_zh": "",
+  "iso": "GB",
+  "country": "united-kingdom"
+ },
+ {
+  "iata": "LTO",
+  "name": "Loreto International Airport",
+  "city": "Loreto",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "LUN",
+  "name": "Kenneth Kaunda International Airport",
+  "city": "Lusaka",
+  "city_zh": "",
+  "iso": "ZM",
+  "country": "zambia"
+ },
+ {
+  "iata": "LUZ",
+  "name": "Lublin Airport",
+  "city": "Lublin",
+  "city_zh": "",
+  "iso": "PL",
+  "country": "poland"
+ },
+ {
+  "iata": "LVI",
+  "name": "Harry Mwanga Nkumbula International Airport",
+  "city": "Livingstone",
+  "city_zh": "",
+  "iso": "ZM",
+  "country": "zambia"
+ },
+ {
+  "iata": "LWN",
+  "name": "Shirak International Airport",
+  "city": "Gyumri",
+  "city_zh": "",
+  "iso": "AM",
+  "country": "armenia"
+ },
+ {
+  "iata": "LWO",
+  "name": "Lviv International Airport",
+  "city": "Lviv",
+  "city_zh": "",
+  "iso": "UA",
+  "country": "ukraine"
+ },
+ {
+  "iata": "LXR",
+  "name": "Luxor International Airport",
+  "city": "Luxor",
+  "city_zh": "",
+  "iso": "EG",
+  "country": "egypt"
+ },
+ {
+  "iata": "LYP",
+  "name": "Faisalabad International Airport",
+  "city": "Faisalabad",
+  "city_zh": "",
+  "iso": "PK",
+  "country": "pakistan"
+ },
+ {
+  "iata": "MAH",
+  "name": "Menorca Airport",
+  "city": "Mahón (Maó)",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "MAJ",
+  "name": "Marshall Islands International Airport",
+  "city": "Majuro Atoll",
+  "city_zh": "",
+  "iso": "MH",
+  "country": "marshall-islands"
+ },
+ {
+  "iata": "MAO",
+  "name": "Eduardo Gomes International Airport",
+  "city": "Manaus",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "MAR",
+  "name": "La Chinita International Airport",
+  "city": "Maracaibo",
+  "city_zh": "",
+  "iso": "VE",
+  "country": "venezuela"
+ },
+ {
+  "iata": "MBA",
+  "name": "Moi International Airport",
+  "city": "Mombasa",
+  "city_zh": "",
+  "iso": "KE",
+  "country": "kenya"
+ },
+ {
+  "iata": "MBJ",
+  "name": "Sangster International Airport",
+  "city": "Montego Bay",
+  "city_zh": "",
+  "iso": "JM",
+  "country": "jamaica"
+ },
+ {
+  "iata": "MCI",
+  "name": "Kansas City International Airport",
+  "city": "Kansas City",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "MCO",
+  "name": "Orlando International Airport",
+  "city": "Orlando",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "MCX",
+  "name": "Makhachkala Uytash International Airport",
+  "city": "Makhachkala",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "MCY",
+  "name": "Sunshine Coast Airport",
+  "city": "Maroochydore",
+  "city_zh": "",
+  "iso": "AU",
+  "country": "australia"
+ },
+ {
+  "iata": "MCZ",
+  "name": "Zumbi dos Palmares International Airport",
+  "city": "Maceió",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "MDC",
+  "name": "Sam Ratulangi International Airport",
+  "city": "Manado",
+  "city_zh": "",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "MDE",
+  "name": "Jose Maria Córdova International Airport",
+  "city": "Medellín",
+  "city_zh": "",
+  "iso": "CO",
+  "country": "colombia"
+ },
+ {
+  "iata": "MDL",
+  "name": "Mandalay International Airport",
+  "city": "Mandalay",
+  "city_zh": "",
+  "iso": "MM",
+  "country": "myanmar"
+ },
+ {
+  "iata": "MDT",
+  "name": "Harrisburg International Airport",
+  "city": "Harrisburg",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "MDW",
+  "name": "Chicago Midway International Airport",
+  "city": "Chicago",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "MDZ",
+  "name": "Governor Francisco Gabrielli International Airport",
+  "city": "Mendoza",
+  "city_zh": "",
+  "iso": "AR",
+  "country": "argentina"
+ },
+ {
+  "iata": "MED",
+  "name": "Prince Mohammad Bin Abdulaziz Airport",
+  "city": "Medina",
+  "city_zh": "",
+  "iso": "SA",
+  "country": "saudi-arabia"
+ },
+ {
+  "iata": "MFU",
+  "name": "Mfuwe International Airport",
+  "city": "Mfuwe",
+  "city_zh": "",
+  "iso": "ZM",
+  "country": "zambia"
+ },
+ {
+  "iata": "MGA",
+  "name": "Augusto C. Sandino (Managua) International Airport",
+  "city": "Managua",
+  "city_zh": "",
+  "iso": "NI",
+  "country": "nicaragua"
+ },
+ {
+  "iata": "MGQ",
+  "name": "Aden Adde International Airport",
+  "city": "Mogadishu",
+  "city_zh": "",
+  "iso": "SO",
+  "country": "somalia"
+ },
+ {
+  "iata": "MHD",
+  "name": "Mashhad International Airport",
+  "city": "Mashhad",
+  "city_zh": "",
+  "iso": "IR",
+  "country": "iran"
+ },
+ {
+  "iata": "MID",
+  "name": "Manuel Crescencio Rejón International Airport",
+  "city": "Mérida",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "MIU",
+  "name": "Maiduguri International Airport",
+  "city": "Maiduguri",
+  "city_zh": "",
+  "iso": "NG",
+  "country": "nigeria"
+ },
+ {
+  "iata": "MJI",
+  "name": "Mitiga International Airport",
+  "city": "Tripoli",
+  "city_zh": "",
+  "iso": "LY",
+  "country": "libya"
+ },
+ {
+  "iata": "MJN",
+  "name": "Amborovy Airport",
+  "city": "Mahajanga",
+  "city_zh": "",
+  "iso": "MG",
+  "country": "madagascar"
+ },
+ {
+  "iata": "MKE",
+  "name": "General Mitchell International Airport",
+  "city": "Milwaukee",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "MLA",
+  "name": "Malta International Airport",
+  "city": "Valletta",
+  "city_zh": "",
+  "iso": "MT",
+  "country": "malta"
+ },
+ {
+  "iata": "MLM",
+  "name": "General Francisco J. Mujica International Airport",
+  "city": "Morelia",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "MMK",
+  "name": "Emperor Nicholas II Murmansk Airport",
+  "city": "Murmansk",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "MMX",
+  "name": "Malmö Sturup Airport",
+  "city": "Malmö",
+  "city_zh": "",
+  "iso": "SE",
+  "country": "sweden"
+ },
+ {
+  "iata": "MNI",
+  "name": "John A. Osborne Airport",
+  "city": "Gerald's Park",
+  "city_zh": "",
+  "iso": "MS",
+  "country": ""
+ },
+ {
+  "iata": "MPL",
+  "name": "Montpellier-Méditerranée Airport",
+  "city": "Montpellier/Méditerranée",
+  "city_zh": "",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "MPM",
+  "name": "Maputo Airport",
+  "city": "Maputo",
+  "city_zh": "",
+  "iso": "MZ",
+  "country": "mozambique"
+ },
+ {
+  "iata": "MQF",
+  "name": "Magnitogorsk International Airport",
+  "city": "Magnitogorsk",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "MQP",
+  "name": "Kruger Mpumalanga International Airport",
+  "city": "Mbombela",
+  "city_zh": "",
+  "iso": "ZA",
+  "country": "south-africa"
+ },
+ {
+  "iata": "MRV",
+  "name": "Mineralnye Vody Airport",
+  "city": "Mineralnyye Vody",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "MST",
+  "name": "Maastricht Aachen Airport",
+  "city": "Maastricht",
+  "city_zh": "",
+  "iso": "NL",
+  "country": "netherlands"
+ },
+ {
+  "iata": "MSU",
+  "name": "Moshoeshoe I International Airport",
+  "city": "Maseru(Mazenod)",
+  "city_zh": "",
+  "iso": "LS",
+  "country": "lesotho"
+ },
+ {
+  "iata": "MSY",
+  "name": "Louis Armstrong New Orleans International Airport",
+  "city": "New Orleans",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "MUB",
+  "name": "Maun International Airport",
+  "city": "Maun",
+  "city_zh": "",
+  "iso": "BW",
+  "country": "botswana"
+ },
+ {
+  "iata": "MUH",
+  "name": "Mersa Matruh International Airport",
+  "city": "Marsa Matruh",
+  "city_zh": "",
+  "iso": "EG",
+  "country": "egypt"
+ },
+ {
+  "iata": "MUX",
+  "name": "Multan International Airport",
+  "city": "Multan",
+  "city_zh": "",
+  "iso": "PK",
+  "country": "pakistan"
+ },
+ {
+  "iata": "MVD",
+  "name": "Carrasco General Cesáreo L. Berisso International Airport",
+  "city": "Ciudad de la Costa",
+  "city_zh": "",
+  "iso": "UY",
+  "country": "uruguay"
+ },
+ {
+  "iata": "MWX",
+  "name": "Muan International Airport",
+  "city": "Muan (Piseo-ri)",
+  "city_zh": "",
+  "iso": "KR",
+  "country": "south-korea"
+ },
+ {
+  "iata": "MWZ",
+  "name": "Mwanza International Airport",
+  "city": "Mwanza",
+  "city_zh": "",
+  "iso": "TZ",
+  "country": "tanzania"
+ },
+ {
+  "iata": "MYJ",
+  "name": "Matsuyama Airport",
+  "city": "Matsuyama",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "MYR",
+  "name": "Myrtle Beach International Airport",
+  "city": "Myrtle Beach",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "MZG",
+  "name": "Penghu Magong Airport",
+  "city": "Huxi",
+  "city_zh": "",
+  "iso": "TW",
+  "country": "taiwan"
+ },
+ {
+  "iata": "MZR",
+  "name": "Mazar-i-Sharif International Airport",
+  "city": "Mazar-i-Sharif",
+  "city_zh": "",
+  "iso": "AF",
+  "country": "afghanistan"
+ },
+ {
+  "iata": "MZT",
+  "name": "General Rafael Buelna International Airport",
+  "city": "Mazatlàn",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "NAG",
+  "name": "Dr. Babasaheb Ambedkar International Airport",
+  "city": "Nagpur",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "NAJ",
+  "name": "Nakhchivan International Airport",
+  "city": "Nakhchivan",
+  "city_zh": "",
+  "iso": "AZ",
+  "country": "azerbaijan"
+ },
+ {
+  "iata": "NAN",
+  "name": "Nadi International Airport",
+  "city": "Nadi",
+  "city_zh": "",
+  "iso": "FJ",
+  "country": "fiji"
+ },
+ {
+  "iata": "NAS",
+  "name": "Lynden Pindling International Airport",
+  "city": "Nassau",
+  "city_zh": "",
+  "iso": "BS",
+  "country": "bahamas"
+ },
+ {
+  "iata": "NAT",
+  "name": "Rio Grande do Norte/São Gonçalo do Amarante–Governador Aluízio Alves International Airport",
+  "city": "Natal",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "NAV",
+  "name": "Nevşehir Kapadokya Airport",
+  "city": "Nevşehir",
+  "city_zh": "",
+  "iso": "TR",
+  "country": "turkey"
+ },
+ {
+  "iata": "NBJ",
+  "name": "Dr. Antonio Agostinho Neto International Airport",
+  "city": "Luanda (Ícolo e Bengo)",
+  "city_zh": "",
+  "iso": "AO",
+  "country": "angola"
+ },
+ {
+  "iata": "NCL",
+  "name": "Newcastle International Airport",
+  "city": "Newcastle upon Tyne, Tyne and Wear",
+  "city_zh": "",
+  "iso": "GB",
+  "country": "united-kingdom"
+ },
+ {
+  "iata": "NCU",
+  "name": "Nukus International Airport",
+  "city": "Nukus",
+  "city_zh": "",
+  "iso": "UZ",
+  "country": "uzbekistan"
+ },
+ {
+  "iata": "NDB",
+  "name": "Nouadhibou International Airport",
+  "city": "Nouadhibou",
+  "city_zh": "",
+  "iso": "MR",
+  "country": "mauritania"
+ },
+ {
+  "iata": "NDJ",
+  "name": "N'Djamena International Airport",
+  "city": "N'Djamena",
+  "city_zh": "",
+  "iso": "TD",
+  "country": "chad"
+ },
+ {
+  "iata": "NDR",
+  "name": "Nador Al Aaroui International Airport",
+  "city": "Al Aaroui",
+  "city_zh": "",
+  "iso": "MA",
+  "country": "morocco"
+ },
+ {
+  "iata": "NGS",
+  "name": "Nagasaki Airport",
+  "city": "Nagasaki",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "NIM",
+  "name": "Diori Hamani International Airport",
+  "city": "Niamey",
+  "city_zh": "",
+  "iso": "NE",
+  "country": "niger"
+ },
+ {
+  "iata": "NJC",
+  "name": "Nizhnevartovsk Airport",
+  "city": "Nizhnevartovsk",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "NJF",
+  "name": "Al Najaf International Airport",
+  "city": "Najaf",
+  "city_zh": "",
+  "iso": "IQ",
+  "country": "iraq"
+ },
+ {
+  "iata": "NKC",
+  "name": "Nouakchott–Oumtounsy International Airport",
+  "city": "Nouakchott",
+  "city_zh": "",
+  "iso": "MR",
+  "country": "mauritania"
+ },
+ {
+  "iata": "NLA",
+  "name": "Simon Mwansa Kapwepwe International Airport",
+  "city": "Ndola",
+  "city_zh": "",
+  "iso": "ZM",
+  "country": "zambia"
+ },
+ {
+  "iata": "NLU",
+  "name": "Felipe Ángeles International Airport",
+  "city": "Mexico City",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "NMI",
+  "name": "Navi Mumbai International Airport",
+  "city": "Navi Mumbai",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "NOC",
+  "name": "Ireland West Airport Knock",
+  "city": "Charlestown",
+  "city_zh": "",
+  "iso": "IE",
+  "country": "ireland"
+ },
+ {
+  "iata": "NOS",
+  "name": "Nosy Be International Airport",
+  "city": "Nosy Be",
+  "city_zh": "",
+  "iso": "MG",
+  "country": "madagascar"
+ },
+ {
+  "iata": "NOU",
+  "name": "La Tontouta International Airport",
+  "city": "Nouméa (La Tontouta)",
+  "city_zh": "",
+  "iso": "NC",
+  "country": ""
+ },
+ {
+  "iata": "NQN",
+  "name": "Presidente Perón International Airport",
+  "city": "Neuquén",
+  "city_zh": "",
+  "iso": "AR",
+  "country": "argentina"
+ },
+ {
+  "iata": "NRN",
+  "name": "Weeze (Niederrhein) Airport",
+  "city": "Weeze",
+  "city_zh": "",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "NSI",
+  "name": "Yaoundé Nsimalen International Airport",
+  "city": "Yaoundé",
+  "city_zh": "",
+  "iso": "CM",
+  "country": "cameroon"
+ },
+ {
+  "iata": "NSK",
+  "name": "Alykel International Airport",
+  "city": "Norilsk",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "NTE",
+  "name": "Nantes Atlantique Airport",
+  "city": "Nantes",
+  "city_zh": "",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "NTL",
+  "name": "Newcastle Airport",
+  "city": "Williamtown",
+  "city_zh": "",
+  "iso": "AU",
+  "country": "australia"
+ },
+ {
+  "iata": "NUE",
+  "name": "Nuremberg Airport",
+  "city": "Nuremberg",
+  "city_zh": "",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "NUM",
+  "name": "Neom Bay Airport",
+  "city": "Sharma",
+  "city_zh": "",
+  "iso": "SA",
+  "country": "saudi-arabia"
+ },
+ {
+  "iata": "NVT",
+  "name": "Ministro Victor Konder International Airport",
+  "city": "Navegantes",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "NYO",
+  "name": "Stockholm Skavsta Airport",
+  "city": "Nyköping",
+  "city_zh": "",
+  "iso": "SE",
+  "country": "sweden"
+ },
+ {
+  "iata": "NYT",
+  "name": "Nay Pyi Taw International Airport",
+  "city": "Naypyitaw",
+  "city_zh": "",
+  "iso": "MM",
+  "country": "myanmar"
+ },
+ {
+  "iata": "OAK",
+  "name": "Oakland San Francisco Bay Airport",
+  "city": "Oakland",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "OAX",
+  "name": "Xoxocotlán International Airport",
+  "city": "Oaxaca",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "OCS",
+  "name": "Corisco International Airport",
+  "city": "Corisco Island",
+  "city_zh": "",
+  "iso": "GQ",
+  "country": "equatorial-guinea"
+ },
+ {
+  "iata": "ODE",
+  "name": "Odense Hans Christian Andersen Airport",
+  "city": "Odense",
+  "city_zh": "",
+  "iso": "DK",
+  "country": "denmark"
+ },
+ {
+  "iata": "ODS",
+  "name": "Odesa International Airport",
+  "city": "Odesa",
+  "city_zh": "",
+  "iso": "UA",
+  "country": "ukraine"
+ },
+ {
+  "iata": "OEC",
+  "name": "Oecusse Route of the Sandalwood International Airport",
+  "city": "Oecussi-Ambeno",
+  "city_zh": "",
+  "iso": "TL",
+  "country": "timor-leste"
+ },
+ {
+  "iata": "OGG",
+  "name": "Kahului International Airport",
+  "city": "Kahului",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "OKC",
+  "name": "OKC Will Rogers World Airport",
+  "city": "Oklahoma City",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "OKJ",
+  "name": "Okayama Momotaro Airport",
+  "city": "Okayama",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "OLB",
+  "name": "Olbia Costa Smeralda Airport",
+  "city": "Olbia (SS)",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "OMA",
+  "name": "Eppley Airfield",
+  "city": "Omaha",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "OMO",
+  "name": "Mostar International Airport",
+  "city": "Mostar",
+  "city_zh": "",
+  "iso": "BA",
+  "country": "bosnia-and-herzegovina"
+ },
+ {
+  "iata": "OMR",
+  "name": "Oradea International Airport",
+  "city": "Oradea",
+  "city_zh": "",
+  "iso": "RO",
+  "country": "romania"
+ },
+ {
+  "iata": "OMS",
+  "name": "Omsk Central Airport",
+  "city": "Omsk",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "ONT",
+  "name": "Ontario International Airport",
+  "city": "Ontario",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "OOL",
+  "name": "Gold Coast Airport",
+  "city": "Gold Coast",
+  "city_zh": "",
+  "iso": "AU",
+  "country": "australia"
+ },
+ {
+  "iata": "ORF",
+  "name": "Norfolk International Airport",
+  "city": "Norfolk",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "ORK",
+  "name": "Cork International Airport",
+  "city": "Cork",
+  "city_zh": "",
+  "iso": "IE",
+  "country": "ireland"
+ },
+ {
+  "iata": "ORN",
+  "name": "Oran Es-Sénia (Ahmed Ben Bella) International Airport",
+  "city": "Es-Sénia",
+  "city_zh": "",
+  "iso": "DZ",
+  "country": "algeria"
+ },
+ {
+  "iata": "ORU",
+  "name": "Juan Mendoza International Airport",
+  "city": "Oruro",
+  "city_zh": "",
+  "iso": "BO",
+  "country": "bolivia"
+ },
+ {
+  "iata": "OSM",
+  "name": "Mosul International Airport",
+  "city": "Mosul",
+  "city_zh": "",
+  "iso": "IQ",
+  "country": "iraq"
+ },
+ {
+  "iata": "OSR",
+  "name": "Leoš Janáček Airport Ostrava",
+  "city": "Mošnov",
+  "city_zh": "",
+  "iso": "CZ",
+  "country": "czech-republic"
+ },
+ {
+  "iata": "OSS",
+  "name": "Osh International Airport",
+  "city": "Osh",
+  "city_zh": "",
+  "iso": "KG",
+  "country": "kyrgyzstan"
+ },
+ {
+  "iata": "OST",
+  "name": "Ostend-Bruges International Airport",
+  "city": "Oostende",
+  "city_zh": "",
+  "iso": "BE",
+  "country": "belgium"
+ },
+ {
+  "iata": "OUA",
+  "name": "Ouagadougou Thomas Sankara International Airport",
+  "city": "Ouagadougou",
+  "city_zh": "",
+  "iso": "BF",
+  "country": "burkina-faso"
+ },
+ {
+  "iata": "OUD",
+  "name": "Oujda Angads Airport",
+  "city": "Ahl Angad",
+  "city_zh": "",
+  "iso": "MA",
+  "country": "morocco"
+ },
+ {
+  "iata": "OUL",
+  "name": "Oulu Airport",
+  "city": "Oulu / Oulunsalo",
+  "city_zh": "",
+  "iso": "FI",
+  "country": "finland"
+ },
+ {
+  "iata": "OVD",
+  "name": "Asturias Airport",
+  "city": "Ranón",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "OXB",
+  "name": "Osvaldo Vieira International Airport",
+  "city": "Bissau",
+  "city_zh": "",
+  "iso": "GW",
+  "country": "guinea-bissau"
+ },
+ {
+  "iata": "OZG",
+  "name": "Zagora Airport",
+  "city": "Zagora",
+  "city_zh": "",
+  "iso": "MA",
+  "country": "morocco"
+ },
+ {
+  "iata": "OZZ",
+  "name": "Ouarzazate International Airport",
+  "city": "Ouarzazate",
+  "city_zh": "",
+  "iso": "MA",
+  "country": "morocco"
+ },
+ {
+  "iata": "PAD",
+  "name": "Paderborn Lippstadt Airport",
+  "city": "Büren",
+  "city_zh": "",
+  "iso": "DE",
+  "country": "germany"
+ },
+ {
+  "iata": "PAP",
+  "name": "Toussaint Louverture International Airport",
+  "city": "Port-au-Prince",
+  "city_zh": "",
+  "iso": "HT",
+  "country": "haiti"
+ },
+ {
+  "iata": "PBC",
+  "name": "Hermanos Serdán International Airport",
+  "city": "Puebla",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "PBH",
+  "name": "Paro International Airport",
+  "city": "Paro",
+  "city_zh": "",
+  "iso": "BT",
+  "country": "bhutan"
+ },
+ {
+  "iata": "PBM",
+  "name": "Johan Adolf Pengel International Airport",
+  "city": "Paramaribo",
+  "city_zh": "",
+  "iso": "SR",
+  "country": "suriname"
+ },
+ {
+  "iata": "PCL",
+  "name": "Cap FAP David Abenzur Rengifo International Airport",
+  "city": "Pucallpa",
+  "city_zh": "",
+  "iso": "PE",
+  "country": "peru"
+ },
+ {
+  "iata": "PDG",
+  "name": "Minangkabau International Airport",
+  "city": "Padang (Katapiang)",
+  "city_zh": "",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "PDL",
+  "name": "João Paulo II Airport",
+  "city": "Ponta Delgada",
+  "city_zh": "",
+  "iso": "PT",
+  "country": "portugal"
+ },
+ {
+  "iata": "PDV",
+  "name": "Plovdiv International Airport",
+  "city": "Plovdiv",
+  "city_zh": "",
+  "iso": "BG",
+  "country": "bulgaria"
+ },
+ {
+  "iata": "PDX",
+  "name": "Portland International Airport",
+  "city": "Portland",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "PED",
+  "name": "Pardubice Airport",
+  "city": "Pardubice",
+  "city_zh": "",
+  "iso": "CZ",
+  "country": "czech-republic"
+ },
+ {
+  "iata": "PEE",
+  "name": "Perm International Airport",
+  "city": "Perm",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "PEG",
+  "name": "Perugia San Francesco d'Assisi – Umbria International Airport",
+  "city": "Perugia (PG)",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "PEV",
+  "name": "Pécs-Pogány International Airport",
+  "city": "Pécs",
+  "city_zh": "",
+  "iso": "HU",
+  "country": "hungary"
+ },
+ {
+  "iata": "PEW",
+  "name": "Bacha Khan International Airport",
+  "city": "Peshawar",
+  "city_zh": "",
+  "iso": "PK",
+  "country": "pakistan"
+ },
+ {
+  "iata": "PFO",
+  "name": "Paphos International Airport",
+  "city": "Paphos",
+  "city_zh": "",
+  "iso": "CY",
+  "country": "cyprus"
+ },
+ {
+  "iata": "PHC",
+  "name": "Port Harcourt International Airport",
+  "city": "Port Harcourt",
+  "city_zh": "",
+  "iso": "NG",
+  "country": "nigeria"
+ },
+ {
+  "iata": "PHE",
+  "name": "Port Hedland International Airport",
+  "city": "Port Hedland",
+  "city_zh": "",
+  "iso": "AU",
+  "country": "australia"
+ },
+ {
+  "iata": "PHH",
+  "name": "Pokhara International Airport",
+  "city": "Pokhara",
+  "city_zh": "",
+  "iso": "NP",
+  "country": "nepal"
+ },
+ {
+  "iata": "PIE",
+  "name": "St. Petersburg Clearwater International Airport",
+  "city": "Pinellas Park",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "PIK",
+  "name": "Glasgow Prestwick Airport",
+  "city": "Prestwick, South Ayrshire",
+  "city_zh": "",
+  "iso": "GB",
+  "country": "united-kingdom"
+ },
+ {
+  "iata": "PIO",
+  "name": "Captain Renán Elías Olivera International Airport",
+  "city": "Pisco",
+  "city_zh": "",
+  "iso": "PE",
+  "country": "peru"
+ },
+ {
+  "iata": "PIT",
+  "name": "Pittsburgh International Airport",
+  "city": "Pittsburgh",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "PKC",
+  "name": "Yelizovo Airport",
+  "city": "Petropavlovsk-Kamchatsky",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "PKZ",
+  "name": "Pakse International Airport",
+  "city": "Pakse",
+  "city_zh": "",
+  "iso": "LA",
+  "country": "laos"
+ },
+ {
+  "iata": "PLQ",
+  "name": "Palanga International Airport",
+  "city": "Palanga",
+  "city_zh": "",
+  "iso": "LT",
+  "country": "lithuania"
+ },
+ {
+  "iata": "PLS",
+  "name": "Providenciales International Airport",
+  "city": "Providenciales",
+  "city_zh": "",
+  "iso": "TC",
+  "country": ""
+ },
+ {
+  "iata": "PLX",
+  "name": "Semei International Airport",
+  "city": "Semey",
+  "city_zh": "",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "PLZ",
+  "name": "Chief Dawid Stuurman International Airport",
+  "city": "Gqeberha (Port Elizabeth)",
+  "city_zh": "",
+  "iso": "ZA",
+  "country": "south-africa"
+ },
+ {
+  "iata": "PMC",
+  "name": "El Tepual International Airport",
+  "city": "Puerto Montt",
+  "city_zh": "",
+  "iso": "CL",
+  "country": "chile"
+ },
+ {
+  "iata": "PMI",
+  "name": "Palma de Mallorca Airport",
+  "city": "Palma de Mallorca",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "PMO",
+  "name": "Falcone–Borsellino Airport",
+  "city": "Palermo",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "PMV",
+  "name": "Del Caribe Santiago Mariño International Airport",
+  "city": "Isla Margarita",
+  "city_zh": "",
+  "iso": "VE",
+  "country": "venezuela"
+ },
+ {
+  "iata": "PNK",
+  "name": "Supadio International Airport",
+  "city": "Pontianak",
+  "city_zh": "",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "PNQ",
+  "name": "Pune International Airport",
+  "city": "Pune",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "PNR",
+  "name": "Antonio Agostinho-Neto International Airport",
+  "city": "Pointe Noire",
+  "city_zh": "",
+  "iso": "CG",
+  "country": "congo"
+ },
+ {
+  "iata": "PNS",
+  "name": "Pensacola International Airport",
+  "city": "Pensacola",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "POA",
+  "name": "Porto Alegre-Salgado Filho International Airport",
+  "city": "Porto Alegre",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "POG",
+  "name": "Port Gentil International Airport",
+  "city": "Port Gentil",
+  "city_zh": "",
+  "iso": "GA",
+  "country": "gabon"
+ },
+ {
+  "iata": "POM",
+  "name": "Port Moresby Jacksons International Airport",
+  "city": "Port Moresby",
+  "city_zh": "",
+  "iso": "PG",
+  "country": "papua-new-guinea"
+ },
+ {
+  "iata": "POS",
+  "name": "Piarco International Airport",
+  "city": "Port of Spain",
+  "city_zh": "",
+  "iso": "TT",
+  "country": "trinidad-and-tobago"
+ },
+ {
+  "iata": "POZ",
+  "name": "Poznań-Ławica Airport",
+  "city": "Poznań",
+  "city_zh": "",
+  "iso": "PL",
+  "country": "poland"
+ },
+ {
+  "iata": "PPG",
+  "name": "Pago Pago International Airport",
+  "city": "Pago Pago",
+  "city_zh": "",
+  "iso": "AS",
+  "country": ""
+ },
+ {
+  "iata": "PPK",
+  "name": "Petropavl International Airport",
+  "city": "Petropavl",
+  "city_zh": "",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "PPS",
+  "name": "Puerto Princesa International Airport / PAF Antonio Bautista Air Base",
+  "city": "Puerto Princesa",
+  "city_zh": "",
+  "iso": "PH",
+  "country": "philippines"
+ },
+ {
+  "iata": "PPT",
+  "name": "Fa'a'ā International Airport",
+  "city": "Papeete",
+  "city_zh": "",
+  "iso": "PF",
+  "country": ""
+ },
+ {
+  "iata": "PQC",
+  "name": "Phú Quốc International Airport",
+  "city": "Phu Quoc Island",
+  "city_zh": "",
+  "iso": "VN",
+  "country": "vietnam"
+ },
+ {
+  "iata": "PRN",
+  "name": "Priština Adem Jashari International Airport",
+  "city": "Prishtina",
+  "city_zh": "",
+  "iso": "XK",
+  "country": ""
+ },
+ {
+  "iata": "PSA",
+  "name": "Pisa International Airport",
+  "city": "Pisa (PI)",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "PSD",
+  "name": "Port Said International Airport",
+  "city": "Port Said",
+  "city_zh": "",
+  "iso": "EG",
+  "country": "egypt"
+ },
+ {
+  "iata": "PSP",
+  "name": "Palm Springs International Airport",
+  "city": "Palm Springs",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "PSR",
+  "name": "Abruzzo Airport",
+  "city": "Pescara",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "PTG",
+  "name": "Polokwane International Airport",
+  "city": "Polokwane",
+  "city_zh": "",
+  "iso": "ZA",
+  "country": "south-africa"
+ },
+ {
+  "iata": "PTP",
+  "name": "Maryse Condé International Airport",
+  "city": "Pointe-à-Pitre",
+  "city_zh": "",
+  "iso": "GP",
+  "country": ""
+ },
+ {
+  "iata": "PUJ",
+  "name": "Punta Cana International Airport",
+  "city": "Punta Cana",
+  "city_zh": "",
+  "iso": "DO",
+  "country": "dominican-republic"
+ },
+ {
+  "iata": "PUQ",
+  "name": "President Carlos Ibáñez International Airport",
+  "city": "Punta Arenas",
+  "city_zh": "",
+  "iso": "CL",
+  "country": "chile"
+ },
+ {
+  "iata": "PUY",
+  "name": "Pula Airport",
+  "city": "Pula",
+  "city_zh": "",
+  "iso": "HR",
+  "country": "croatia"
+ },
+ {
+  "iata": "PVD",
+  "name": "Rhode Island T. F. Green International Airport",
+  "city": "Providence/Warwick",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "PVH",
+  "name": "Governador Jorge Teixeira de Oliveira International Airport",
+  "city": "Porto Velho",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "PVR",
+  "name": "Puerto Vallarta International Airport",
+  "city": "Puerto Vallarta",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "PWM",
+  "name": "Portland International Jetport",
+  "city": "Portland",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "PWQ",
+  "name": "Pavlodar International Airport",
+  "city": "Pavlodar",
+  "city_zh": "",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "PYK",
+  "name": "Payam International Airport",
+  "city": "Karaj",
+  "city_zh": "",
+  "iso": "IR",
+  "country": "iran"
+ },
+ {
+  "iata": "PZO",
+  "name": "General Manuel Carlos Piar International Airport",
+  "city": "Guyana City",
+  "city_zh": "",
+  "iso": "VE",
+  "country": "venezuela"
+ },
+ {
+  "iata": "PZU",
+  "name": "Port Sudan New International Airport",
+  "city": "Port Sudan",
+  "city_zh": "",
+  "iso": "SD",
+  "country": "sudan"
+ },
+ {
+  "iata": "QRO",
+  "name": "Querétaro Intercontinental Airport",
+  "city": "Querétaro",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "RAI",
+  "name": "Nelson Mandela International Airport",
+  "city": "Praia",
+  "city_zh": "",
+  "iso": "CV",
+  "country": "cabo-verde"
+ },
+ {
+  "iata": "RAK",
+  "name": "Marrakesh Menara Airport",
+  "city": "Marrakesh",
+  "city_zh": "",
+  "iso": "MA",
+  "country": "morocco"
+ },
+ {
+  "iata": "RAR",
+  "name": "Rarotonga International Airport",
+  "city": "Avarua",
+  "city_zh": "",
+  "iso": "CK",
+  "country": ""
+ },
+ {
+  "iata": "RBA",
+  "name": "Rabat-Salé Airport",
+  "city": "Rabat",
+  "city_zh": "",
+  "iso": "MA",
+  "country": "morocco"
+ },
+ {
+  "iata": "RBR",
+  "name": "Rio Branco-Plácido de Castro International Airport",
+  "city": "Rio Branco",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "RDU",
+  "name": "Raleigh-Durham International Airport",
+  "city": "Raleigh/Durham",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "REC",
+  "name": "Recife/Guararapes - Gilberto Freyre International Airport",
+  "city": "Recife",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "RES",
+  "name": "Resistencia International Airport",
+  "city": "Resistencia",
+  "city_zh": "",
+  "iso": "AR",
+  "country": "argentina"
+ },
+ {
+  "iata": "REU",
+  "name": "Reus Airport",
+  "city": "Reus",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "RGL",
+  "name": "Piloto Civil Norberto Fernández International Airport",
+  "city": "Rio Gallegos",
+  "city_zh": "",
+  "iso": "AR",
+  "country": "argentina"
+ },
+ {
+  "iata": "RHO",
+  "name": "Rhodes International Airport \"Diagoras\"",
+  "city": "Rhodes",
+  "city_zh": "",
+  "iso": "GR",
+  "country": "greece"
+ },
+ {
+  "iata": "RIC",
+  "name": "Richmond International Airport",
+  "city": "Richmond",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "RIY",
+  "name": "Riyan International Airport",
+  "city": "Mukalla(Riyan)",
+  "city_zh": "",
+  "iso": "YE",
+  "country": "yemen"
+ },
+ {
+  "iata": "RJK",
+  "name": "Rijeka Airport",
+  "city": "Rijeka(Omišalj)",
+  "city_zh": "",
+  "iso": "HR",
+  "country": "croatia"
+ },
+ {
+  "iata": "RKT",
+  "name": "Ras Al Khaimah International Airport",
+  "city": "Ras Al Khaimah",
+  "city_zh": "",
+  "iso": "AE",
+  "country": "united-arab-emirates"
+ },
+ {
+  "iata": "RMF",
+  "name": "Marsa Alam International Airport",
+  "city": "Marsa Alam",
+  "city_zh": "",
+  "iso": "EG",
+  "country": "egypt"
+ },
+ {
+  "iata": "RMI",
+  "name": "Federico Fellini International Airport",
+  "city": "Rimini (RN)",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "RML",
+  "name": "Colombo Ratmalana International Airport",
+  "city": "Colombo",
+  "city_zh": "",
+  "iso": "LK",
+  "country": "sri-lanka"
+ },
+ {
+  "iata": "RMO",
+  "name": "Chişinău International Airport",
+  "city": "Chişinău",
+  "city_zh": "",
+  "iso": "MD",
+  "country": "moldova"
+ },
+ {
+  "iata": "RMQ",
+  "name": "Taichung International Airport / Ching Chuang Kang Air Base",
+  "city": "Taichung (Qingshui)",
+  "city_zh": "",
+  "iso": "TW",
+  "country": "taiwan"
+ },
+ {
+  "iata": "RMU",
+  "name": "Region of Murcia International Airport",
+  "city": "Corvera",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "RNO",
+  "name": "Reno Tahoe International Airport",
+  "city": "Reno",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "ROB",
+  "name": "Roberts International Airport",
+  "city": "Monrovia",
+  "city_zh": "",
+  "iso": "LR",
+  "country": "liberia"
+ },
+ {
+  "iata": "ROC",
+  "name": "Frederick Douglass Greater Rochester International Airport",
+  "city": "Rochester",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "ROP",
+  "name": "Rota International Airport",
+  "city": "Rota Island",
+  "city_zh": "",
+  "iso": "MP",
+  "country": ""
+ },
+ {
+  "iata": "ROR",
+  "name": "Roman Tmetuchl International Airport",
+  "city": "Babelthuap Island",
+  "city_zh": "",
+  "iso": "PW",
+  "country": "palau"
+ },
+ {
+  "iata": "ROS",
+  "name": "Rosario Islas Malvinas International Airport",
+  "city": "Rosario",
+  "city_zh": "",
+  "iso": "AR",
+  "country": "argentina"
+ },
+ {
+  "iata": "ROV",
+  "name": "Platov International Airport",
+  "city": "Rostov-on-Don",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "RSI",
+  "name": "Red Sea International Airport",
+  "city": "Hanak",
+  "city_zh": "",
+  "iso": "SA",
+  "country": "saudi-arabia"
+ },
+ {
+  "iata": "RSW",
+  "name": "Southwest Florida International Airport",
+  "city": "Fort Myers",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "RTB",
+  "name": "Juan Manuel Gálvez International Airport",
+  "city": "Coxen Hole",
+  "city_zh": "",
+  "iso": "HN",
+  "country": "honduras"
+ },
+ {
+  "iata": "RTM",
+  "name": "Rotterdam The Hague Airport",
+  "city": "Rotterdam",
+  "city_zh": "",
+  "iso": "NL",
+  "country": "netherlands"
+ },
+ {
+  "iata": "RUN",
+  "name": "Roland Garros Airport",
+  "city": "Sainte-Marie",
+  "city_zh": "",
+  "iso": "RE",
+  "country": ""
+ },
+ {
+  "iata": "RVN",
+  "name": "Rovaniemi Airport",
+  "city": "Rovaniemi",
+  "city_zh": "",
+  "iso": "FI",
+  "country": "finland"
+ },
+ {
+  "iata": "RZE",
+  "name": "Rzeszów-Jasionka Airport",
+  "city": "Jasionka",
+  "city_zh": "",
+  "iso": "PL",
+  "country": "poland"
+ },
+ {
+  "iata": "SAG",
+  "name": "Shirdi International Airport",
+  "city": "Kakadi",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "SAH",
+  "name": "Sanaa International Airport",
+  "city": "Sanaa",
+  "city_zh": "",
+  "iso": "YE",
+  "country": "yemen"
+ },
+ {
+  "iata": "SAI",
+  "name": "Siem Reap-Angkor International Airport",
+  "city": "Siem Reap",
+  "city_zh": "",
+  "iso": "KH",
+  "country": "cambodia"
+ },
+ {
+  "iata": "SAL",
+  "name": "El Salvador International Airport Saint Óscar Arnulfo Romero y Galdámez",
+  "city": "San Salvador (San Luis Talpa)",
+  "city_zh": "",
+  "iso": "SV",
+  "country": "el-salvador"
+ },
+ {
+  "iata": "SAN",
+  "name": "San Diego International Airport",
+  "city": "San Diego",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "SAP",
+  "name": "Ramón Villeda Morales International Airport",
+  "city": "San Pedro Sula",
+  "city_zh": "",
+  "iso": "HN",
+  "country": "honduras"
+ },
+ {
+  "iata": "SAT",
+  "name": "San Antonio International Airport",
+  "city": "San Antonio",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "SAV",
+  "name": "Savannah Hilton Head International Airport",
+  "city": "Savannah",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "SBD",
+  "name": "San Bernardino International Airport",
+  "city": "San Bernardino",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "SBZ",
+  "name": "Sibiu International Airport",
+  "city": "Sibiu",
+  "city_zh": "",
+  "iso": "RO",
+  "country": "romania"
+ },
+ {
+  "iata": "SCO",
+  "name": "Aktau International Airport",
+  "city": "Aktau",
+  "city_zh": "",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "SCQ",
+  "name": "Santiago-Rosalía de Castro Airport",
+  "city": "Santiago de Compostela",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "SCR",
+  "name": "Scandinavian Mountains Airport",
+  "city": "Malung-Sälen",
+  "city_zh": "",
+  "iso": "SE",
+  "country": "sweden"
+ },
+ {
+  "iata": "SCU",
+  "name": "Antonio Maceo International Airport",
+  "city": "Santiago",
+  "city_zh": "",
+  "iso": "CU",
+  "country": "cuba"
+ },
+ {
+  "iata": "SCV",
+  "name": "Suceava Ștefan cel Mare International Airport",
+  "city": "Suceava",
+  "city_zh": "",
+  "iso": "RO",
+  "country": "romania"
+ },
+ {
+  "iata": "SDJ",
+  "name": "Sendai Airport",
+  "city": "Natori",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "SDQ",
+  "name": "Las Américas International Airport",
+  "city": "Santo Domingo",
+  "city_zh": "",
+  "iso": "DO",
+  "country": "dominican-republic"
+ },
+ {
+  "iata": "SDU",
+  "name": "Santos Dumont Airport",
+  "city": "Rio de Janeiro",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "SEZ",
+  "name": "Seychelles International Airport",
+  "city": "Victoria",
+  "city_zh": "",
+  "iso": "SC",
+  "country": "seychelles"
+ },
+ {
+  "iata": "SFB",
+  "name": "Orlando Sanford International Airport",
+  "city": "Orlando",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "SFS",
+  "name": "Subic Bay International Airport / Naval Air Station Cubi Point",
+  "city": "Olongapo",
+  "city_zh": "",
+  "iso": "PH",
+  "country": "philippines"
+ },
+ {
+  "iata": "SGC",
+  "name": "Surgut International Airport",
+  "city": "Surgut",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "SHO",
+  "name": "King Mswati III International Airport",
+  "city": "Mpaka",
+  "city_zh": "",
+  "iso": "SZ",
+  "country": "eswatini"
+ },
+ {
+  "iata": "SID",
+  "name": "Amílcar Cabral International Airport",
+  "city": "Espargos",
+  "city_zh": "",
+  "iso": "CV",
+  "country": "cabo-verde"
+ },
+ {
+  "iata": "SIP",
+  "name": "Simferopol International Airport",
+  "city": "Simferopol",
+  "city_zh": "",
+  "iso": "UA",
+  "country": "ukraine"
+ },
+ {
+  "iata": "SJC",
+  "name": "Mineta San Jose International Airport",
+  "city": "San Jose",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "SJD",
+  "name": "Los Cabos International Airport",
+  "city": "San José del Cabo",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "SJJ",
+  "name": "Sarajevo International Airport",
+  "city": "Sarajevo",
+  "city_zh": "",
+  "iso": "BA",
+  "country": "bosnia-and-herzegovina"
+ },
+ {
+  "iata": "SJO",
+  "name": "Juan Santamaría International Airport",
+  "city": "San José (Alajuela)",
+  "city_zh": "",
+  "iso": "CR",
+  "country": "costa-rica"
+ },
+ {
+  "iata": "SJU",
+  "name": "Luis Munoz Marin International Airport",
+  "city": "San Juan",
+  "city_zh": "",
+  "iso": "PR",
+  "country": ""
+ },
+ {
+  "iata": "SKB",
+  "name": "Robert L. Bradshaw International Airport",
+  "city": "Basseterre",
+  "city_zh": "",
+  "iso": "KN",
+  "country": "saint-kitts-and-nevis"
+ },
+ {
+  "iata": "SKD",
+  "name": "Samarkand International Airport",
+  "city": "Samarkand",
+  "city_zh": "",
+  "iso": "UZ",
+  "country": "uzbekistan"
+ },
+ {
+  "iata": "SKG",
+  "name": "Thessaloniki Macedonia International Airport",
+  "city": "Thessaloniki",
+  "city_zh": "",
+  "iso": "GR",
+  "country": "greece"
+ },
+ {
+  "iata": "SKO",
+  "name": "Sadiq Abubakar III International Airport",
+  "city": "Sokoto",
+  "city_zh": "",
+  "iso": "NG",
+  "country": "nigeria"
+ },
+ {
+  "iata": "SKP",
+  "name": "Skopje International Airport",
+  "city": "Ilinden",
+  "city_zh": "",
+  "iso": "MK",
+  "country": "north-macedonia"
+ },
+ {
+  "iata": "SKT",
+  "name": "Sialkot International Airport",
+  "city": "Sialkot",
+  "city_zh": "",
+  "iso": "PK",
+  "country": "pakistan"
+ },
+ {
+  "iata": "SKX",
+  "name": "Saransk International Airport",
+  "city": "Saransk",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "SLA",
+  "name": "Martín Miguel de Güemes International Airport",
+  "city": "Salta",
+  "city_zh": "",
+  "iso": "AR",
+  "country": "argentina"
+ },
+ {
+  "iata": "SLC",
+  "name": "Salt Lake City International Airport",
+  "city": "Salt Lake City",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "SLL",
+  "name": "Salalah International Airport",
+  "city": "Salalah",
+  "city_zh": "",
+  "iso": "OM",
+  "country": "oman"
+ },
+ {
+  "iata": "SLZ",
+  "name": "Marechal Cunha Machado International Airport",
+  "city": "São Luís",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "SMF",
+  "name": "Sacramento International Airport",
+  "city": "Sacramento",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "SNA",
+  "name": "John Wayne Orange County International Airport",
+  "city": "Santa Ana",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "SNC",
+  "name": "General Ulpiano Paez International Airport",
+  "city": "Salinas/La Libertad",
+  "city_zh": "",
+  "iso": "EC",
+  "country": "ecuador"
+ },
+ {
+  "iata": "SNN",
+  "name": "Shannon Airport",
+  "city": "Shannon",
+  "city_zh": "",
+  "iso": "IE",
+  "country": "ireland"
+ },
+ {
+  "iata": "SNU",
+  "name": "Abel Santamaria International Airport",
+  "city": "Santa Clara",
+  "city_zh": "",
+  "iso": "CU",
+  "country": "cuba"
+ },
+ {
+  "iata": "SOC",
+  "name": "Adisoemarmo International Airport",
+  "city": "Surakarta",
+  "city_zh": "",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "SPU",
+  "name": "Split Saint Jerome Airport",
+  "city": "Split",
+  "city_zh": "",
+  "iso": "HR",
+  "country": "croatia"
+ },
+ {
+  "iata": "SPX",
+  "name": "Sphinx International Airport",
+  "city": "Al Jiza",
+  "city_zh": "",
+  "iso": "EG",
+  "country": "egypt"
+ },
+ {
+  "iata": "SRE",
+  "name": "Alcantarí International Airport",
+  "city": "Sucre",
+  "city_zh": "",
+  "iso": "BO",
+  "country": "bolivia"
+ },
+ {
+  "iata": "SRG",
+  "name": "Jenderal Ahmad Yani Airport",
+  "city": "Semarang",
+  "city_zh": "",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "SRQ",
+  "name": "Sarasota Bradenton International Airport",
+  "city": "Sarasota/Bradenton",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "SRX",
+  "name": "Sirt International Airport / Ghardabiya Airbase",
+  "city": "Sirt",
+  "city_zh": "",
+  "iso": "LY",
+  "country": "libya"
+ },
+ {
+  "iata": "SSA",
+  "name": "Deputado Luiz Eduardo Magalhães International Airport",
+  "city": "Salvador",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "SSG",
+  "name": "Malabo International Airport",
+  "city": "Malabo",
+  "city_zh": "",
+  "iso": "GQ",
+  "country": "equatorial-guinea"
+ },
+ {
+  "iata": "SSH",
+  "name": "Sharm El Sheikh International Airport",
+  "city": "Sharm El Sheikh",
+  "city_zh": "",
+  "iso": "EG",
+  "country": "egypt"
+ },
+ {
+  "iata": "STI",
+  "name": "Cibao International Airport",
+  "city": "Santiago",
+  "city_zh": "",
+  "iso": "DO",
+  "country": "dominican-republic"
+ },
+ {
+  "iata": "STL",
+  "name": "St. Louis Lambert International Airport",
+  "city": "St Louis",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "STT",
+  "name": "Cyril E. King Airport",
+  "city": "Charlotte Amalie",
+  "city_zh": "",
+  "iso": "VI",
+  "country": ""
+ },
+ {
+  "iata": "STV",
+  "name": "Surat International Airport",
+  "city": "Surat",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "SUF",
+  "name": "Lamezia Terme Sant'Eufemia International Airport",
+  "city": "Lamezia Terme (CZ)",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "SUI",
+  "name": "Vladislav Ardzinba Sukhum International Airport",
+  "city": "Sukhumi",
+  "city_zh": "",
+  "iso": "GE",
+  "country": "georgia"
+ },
+ {
+  "iata": "SUV",
+  "name": "Nausori International Airport",
+  "city": "Nausori",
+  "city_zh": "",
+  "iso": "FJ",
+  "country": "fiji"
+ },
+ {
+  "iata": "SVD",
+  "name": "Argyle International Airport",
+  "city": "Kingstown",
+  "city_zh": "",
+  "iso": "VC",
+  "country": "saint-vincent-and-the-grenadines"
+ },
+ {
+  "iata": "SVG",
+  "name": "Stavanger Airport, Sola",
+  "city": "Stavanger",
+  "city_zh": "",
+  "iso": "NO",
+  "country": "norway"
+ },
+ {
+  "iata": "SVQ",
+  "name": "Seville Airport",
+  "city": "Seville",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "SXB",
+  "name": "Strasbourg Airport",
+  "city": "Strasbourg",
+  "city_zh": "",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "SXM",
+  "name": "Princess Juliana International Airport",
+  "city": "Sint Maarten",
+  "city_zh": "",
+  "iso": "SX",
+  "country": ""
+ },
+ {
+  "iata": "SXR",
+  "name": "Srinagar International Airport",
+  "city": "Srinagar",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "SYR",
+  "name": "Syracuse Hancock International Airport",
+  "city": "Syracuse",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "SYZ",
+  "name": "Shiraz Shahid Dastghaib International Airport",
+  "city": "Shiraz",
+  "city_zh": "",
+  "iso": "IR",
+  "country": "iran"
+ },
+ {
+  "iata": "SZB",
+  "name": "Sultan Abdul Aziz Shah International Airport",
+  "city": "Subang",
+  "city_zh": "",
+  "iso": "MY",
+  "country": "malaysia"
+ },
+ {
+  "iata": "SZG",
+  "name": "Salzburg Airport",
+  "city": "Salzburg",
+  "city_zh": "",
+  "iso": "AT",
+  "country": "austria"
+ },
+ {
+  "iata": "SZZ",
+  "name": "Solidarity Szczecin–Goleniów Airport",
+  "city": "Szczecin(Glewice)",
+  "city_zh": "",
+  "iso": "PL",
+  "country": "poland"
+ },
+ {
+  "iata": "TAB",
+  "name": "A.N.R. Robinson International Airport",
+  "city": "Scarborough",
+  "city_zh": "",
+  "iso": "TT",
+  "country": "trinidad-and-tobago"
+ },
+ {
+  "iata": "TAE",
+  "name": "Daegu International Airport",
+  "city": "Daegu",
+  "city_zh": "",
+  "iso": "KR",
+  "country": "south-korea"
+ },
+ {
+  "iata": "TAG",
+  "name": "Bohol-Panglao International Airport",
+  "city": "Panglao",
+  "city_zh": "",
+  "iso": "PH",
+  "country": "philippines"
+ },
+ {
+  "iata": "TAK",
+  "name": "Takamatsu Airport",
+  "city": "Takamatsu",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "TAZ",
+  "name": "Dashoguz International Airport",
+  "city": "Daşoguz",
+  "city_zh": "",
+  "iso": "TM",
+  "country": "turkmenistan"
+ },
+ {
+  "iata": "TBU",
+  "name": "Fua'amotu International Airport",
+  "city": "Nuku'alofa",
+  "city_zh": "",
+  "iso": "TO",
+  "country": "tonga"
+ },
+ {
+  "iata": "TBZ",
+  "name": "Tabriz International Airport",
+  "city": "Tabriz",
+  "city_zh": "",
+  "iso": "IR",
+  "country": "iran"
+ },
+ {
+  "iata": "TET",
+  "name": "Tete Airport",
+  "city": "Tete",
+  "city_zh": "",
+  "iso": "MZ",
+  "country": "mozambique"
+ },
+ {
+  "iata": "TFN",
+  "name": "Tenerife Norte-Ciudad de La Laguna Airport",
+  "city": "Tenerife",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "TFS",
+  "name": "Tenerife Sur Airport",
+  "city": "Tenerife",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "TGD",
+  "name": "Podgorica Airport / Podgorica Golubovci Airbase",
+  "city": "Podgorica",
+  "city_zh": "",
+  "iso": "ME",
+  "country": "montenegro"
+ },
+ {
+  "iata": "THR",
+  "name": "Mehrabad International Airport",
+  "city": "Tehran",
+  "city_zh": "",
+  "iso": "IR",
+  "country": "iran"
+ },
+ {
+  "iata": "TIA",
+  "name": "Tirana International Airport Mother Teresa",
+  "city": "Rinas",
+  "city_zh": "",
+  "iso": "AL",
+  "country": "albania"
+ },
+ {
+  "iata": "TIF",
+  "name": "Taif International Airport",
+  "city": "Taif",
+  "city_zh": "",
+  "iso": "SA",
+  "country": "saudi-arabia"
+ },
+ {
+  "iata": "TIJ",
+  "name": "General Abelardo L. Rodriguez International Airport",
+  "city": "Tijuana",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "TIR",
+  "name": "Tirupati International Airport",
+  "city": "Tirupati",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "TJM",
+  "name": "Roshchino International Airport",
+  "city": "Tyumen",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "TJU",
+  "name": "Kulob International Airport",
+  "city": "Kulob",
+  "city_zh": "",
+  "iso": "TJ",
+  "country": "tajikistan"
+ },
+ {
+  "iata": "TKK",
+  "name": "Chuuk International Airport",
+  "city": "Weno Island",
+  "city_zh": "",
+  "iso": "FM",
+  "country": "micronesia"
+ },
+ {
+  "iata": "TKS",
+  "name": "Tokushima Awaodori Airport / JMSDF Tokushima Air Base",
+  "city": "Tokushima",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "TKU",
+  "name": "Turku Airport",
+  "city": "Turku",
+  "city_zh": "",
+  "iso": "FI",
+  "country": "finland"
+ },
+ {
+  "iata": "TLC",
+  "name": "Adolfo López Mateos International Airport",
+  "city": "Toluca",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "TLM",
+  "name": "Zenata – Messali El Hadj Airport",
+  "city": "Zenata",
+  "city_zh": "",
+  "iso": "DZ",
+  "country": "algeria"
+ },
+ {
+  "iata": "TLS",
+  "name": "Toulouse-Blagnac Airport",
+  "city": "Toulouse/Blagnac",
+  "city_zh": "",
+  "iso": "FR",
+  "country": "france"
+ },
+ {
+  "iata": "TML",
+  "name": "Yakubu Tali International Airport",
+  "city": "Tamale",
+  "city_zh": "",
+  "iso": "GH",
+  "country": "ghana"
+ },
+ {
+  "iata": "TMM",
+  "name": "Toamasina Ambalamanasy Airport",
+  "city": "Toamasina",
+  "city_zh": "",
+  "iso": "MG",
+  "country": "madagascar"
+ },
+ {
+  "iata": "TMP",
+  "name": "Tampere-Pirkkala Airport",
+  "city": "Tampere / Pirkkala",
+  "city_zh": "",
+  "iso": "FI",
+  "country": "finland"
+ },
+ {
+  "iata": "TMR",
+  "name": "Aguenar – Hadj Bey Akhamok Airport",
+  "city": "Tamanrasset",
+  "city_zh": "",
+  "iso": "DZ",
+  "country": "algeria"
+ },
+ {
+  "iata": "TMS",
+  "name": "São Tomé International Airport",
+  "city": "São Tomé",
+  "city_zh": "",
+  "iso": "ST",
+  "country": "sao-tome-and-principe"
+ },
+ {
+  "iata": "TNG",
+  "name": "Tangier Ibn Battuta Airport",
+  "city": "Tangier",
+  "city_zh": "",
+  "iso": "MA",
+  "country": "morocco"
+ },
+ {
+  "iata": "TNN",
+  "name": "Tainan International Airport / Tainan Air Base",
+  "city": "Tainan (Rende)",
+  "city_zh": "",
+  "iso": "TW",
+  "country": "taiwan"
+ },
+ {
+  "iata": "TOF",
+  "name": "Tomsk Kamov Airport",
+  "city": "Tomsk",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "TOM",
+  "name": "Tombouktou Airport",
+  "city": "Timbuktu",
+  "city_zh": "",
+  "iso": "ML",
+  "country": "mali"
+ },
+ {
+  "iata": "TOS",
+  "name": "Tromsø Airport",
+  "city": "Tromsø",
+  "city_zh": "",
+  "iso": "NO",
+  "country": "norway"
+ },
+ {
+  "iata": "TPA",
+  "name": "Tampa International Airport",
+  "city": "Tampa",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "TQO",
+  "name": "Felipe Carrillo Puerto International Airport Tulum",
+  "city": "Tulum",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "TRD",
+  "name": "Trondheim Airport, Værnes",
+  "city": "Trondheim",
+  "city_zh": "",
+  "iso": "NO",
+  "country": "norway"
+ },
+ {
+  "iata": "TRF",
+  "name": "Sandefjord Airport, Torp",
+  "city": "Sandefjord(Torp)",
+  "city_zh": "",
+  "iso": "NO",
+  "country": "norway"
+ },
+ {
+  "iata": "TRN",
+  "name": "Turin Airport",
+  "city": "Caselle Torinese (TO)",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "TRS",
+  "name": "Trieste Airport",
+  "city": "Ronchi dei Legionari/Trieste",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "TRU",
+  "name": "Capitán FAP Carlos Martínez de Pinillos International Airport",
+  "city": "Trujillo",
+  "city_zh": "",
+  "iso": "PE",
+  "country": "peru"
+ },
+ {
+  "iata": "TRV",
+  "name": "Thiruvananthapuram International Airport",
+  "city": "Thiruvananthapuram",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "TRW",
+  "name": "Bonriki International Airport",
+  "city": "South Tarawa",
+  "city_zh": "",
+  "iso": "KI",
+  "country": "kiribati"
+ },
+ {
+  "iata": "TRZ",
+  "name": "Tiruchirappalli International Airport",
+  "city": "Tiruchirappalli",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "TSA",
+  "name": "Taipei Songshan International Airport",
+  "city": "Taipei (Songshan)",
+  "city_zh": "",
+  "iso": "TW",
+  "country": "taiwan"
+ },
+ {
+  "iata": "TSF",
+  "name": "Treviso Airport",
+  "city": "Treviso (TV)",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "TSR",
+  "name": "Timișoara Traian Vuia International Airport",
+  "city": "Timişoara",
+  "city_zh": "",
+  "iso": "RO",
+  "country": "romania"
+ },
+ {
+  "iata": "TTU",
+  "name": "Sania Ramel Airport",
+  "city": "Tétouan",
+  "city_zh": "",
+  "iso": "MA",
+  "country": "morocco"
+ },
+ {
+  "iata": "TUC",
+  "name": "Teniente Benjamín Matienzo International Airport",
+  "city": "San Miguel de Tucumán",
+  "city_zh": "",
+  "iso": "AR",
+  "country": "argentina"
+ },
+ {
+  "iata": "TUK",
+  "name": "Turbat International Airport",
+  "city": "Turbat",
+  "city_zh": "",
+  "iso": "PK",
+  "country": "pakistan"
+ },
+ {
+  "iata": "TUL",
+  "name": "Tulsa International Airport",
+  "city": "Tulsa",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "TUS",
+  "name": "Tucson International Airport",
+  "city": "Tucson",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "TUU",
+  "name": "Prince Sultan bin Abdulaziz International Airport",
+  "city": "Tabuk",
+  "city_zh": "",
+  "iso": "SA",
+  "country": "saudi-arabia"
+ },
+ {
+  "iata": "TYS",
+  "name": "McGhee Tyson Airport",
+  "city": "Knoxville/Maryville",
+  "city_zh": "",
+  "iso": "US",
+  "country": "united-states"
+ },
+ {
+  "iata": "TZL",
+  "name": "Tuzla International Airport",
+  "city": "Dubrave Gornje",
+  "city_zh": "",
+  "iso": "BA",
+  "country": "bosnia-and-herzegovina"
+ },
+ {
+  "iata": "UET",
+  "name": "Quetta International Airport",
+  "city": "Quetta",
+  "city_zh": "",
+  "iso": "PK",
+  "country": "pakistan"
+ },
+ {
+  "iata": "UFA",
+  "name": "Ufa International Airport",
+  "city": "Ufa",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "UGC",
+  "name": "Urgench International Airport",
+  "city": "Urgench",
+  "city_zh": "",
+  "iso": "UZ",
+  "country": "uzbekistan"
+ },
+ {
+  "iata": "UKB",
+  "name": "Kobe Airport",
+  "city": "Kobe",
+  "city_zh": "",
+  "iso": "JP",
+  "country": "japan"
+ },
+ {
+  "iata": "UKK",
+  "name": "Oskemen International Airport",
+  "city": "Ust-Kamenogorsk (Oskemen)",
+  "city_zh": "",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "ULH",
+  "name": "Al-Ula International Airport",
+  "city": "Al-Ula",
+  "city_zh": "",
+  "iso": "SA",
+  "country": "saudi-arabia"
+ },
+ {
+  "iata": "UME",
+  "name": "Umeå Airport",
+  "city": "Umeå",
+  "city_zh": "",
+  "iso": "SE",
+  "country": "sweden"
+ },
+ {
+  "iata": "UPG",
+  "name": "Sultan Hasanuddin International Airport",
+  "city": "Makassar",
+  "city_zh": "",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "URA",
+  "name": "Manshuk Mametova International Airport",
+  "city": "Uralsk",
+  "city_zh": "",
+  "iso": "KZ",
+  "country": "kazakhstan"
+ },
+ {
+  "iata": "USM",
+  "name": "Samui International Airport",
+  "city": "Na Thon (Ko Samui Island)",
+  "city_zh": "",
+  "iso": "TH",
+  "country": "thailand"
+ },
+ {
+  "iata": "UTH",
+  "name": "Udon Thani International Airport",
+  "city": "Udon Thani",
+  "city_zh": "",
+  "iso": "TH",
+  "country": "thailand"
+ },
+ {
+  "iata": "UTP",
+  "name": "U-Tapao–Rayong–Pattaya International Airport",
+  "city": "Rayong",
+  "city_zh": "",
+  "iso": "TH",
+  "country": "thailand"
+ },
+ {
+  "iata": "UUD",
+  "name": "Baikal International Airport",
+  "city": "Ulan Ude",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "UUS",
+  "name": "Yuzhno-Sakhalinsk International Airport",
+  "city": "Yuzhno-Sakhalinsk",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "UVF",
+  "name": "Hewanorra International Airport",
+  "city": "Vieux Fort",
+  "city_zh": "",
+  "iso": "LC",
+  "country": "saint-lucia"
+ },
+ {
+  "iata": "UYU",
+  "name": "Joya Andina International Airport",
+  "city": "Quijarro",
+  "city_zh": "",
+  "iso": "BO",
+  "country": "bolivia"
+ },
+ {
+  "iata": "VAA",
+  "name": "Vaasa Airport",
+  "city": "Vaasa",
+  "city_zh": "",
+  "iso": "FI",
+  "country": "finland"
+ },
+ {
+  "iata": "VAR",
+  "name": "Varna Airport",
+  "city": "Varna",
+  "city_zh": "",
+  "iso": "BG",
+  "country": "bulgaria"
+ },
+ {
+  "iata": "VAV",
+  "name": "Vava'u International Airport",
+  "city": "Vava'u Island",
+  "city_zh": "",
+  "iso": "TO",
+  "country": "tonga"
+ },
+ {
+  "iata": "VBY",
+  "name": "Visby Airport",
+  "city": "Visby",
+  "city_zh": "",
+  "iso": "SE",
+  "country": "sweden"
+ },
+ {
+  "iata": "VCA",
+  "name": "Can Tho International Airport",
+  "city": "Can Tho",
+  "city_zh": "",
+  "iso": "VN",
+  "country": "vietnam"
+ },
+ {
+  "iata": "VER",
+  "name": "General Heriberto Jara International Airport",
+  "city": "Veracruz",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "VFA",
+  "name": "Victoria Falls International Airport",
+  "city": "Victoria Falls",
+  "city_zh": "",
+  "iso": "ZW",
+  "country": "zimbabwe"
+ },
+ {
+  "iata": "VGA",
+  "name": "Vijayawada International Airport",
+  "city": "Vijayawada",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "VIL",
+  "name": "Dakhla Airport",
+  "city": "Dakhla",
+  "city_zh": "",
+  "iso": "EH",
+  "country": ""
+ },
+ {
+  "iata": "VIX",
+  "name": "Eurico de Aguiar Salles International Airport",
+  "city": "Vitória",
+  "city_zh": "",
+  "iso": "BR",
+  "country": "brazil"
+ },
+ {
+  "iata": "VLC",
+  "name": "Valencia Airport",
+  "city": "Valencia",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "VLI",
+  "name": "Bauerfield International Airport",
+  "city": "Port Vila",
+  "city_zh": "",
+  "iso": "VU",
+  "country": "vanuatu"
+ },
+ {
+  "iata": "VLN",
+  "name": "Arturo Michelena International Airport",
+  "city": "Valencia",
+  "city_zh": "",
+  "iso": "VE",
+  "country": "venezuela"
+ },
+ {
+  "iata": "VNS",
+  "name": "Lal Bahadur Shastri International Airport",
+  "city": "Varanasi",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "VOG",
+  "name": "Volgograd International Airport",
+  "city": "Volgograd",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "VRA",
+  "name": "Juan Gualberto Gomez International Airport",
+  "city": "Matanzas",
+  "city_zh": "",
+  "iso": "CU",
+  "country": "cuba"
+ },
+ {
+  "iata": "VRN",
+  "name": "Verona Villafranca Valerio Catullo Airport",
+  "city": "Caselle (VR)",
+  "city_zh": "",
+  "iso": "IT",
+  "country": "italy"
+ },
+ {
+  "iata": "VSA",
+  "name": "Carlos Rovirosa Pérez International Airport",
+  "city": "Villahermosa",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "VST",
+  "name": "Stockholm Västerås Airport",
+  "city": "Stockholm / Västerås",
+  "city_zh": "",
+  "iso": "SE",
+  "country": "sweden"
+ },
+ {
+  "iata": "VTZ",
+  "name": "Alluri Sitarama Raju International Airport (Vizag)",
+  "city": "Visakhapatnam",
+  "city_zh": "",
+  "iso": "IN",
+  "country": "india"
+ },
+ {
+  "iata": "VVI",
+  "name": "Viru Viru International Airport",
+  "city": "Santa Cruz",
+  "city_zh": "",
+  "iso": "BO",
+  "country": "bolivia"
+ },
+ {
+  "iata": "VXE",
+  "name": "Cesaria Evora International Airport",
+  "city": "São Pedro",
+  "city_zh": "",
+  "iso": "CV",
+  "country": "cabo-verde"
+ },
+ {
+  "iata": "WDH",
+  "name": "Hosea Kutako International Airport",
+  "city": "Windhoek",
+  "city_zh": "",
+  "iso": "NA",
+  "country": "namibia"
+ },
+ {
+  "iata": "WLG",
+  "name": "Wellington International Airport",
+  "city": "Wellington",
+  "city_zh": "",
+  "iso": "NZ",
+  "country": "new-zealand"
+ },
+ {
+  "iata": "WLS",
+  "name": "Hihifo Airport",
+  "city": "Wallis Island",
+  "city_zh": "",
+  "iso": "WF",
+  "country": ""
+ },
+ {
+  "iata": "WMI",
+  "name": "Warsaw Modlin Airport",
+  "city": "Nowy Dwór Mazowiecki",
+  "city_zh": "",
+  "iso": "PL",
+  "country": "poland"
+ },
+ {
+  "iata": "WRO",
+  "name": "Copernicus Wrocław Airport",
+  "city": "Wrocław",
+  "city_zh": "",
+  "iso": "PL",
+  "country": "poland"
+ },
+ {
+  "iata": "WSI",
+  "name": "Western Sydney International (Nancy-Bird Walton) Airport",
+  "city": "Sydney",
+  "city_zh": "",
+  "iso": "AU",
+  "country": "australia"
+ },
+ {
+  "iata": "WTB",
+  "name": "Toowoomba Wellcamp Airport",
+  "city": "Toowoomba",
+  "city_zh": "",
+  "iso": "AU",
+  "country": "australia"
+ },
+ {
+  "iata": "WVB",
+  "name": "Walvis Bay International Airport",
+  "city": "Walvis Bay(Rooikop)",
+  "city_zh": "",
+  "iso": "NA",
+  "country": "namibia"
+ },
+ {
+  "iata": "XBJ",
+  "name": "Birjand International Airport",
+  "city": "Birjand",
+  "city_zh": "",
+  "iso": "IR",
+  "country": "iran"
+ },
+ {
+  "iata": "XPL",
+  "name": "Palmerola International Airport",
+  "city": "Palmerola",
+  "city_zh": "",
+  "iso": "HN",
+  "country": "honduras"
+ },
+ {
+  "iata": "YAP",
+  "name": "Yap International Airport",
+  "city": "Yap Island",
+  "city_zh": "",
+  "iso": "FM",
+  "country": "micronesia"
+ },
+ {
+  "iata": "YEG",
+  "name": "Edmonton International Airport",
+  "city": "Edmonton",
+  "city_zh": "",
+  "iso": "CA",
+  "country": "canada"
+ },
+ {
+  "iata": "YHM",
+  "name": "John C. Munro Hamilton International Airport",
+  "city": "Hamilton",
+  "city_zh": "",
+  "iso": "CA",
+  "country": "canada"
+ },
+ {
+  "iata": "YHZ",
+  "name": "Halifax / Stanfield International Airport",
+  "city": "Halifax",
+  "city_zh": "",
+  "iso": "CA",
+  "country": "canada"
+ },
+ {
+  "iata": "YIA",
+  "name": "Yogyakarta International Airport",
+  "city": "Yogyakarta",
+  "city_zh": "",
+  "iso": "ID",
+  "country": "indonesia"
+ },
+ {
+  "iata": "YKS",
+  "name": "Platon Oyunsky Yakutsk International Airport",
+  "city": "Yakutsk",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "YLW",
+  "name": "Kelowna International Airport",
+  "city": "Kelowna",
+  "city_zh": "",
+  "iso": "CA",
+  "country": "canada"
+ },
+ {
+  "iata": "YNB",
+  "name": "Prince Abdulmohsen Bin Abdulaziz International Airport",
+  "city": "Yanbu",
+  "city_zh": "",
+  "iso": "SA",
+  "country": "saudi-arabia"
+ },
+ {
+  "iata": "YNY",
+  "name": "Yangyang International Airport",
+  "city": "Gonghang-ro",
+  "city_zh": "",
+  "iso": "KR",
+  "country": "south-korea"
+ },
+ {
+  "iata": "YOW",
+  "name": "Ottawa Macdonald-Cartier International Airport",
+  "city": "Ottawa",
+  "city_zh": "",
+  "iso": "CA",
+  "country": "canada"
+ },
+ {
+  "iata": "YQB",
+  "name": "Quebec Jean Lesage International Airport",
+  "city": "Quebec",
+  "city_zh": "",
+  "iso": "CA",
+  "country": "canada"
+ },
+ {
+  "iata": "YQG",
+  "name": "Windsor International Airport",
+  "city": "Windsor",
+  "city_zh": "",
+  "iso": "CA",
+  "country": "canada"
+ },
+ {
+  "iata": "YWG",
+  "name": "Winnipeg / James Armstrong Richardson International Airport",
+  "city": "Winnipeg",
+  "city_zh": "",
+  "iso": "CA",
+  "country": "canada"
+ },
+ {
+  "iata": "YXE",
+  "name": "Saskatoon John G. Diefenbaker International Airport",
+  "city": "Saskatoon",
+  "city_zh": "",
+  "iso": "CA",
+  "country": "canada"
+ },
+ {
+  "iata": "YYJ",
+  "name": "Victoria International Airport",
+  "city": "Victoria",
+  "city_zh": "",
+  "iso": "CA",
+  "country": "canada"
+ },
+ {
+  "iata": "YYT",
+  "name": "St. John's International Airport",
+  "city": "St. John's",
+  "city_zh": "",
+  "iso": "CA",
+  "country": "canada"
+ },
+ {
+  "iata": "ZAD",
+  "name": "Zadar Airport",
+  "city": "Zadar",
+  "city_zh": "",
+  "iso": "HR",
+  "country": "croatia"
+ },
+ {
+  "iata": "ZAH",
+  "name": "Zahedan International Airport",
+  "city": "Zahedan",
+  "city_zh": "",
+  "iso": "IR",
+  "country": "iran"
+ },
+ {
+  "iata": "ZAM",
+  "name": "Zamboanga International Airport",
+  "city": "Zamboanga",
+  "city_zh": "",
+  "iso": "PH",
+  "country": "philippines"
+ },
+ {
+  "iata": "ZAZ",
+  "name": "Zaragoza Airport",
+  "city": "Zaragoza",
+  "city_zh": "",
+  "iso": "ES",
+  "country": "spain"
+ },
+ {
+  "iata": "ZCO",
+  "name": "La Araucanía International Airport",
+  "city": "Temuco",
+  "city_zh": "",
+  "iso": "CL",
+  "country": "chile"
+ },
+ {
+  "iata": "ZIA",
+  "name": "Zhukovsky International Airport",
+  "city": "Moscow",
+  "city_zh": "",
+  "iso": "RU",
+  "country": "russia"
+ },
+ {
+  "iata": "ZIH",
+  "name": "Ixtapa-Zihuatanejo International Airport",
+  "city": "Ixtapa",
+  "city_zh": "",
+  "iso": "MX",
+  "country": "mexico"
+ },
+ {
+  "iata": "ZNZ",
+  "name": "Abeid Amani Karume International Airport",
+  "city": "Zanzibar",
+  "city_zh": "",
+  "iso": "TZ",
+  "country": "tanzania"
+ },
+ {
+  "iata": "ZQN",
+  "name": "Queenstown Airport",
+  "city": "Queenstown",
+  "city_zh": "",
+  "iso": "NZ",
+  "country": "new-zealand"
+ },
+ {
+  "iata": "ZSA",
+  "name": "San Salvador International Airport",
+  "city": "San Salvador",
+  "city_zh": "",
+  "iso": "BS",
+  "country": "bahamas"
+ },
+ {
+  "iata": "ZSE",
+  "name": "Saint-Pierre Pierrefonds Airport",
+  "city": "Saint-Pierre",
+  "city_zh": "",
+  "iso": "RE",
+  "country": ""
+ },
+ {
+  "iata": "ZTH",
+  "name": "Zakynthos International Airport \"Dionysios Solomos\"",
+  "city": "Zakynthos",
+  "city_zh": "",
+  "iso": "GR",
+  "country": "greece"
+ },
+ {
+  "iata": "ZYL",
+  "name": "Osmany International Airport",
+  "city": "Sylhet",
+  "city_zh": "",
+  "iso": "BD",
+  "country": "bangladesh"
+ }
+]

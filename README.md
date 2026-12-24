@@ -8,11 +8,13 @@
 
 | 板块 | 来源 | 抓取频率 |
 |---|---|---|
-| 集装箱运价指数 CCFI / SCFI / SCFIS / CICFI / SEAFI / TWFI | [上海航运交易所](https://www.sse.net.cn) | 每 3 小时检查（官方每周发布） |
-| 中国→各国基本港海运 20GP / 40GP 月度基准价、航程；空运每公斤价格（实测/推算分开标注） | [SINO Shipping Lane Tracker](https://www.sino-shipping.com/zh/lane-tracker/) 开放数据（CC BY 4.0，单一货代月度基准，非船公司报价） | 每天检查（官方每月发布） |
+| 集装箱运价指数 SCFIS / CICFI / SEAFI / TWFI（页脚“更多数据”） | [上海航运交易所](https://www.sse.net.cn) | 每 3 小时检查（官方每周发布） |
+| 中国→各国海运 20GP / 40GP 月度基准价（中国各港统一、未分港口）、航程；空运每公斤价格（国家级，实测/推算分开标注） | [SINO Shipping Lane Tracker](https://www.sino-shipping.com/zh/lane-tracker/) 开放数据（CC BY 4.0，单一货代月度基准，非船公司报价） | 每天检查（官方每月发布） |
 | Drewry 世界集装箱指数 WCI（综合 + 主要航线） | [Drewry](https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry) | 每 3 小时检查（官方每周四发布） |
 | 港口挂靠船舶、航次、**靠泊码头**、预计/实际到离港时间（未来 7 天） | 船公司官方 DCSA 船期接口（需免费 API Key） | 每 3 小时 |
 | 点到点航线船期（开航、抵达、航程、中转地） | 同上 | 每 3 小时 |
+| 目的港（各国常用基本港，UN/LOCODE） | 本站整理：`scraper/data/base_ports.json`（非 SINO 提供） | 随代码更新 |
+| 空运目的地机场与三字代码（约 1,100 个国际大型机场） | [OurAirports](https://ourairports.com/data/)（公共领域） | 每月检查 |
 | 全球集装箱码头目录（约 1,200 个码头，含运营商、坐标、官网） | [SMDG 码头代码表](https://github.com/smdg-org/Terminal-Code-List) | 每天 |
 
 网页上每个板块都显示**来源链接、数据期、数据更新时间**。某个来源抓取失败时，保留上一次成功的数据并标红"过期"，不会填入任何假数据。指数走势图从上线后逐周累积。

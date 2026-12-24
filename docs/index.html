@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>航运数据看板 · 运价指数 / 船期 / 靠泊码头</title>
+<title>航运数据看板 · 海运 / 空运运价 · 船名查询 · 通关查询</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,60 +11,46 @@
   <div class="wrap head">
     <div>
       <h1>航运数据看板</h1>
-      <div class="sub">海运运价 · 空运运价 · 船期 · 靠泊码头　<span id="updated">加载中…</span></div>
+      <div class="sub">海运价格 · 空运价格 · 船名查询 · 通关查询　<span id="updated">加载中…</span></div>
     </div>
-    <nav id="tabs">
-      <button data-tab="overview" class="on">总览</button>
-      <button data-tab="container">集装箱运价</button>
-      <button data-tab="air">空运</button>
-      <button data-tab="schedule">船期与靠泊</button>
-      <button data-tab="terminals">码头目录</button>
-    </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <section id="tab-overview" class="tab on">
-    <div id="kpis" class="kpis"></div>
-    <div class="grid2">
-      <div class="card"><h3>CCFI 中国出口集装箱运价指数 · 走势</h3><div id="ch-ov-ccfi" class="chart"></div></div>
-      <div class="card"><h3>Drewry WCI 世界集装箱指数 · 走势（美元/40尺）</h3><div id="ch-ov-wci" class="chart"></div></div>
-    </div>
-    <div class="card"><h3>CCFI 各航线本周涨跌</h3><div id="ch-ov-bars" class="chart tall"></div></div>
-  </section>
+  <section class="card" id="sea"><h2>海运价格</h2><div id="sea-body"><div class="empty">加载中…</div></div></section>
+  <section class="card" id="air"><h2>空运价格</h2><div id="air-body"><div class="empty">加载中…</div></div></section>
+  <section class="card" id="vessel"><h2>船名查询</h2><div id="vessel-body"></div></section>
+  <section class="card" id="customs"><h2>通关查询（箱号 / 提单号）</h2><div id="customs-body"></div></section>
+</main>
 
-  <section id="tab-container" class="tab"><div id="rates-sea"></div><div id="container-body"></div></section>
-  <section id="tab-air" class="tab"><div id="rates-air"></div></section>
-  <section id="tab-schedule" class="tab"><div id="schedule-body"></div></section>
-
-  <section id="tab-terminals" class="tab">
+<footer class="wrap">
+  <details id="more">
+    <summary>更多数据：运价指数、码头目录、数据来源与抓取状态</summary>
+    <div id="more-index" style="margin-top:12px"></div>
     <div class="card">
       <h3>全球集装箱码头目录 <span class="muted" id="term-count"></span></h3>
       <div class="toolbar">
-        <input id="term-q" placeholder="搜索港口代码 / 码头名称 / 运营商，例如 CNSGH、Yangshan、Yantian、Rotterdam">
+        <input id="term-q" placeholder="搜索港口代码 / 码头名称 / 运营商，例如 CNSGH、Yangshan、Rotterdam">
         <label><input type="checkbox" id="term-cn" checked> 只看中国</label>
       </div>
       <div class="tablebox"><table id="term-table"></table></div>
     </div>
-  </section>
-
-</main>
-<footer class="wrap muted">
-  <details id="sources">
-    <summary>数据来源与抓取状态</summary>
-    <div class="card prose" style="text-align:left;margin-top:10px">
+    <div class="card prose" id="sources">
+      <h3>数据来源与抓取状态</h3>
       <table class="plain">
-        <tr><th>板块</th><th>来源</th><th>官方更新</th><th>本站抓取</th></tr>
-        <tr><td>各国海运 20GP/40GP、空运每公斤价格</td><td><a href="https://www.sino-shipping.com/zh/lane-tracker/" target="_blank" rel="noopener">SINO Shipping Lane Tracker</a>（CC BY 4.0）</td><td>每月</td><td>每天检查</td></tr>
-        <tr><td>CCFI / SCFI / SCFIS / CICFI / SEAFI / TWFI</td><td><a href="https://www.sse.net.cn" target="_blank" rel="noopener">上海航运交易所</a></td><td>每周</td><td>每 3 小时检查</td></tr>
+        <tr><th>内容</th><th>来源</th><th>官方更新</th><th>本站抓取</th></tr>
+        <tr><td>海运 20GP/40GP、空运每公斤价格（中国 → 各国）</td><td><a href="https://www.sino-shipping.com/zh/lane-tracker/" target="_blank" rel="noopener">SINO Shipping Lane Tracker</a>（CC BY 4.0）</td><td>每月</td><td>每天检查</td></tr>
+        <tr><td>目的港（各国常用基本港）</td><td>本站按行业常识整理的 UN/LOCODE 对照表，非 SINO 提供</td><td>—</td><td>随代码更新</td></tr>
+        <tr><td>空运目的地机场、三字代码</td><td><a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a>（公共领域）</td><td>每天</td><td>每月检查</td></tr>
+        <tr><td>SCFIS / CICFI / SEAFI / TWFI</td><td><a href="https://www.sse.net.cn" target="_blank" rel="noopener">上海航运交易所</a></td><td>每周</td><td>每 3 小时检查</td></tr>
         <tr><td>WCI 世界集装箱指数</td><td><a href="https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry" target="_blank" rel="noopener">Drewry</a></td><td>每周四</td><td>每 3 小时检查</td></tr>
-        <tr><td>船期、靠泊码头</td><td>船公司官方 DCSA 船期接口</td><td>实时</td><td>每 3 小时（需开通 API Key）</td></tr>
+        <tr><td>船期、靠泊码头、中转港</td><td>船公司官方 DCSA 船期接口</td><td>实时</td><td>每 3 小时（需开通 API Key）</td></tr>
         <tr><td>码头目录</td><td><a href="https://github.com/smdg-org/Terminal-Code-List" target="_blank" rel="noopener">SMDG 码头代码表</a></td><td>不定期</td><td>每天检查</td></tr>
       </table>
       <div id="status-table" style="margin-top:10px"></div>
     </div>
   </details>
-  <div style="margin-top:8px">数据仅供参考，以各官方发布为准。</div>
+  <div class="muted" style="margin-top:8px">数据仅供参考，以各官方发布为准。</div>
 </footer>
 
 <script src="vendor/echarts.lite.min.js"></script>

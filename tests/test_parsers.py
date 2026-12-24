@@ -5,6 +5,8 @@ from pathlib import Path
 from sources import dcsa, drewry, sse, terminals
 
 FX = Path(__file__).parent / "fixtures"
+FIX = FX
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def test_sse_ccfi():
@@ -36,7 +38,7 @@ def test_dcsa_port_schedule():
     rows = dcsa.parse_port_schedules(json.loads((FX / "port_schedules.json").read_text()), "马士基", tmap)
     assert len(rows) == 1
     r = rows[0]
-    assert r["terminal"] == "SHANGHAI EAST CONTAINER TERMINAL"
+    assert r["terminal"] == "沪东（外高桥四期）" and r["area"] == "外高桥"  # 上海码头显示中文名和港区
     assert r["eta"].startswith("2026-12-22T10") and r["eta_type"] == "预计"
     assert r["voyage_out"] == "452E" and r["service"] == "AE7"
 
@@ -151,3 +153,42 @@ def test_dcsa_p2p_transshipment_ports():
          "arrival": {"location": {"UNLocationCode": "NLRTM"}, "dateTime": "2027-01-21T00:00:00Z"}}]}]
     r = dcsa.parse_p2p(payload, "马士基", "CNSHA", "NLRTM")[0]
     assert r["transshipments"] == 1 and r["via"] == ["SGSIN"] and r["vessels"] == ["A", "B"]
+
+
+def test_airports_ourairports():
+    import pytest
+    import json as _json
+    from sources import airports
+    known = set(_json.loads((ROOT / "scraper/data/country_zh.json").read_text(encoding="utf-8")))
+    a = (FIX / "ourairports_airports.csv").read_text(encoding="utf-8")
+    c = (FIX / "ourairports_countries.csv").read_text(encoding="utf-8")
+    with pytest.raises(ValueError):  # 数量异常时报错，不覆盖旧数据
+        airports.parse(a, c, known, {})
+    rows = airports.parse(a, c, known, {"FRA": "法兰克福"}, min_count=1)
+    codes = {r["iata"]: r for r in rows}
+    assert "PVG" not in codes  # 起运地在中国，目的地不含中国机场
+    assert codes["FRA"]["city_zh"] == "法兰克福" and codes["FRA"]["country"] == "germany"
+    assert codes["ABJ"]["country"] == "ivory-coast"  # 手工对照的国家名
+    assert codes["LAX"]["country"] == "united-states"
+    assert all(r["iata"].isalpha() and len(r["iata"]) == 3 for r in rows)
+    assert rows[0]["city_zh"]  # 有中文名的排在前面
+
+
+def test_base_ports_table():
+    import json as _json
+    import re as _re
+    sino_countries = set(_json.loads((ROOT / "scraper/data/country_zh.json").read_text(encoding="utf-8")))
+    ports = _json.loads((ROOT / "scraper/data/base_ports.json").read_text(encoding="utf-8"))["ports"]
+    assert len(ports) > 100
+    seen = set()
+    for slug, lst in ports.items():
+        assert slug in sino_countries, slug  # 每个港口的国家都要在 SINO 国家列表里
+        assert slug != "china"
+        assert lst
+        prefixes = {p["locode"][:2] for p in lst}
+        assert len(prefixes) == 1, (slug, prefixes)  # 同一国家的港口国家代码一致
+        for p in lst:
+            assert _re.fullmatch(r"[A-Z]{2}[A-Z2-9]{3}", p["locode"]), p
+            assert p["name"]
+            assert p["locode"] not in seen, p
+            seen.add(p["locode"])

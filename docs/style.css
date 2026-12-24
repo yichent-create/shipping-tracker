@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-header{background:#0f2a52;color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header{background:#0f2a52;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px;padding-top:12px}
 h1{margin:0;font-size:20px;letter-spacing:1px}
 .sub{font-size:12px;color:#b9c6dc;margin-bottom:8px}
@@ -47,3 +47,18 @@ tr.est td{color:#8a909c;font-style:italic}
 #sources summary{cursor:pointer;color:var(--brand)}
 .toolbar label{display:flex;align-items:center;gap:6px;font-size:13px}
 .toolbar label select{min-width:140px}
+main>section.card{padding:16px 18px}
+.card h2{margin:0 0 12px;font-size:18px;color:#0f2a52;border-left:4px solid #4ea1ff;padding-left:8px}
+.btn{padding:7px 16px;border:0;border-radius:6px;background:var(--brand);color:#fff;font-size:14px;cursor:pointer}
+.fixed{padding:7px 10px;border:1px solid #cfd5df;border-radius:6px;background:#f7f9fc;font-size:14px}
+.result{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:4px 0 10px;background:#fbfcfe}
+.result .rt{font-weight:600;font-size:15px;margin-bottom:10px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:10px}
+.rgrid .l,.rline .l{color:var(--muted);font-size:12px}
+.rgrid .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.rgrid .v.sm{font-size:15px}
+.rline{margin-bottom:6px}
+.result.est .rgrid .v{color:#8a909c;font-style:italic}
+#more>summary{cursor:pointer;color:var(--brand);text-align:center}
+footer{text-align:left}
+footer>.muted{text-align:center}

@@ -1,9 +1,7 @@
 # 抓取配置。修改后提交即可，下一次定时任务自动生效。
 
-# 上海航运交易所指数 (代码: 中文名, 分组)
+# 上海航运交易所指数 (代码: 中文名, 分组)。Tang 要求不显示 CCFI/SCFI，已移除
 sse_indices:
-  - {code: ccfi,  name: 中国出口集装箱运价指数 CCFI, group: 集装箱}
-  - {code: scfi,  name: 上海出口集装箱运价指数 SCFI, group: 集装箱}
   - {code: scfis, name: 上海出口集装箱结算运价指数 SCFIS, group: 集装箱}
   - {code: cicfi, name: 中国进口集装箱运价指数 CICFI, group: 集装箱}
   - {code: seafi, name: 东南亚集装箱运价指数 SEAFI, group: 集装箱}

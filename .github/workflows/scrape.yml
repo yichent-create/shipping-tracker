@@ -48,7 +48,7 @@ jobs:
           MAERSK_CONSUMER_KEY: ${{ secrets.MAERSK_CONSUMER_KEY }}
         run: python scraper/run.py ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && '--force' || '' }}
       # PR 只试抓本次改动过的来源，避免每次推送都把所有网站抓一遍被限流（如 Drewry 429）。
-      # 改了公共代码（common.py / run.py / config.yaml）时，只试抓 GitHub 上的码头表，验证流程能跑通。
+      # 改了公共代码（common.py / run.py / config.yaml）或本工作流文件时，只试抓 GitHub 上的码头表，验证流程能跑通。
       - name: 试抓取（仅本 PR 改动的来源）
         if: github.event_name == 'pull_request'
         env:
@@ -67,7 +67,8 @@ jobs:
               scraper/sources/terminals.py) src="$src terminals" ;;
               scraper/sources/dcsa.py) src="$src schedule" ;;
               scraper/sources/news.py) src="$src news" ;;
-              scraper/common.py|scraper/run.py|scraper/config.yaml) src="$src terminals" ;;
+              scraper/sources/airports.py|scraper/data/airport_city_zh.json) src="$src airports" ;;
+              scraper/common.py|scraper/run.py|scraper/config.yaml|.github/workflows/scrape.yml) src="$src terminals" ;;
             esac
           done
           src=$(echo $src | tr ' ' '\n' | sort -u | tr '\n' ' ')

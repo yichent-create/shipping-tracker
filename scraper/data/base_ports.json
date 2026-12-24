@@ -1,0 +1,1233 @@
+{
+ "_note": "各国常用集装箱基本港（行业常识整理，非 SINO 提供）。键为 SINO 国家 slug，港口为 UN/LOCODE。未列出的国家为内陆国或无常规集装箱航线。",
+ "ports": {
+  "albania": [
+   {
+    "locode": "ALDRZ",
+    "name": "都拉斯"
+   }
+  ],
+  "algeria": [
+   {
+    "locode": "DZALG",
+    "name": "阿尔及尔"
+   },
+   {
+    "locode": "DZORN",
+    "name": "奥兰"
+   }
+  ],
+  "angola": [
+   {
+    "locode": "AOLAD",
+    "name": "罗安达"
+   }
+  ],
+  "antigua-and-barbuda": [
+   {
+    "locode": "AGSJO",
+    "name": "圣约翰"
+   }
+  ],
+  "argentina": [
+   {
+    "locode": "ARBUE",
+    "name": "布宜诺斯艾利斯"
+   }
+  ],
+  "australia": [
+   {
+    "locode": "AUSYD",
+    "name": "悉尼"
+   },
+   {
+    "locode": "AUMEL",
+    "name": "墨尔本"
+   },
+   {
+    "locode": "AUBNE",
+    "name": "布里斯班"
+   }
+  ],
+  "bahamas": [
+   {
+    "locode": "BSFPO",
+    "name": "自由港"
+   },
+   {
+    "locode": "BSNAS",
+    "name": "拿骚"
+   }
+  ],
+  "bahrain": [
+   {
+    "locode": "BHAHD",
+    "name": "哈利法·本·萨勒曼港（APM 巴林）"
+   }
+  ],
+  "bangladesh": [
+   {
+    "locode": "BDCGP",
+    "name": "吉大港"
+   }
+  ],
+  "barbados": [
+   {
+    "locode": "BBBGI",
+    "name": "布里奇敦"
+   }
+  ],
+  "belgium": [
+   {
+    "locode": "BEANR",
+    "name": "安特卫普"
+   }
+  ],
+  "belize": [
+   {
+    "locode": "BZBZE",
+    "name": "伯利兹城"
+   }
+  ],
+  "benin": [
+   {
+    "locode": "BJCOO",
+    "name": "科托努"
+   }
+  ],
+  "brazil": [
+   {
+    "locode": "BRSSZ",
+    "name": "桑托斯"
+   },
+   {
+    "locode": "BRPNG",
+    "name": "巴拉那瓜"
+   },
+   {
+    "locode": "BRRIG",
+    "name": "里奥格兰德"
+   }
+  ],
+  "brunei": [
+   {
+    "locode": "BNMUA",
+    "name": "摩拉"
+   }
+  ],
+  "bulgaria": [
+   {
+    "locode": "BGVAR",
+    "name": "瓦尔纳"
+   }
+  ],
+  "cabo-verde": [
+   {
+    "locode": "CVRAI",
+    "name": "普拉亚"
+   }
+  ],
+  "cambodia": [
+   {
+    "locode": "KHKOS",
+    "name": "西哈努克"
+   }
+  ],
+  "cameroon": [
+   {
+    "locode": "CMDLA",
+    "name": "杜阿拉"
+   },
+   {
+    "locode": "CMKBI",
+    "name": "克里比"
+   }
+  ],
+  "canada": [
+   {
+    "locode": "CAVAN",
+    "name": "温哥华"
+   },
+   {
+    "locode": "CAPRR",
+    "name": "鲁珀特王子港"
+   },
+   {
+    "locode": "CAMTR",
+    "name": "蒙特利尔"
+   }
+  ],
+  "chile": [
+   {
+    "locode": "CLSAI",
+    "name": "圣安东尼奥"
+   },
+   {
+    "locode": "CLVAP",
+    "name": "瓦尔帕莱索"
+   }
+  ],
+  "colombia": [
+   {
+    "locode": "COBUN",
+    "name": "布埃纳文图拉"
+   },
+   {
+    "locode": "COCTG",
+    "name": "卡塔赫纳"
+   }
+  ],
+  "comoros": [
+   {
+    "locode": "KMYVA",
+    "name": "莫罗尼"
+   }
+  ],
+  "congo": [
+   {
+    "locode": "CGPNR",
+    "name": "黑角"
+   }
+  ],
+  "costa-rica": [
+   {
+    "locode": "CRMOB",
+    "name": "莫因"
+   },
+   {
+    "locode": "CRCAL",
+    "name": "卡尔德拉"
+   }
+  ],
+  "croatia": [
+   {
+    "locode": "HRRJK",
+    "name": "里耶卡"
+   }
+  ],
+  "cuba": [
+   {
+    "locode": "CUMAR",
+    "name": "马里埃尔"
+   }
+  ],
+  "cyprus": [
+   {
+    "locode": "CYLMS",
+    "name": "利马索尔"
+   }
+  ],
+  "democratic-republic-of-the-congo": [
+   {
+    "locode": "CDMAT",
+    "name": "马塔迪"
+   }
+  ],
+  "denmark": [
+   {
+    "locode": "DKAAR",
+    "name": "奥胡斯"
+   },
+   {
+    "locode": "DKCPH",
+    "name": "哥本哈根"
+   }
+  ],
+  "djibouti": [
+   {
+    "locode": "DJJIB",
+    "name": "吉布提"
+   }
+  ],
+  "dominica": [
+   {
+    "locode": "DMRSU",
+    "name": "罗索"
+   }
+  ],
+  "dominican-republic": [
+   {
+    "locode": "DOCAU",
+    "name": "考塞多"
+   },
+   {
+    "locode": "DOHAI",
+    "name": "海纳"
+   }
+  ],
+  "ecuador": [
+   {
+    "locode": "ECGYE",
+    "name": "瓜亚基尔"
+   }
+  ],
+  "egypt": [
+   {
+    "locode": "EGPSD",
+    "name": "塞得港"
+   },
+   {
+    "locode": "EGALY",
+    "name": "亚历山大"
+   },
+   {
+    "locode": "EGSOK",
+    "name": "苏赫纳"
+   }
+  ],
+  "el-salvador": [
+   {
+    "locode": "SVAQJ",
+    "name": "阿卡胡特拉"
+   }
+  ],
+  "equatorial-guinea": [
+   {
+    "locode": "GQBSG",
+    "name": "巴塔"
+   },
+   {
+    "locode": "GQSSG",
+    "name": "马拉博"
+   }
+  ],
+  "eritrea": [
+   {
+    "locode": "ERMSW",
+    "name": "马萨瓦"
+   }
+  ],
+  "estonia": [
+   {
+    "locode": "EEMUG",
+    "name": "穆加（塔林）"
+   }
+  ],
+  "fiji": [
+   {
+    "locode": "FJSUV",
+    "name": "苏瓦"
+   },
+   {
+    "locode": "FJLTK",
+    "name": "劳托卡"
+   }
+  ],
+  "finland": [
+   {
+    "locode": "FIHEL",
+    "name": "赫尔辛基"
+   },
+   {
+    "locode": "FIKTK",
+    "name": "科特卡"
+   }
+  ],
+  "france": [
+   {
+    "locode": "FRLEH",
+    "name": "勒阿弗尔"
+   },
+   {
+    "locode": "FRFOS",
+    "name": "福斯（马赛）"
+   }
+  ],
+  "gabon": [
+   {
+    "locode": "GALBV",
+    "name": "奥文多（利伯维尔）"
+   }
+  ],
+  "gambia": [
+   {
+    "locode": "GMBJL",
+    "name": "班珠尔"
+   }
+  ],
+  "georgia": [
+   {
+    "locode": "GEPTI",
+    "name": "波季"
+   },
+   {
+    "locode": "GEBUS",
+    "name": "巴统"
+   }
+  ],
+  "germany": [
+   {
+    "locode": "DEHAM",
+    "name": "汉堡"
+   },
+   {
+    "locode": "DEBRV",
+    "name": "不来梅哈芬"
+   }
+  ],
+  "ghana": [
+   {
+    "locode": "GHTEM",
+    "name": "特马"
+   },
+   {
+    "locode": "GHTKD",
+    "name": "塔科拉迪"
+   }
+  ],
+  "greece": [
+   {
+    "locode": "GRPIR",
+    "name": "比雷埃夫斯"
+   },
+   {
+    "locode": "GRSKG",
+    "name": "塞萨洛尼基"
+   }
+  ],
+  "grenada": [
+   {
+    "locode": "GDSTG",
+    "name": "圣乔治"
+   }
+  ],
+  "guatemala": [
+   {
+    "locode": "GTPRQ",
+    "name": "克萨尔港"
+   },
+   {
+    "locode": "GTSTC",
+    "name": "圣托马斯"
+   }
+  ],
+  "guinea": [
+   {
+    "locode": "GNCKY",
+    "name": "科纳克里"
+   }
+  ],
+  "guinea-bissau": [
+   {
+    "locode": "GWOXB",
+    "name": "比绍"
+   }
+  ],
+  "guyana": [
+   {
+    "locode": "GYGEO",
+    "name": "乔治敦"
+   }
+  ],
+  "haiti": [
+   {
+    "locode": "HTPAP",
+    "name": "太子港"
+   }
+  ],
+  "honduras": [
+   {
+    "locode": "HNPCR",
+    "name": "科尔特斯港"
+   }
+  ],
+  "hong-kong": [
+   {
+    "locode": "HKHKG",
+    "name": "香港"
+   }
+  ],
+  "iceland": [
+   {
+    "locode": "ISREY",
+    "name": "雷克雅未克"
+   }
+  ],
+  "india": [
+   {
+    "locode": "INNSA",
+    "name": "那瓦舍瓦"
+   },
+   {
+    "locode": "INMUN",
+    "name": "蒙德拉"
+   },
+   {
+    "locode": "INMAA",
+    "name": "金奈"
+   }
+  ],
+  "indonesia": [
+   {
+    "locode": "IDJKT",
+    "name": "雅加达"
+   },
+   {
+    "locode": "IDSUB",
+    "name": "泗水"
+   },
+   {
+    "locode": "IDSRG",
+    "name": "三宝垄"
+   }
+  ],
+  "iran": [
+   {
+    "locode": "IRBND",
+    "name": "阿巴斯港"
+   }
+  ],
+  "iraq": [
+   {
+    "locode": "IQUQR",
+    "name": "乌姆盖斯尔"
+   }
+  ],
+  "ireland": [
+   {
+    "locode": "IEDUB",
+    "name": "都柏林"
+   },
+   {
+    "locode": "IEORK",
+    "name": "科克"
+   }
+  ],
+  "israel": [
+   {
+    "locode": "ILHFA",
+    "name": "海法"
+   },
+   {
+    "locode": "ILASH",
+    "name": "阿什杜德"
+   }
+  ],
+  "italy": [
+   {
+    "locode": "ITGOA",
+    "name": "热那亚"
+   },
+   {
+    "locode": "ITSPE",
+    "name": "拉斯佩齐亚"
+   },
+   {
+    "locode": "ITTRS",
+    "name": "的里雅斯特"
+   }
+  ],
+  "ivory-coast": [
+   {
+    "locode": "CIABJ",
+    "name": "阿比让"
+   },
+   {
+    "locode": "CISPY",
+    "name": "圣佩德罗"
+   }
+  ],
+  "jamaica": [
+   {
+    "locode": "JMKIN",
+    "name": "金斯敦"
+   }
+  ],
+  "japan": [
+   {
+    "locode": "JPTYO",
+    "name": "东京"
+   },
+   {
+    "locode": "JPYOK",
+    "name": "横滨"
+   },
+   {
+    "locode": "JPOSA",
+    "name": "大阪"
+   },
+   {
+    "locode": "JPUKB",
+    "name": "神户"
+   }
+  ],
+  "jordan": [
+   {
+    "locode": "JOAQJ",
+    "name": "亚喀巴"
+   }
+  ],
+  "kenya": [
+   {
+    "locode": "KEMBA",
+    "name": "蒙巴萨"
+   }
+  ],
+  "kiribati": [
+   {
+    "locode": "KITRW",
+    "name": "塔拉瓦"
+   }
+  ],
+  "kuwait": [
+   {
+    "locode": "KWSWK",
+    "name": "舒韦赫"
+   }
+  ],
+  "latvia": [
+   {
+    "locode": "LVRIX",
+    "name": "里加"
+   }
+  ],
+  "lebanon": [
+   {
+    "locode": "LBBEY",
+    "name": "贝鲁特"
+   }
+  ],
+  "liberia": [
+   {
+    "locode": "LRMLW",
+    "name": "蒙罗维亚"
+   }
+  ],
+  "libya": [
+   {
+    "locode": "LYMRA",
+    "name": "米苏拉塔"
+   },
+   {
+    "locode": "LYTIP",
+    "name": "的黎波里"
+   }
+  ],
+  "lithuania": [
+   {
+    "locode": "LTKLJ",
+    "name": "克莱佩达"
+   }
+  ],
+  "madagascar": [
+   {
+    "locode": "MGTMM",
+    "name": "图阿马西纳"
+   }
+  ],
+  "malaysia": [
+   {
+    "locode": "MYPKG",
+    "name": "巴生港"
+   },
+   {
+    "locode": "MYTPP",
+    "name": "丹戎帕拉帕斯"
+   },
+   {
+    "locode": "MYPEN",
+    "name": "槟城"
+   }
+  ],
+  "maldives": [
+   {
+    "locode": "MVMLE",
+    "name": "马累"
+   }
+  ],
+  "malta": [
+   {
+    "locode": "MTMAR",
+    "name": "马尔萨什洛克"
+   }
+  ],
+  "marshall-islands": [
+   {
+    "locode": "MHMAJ",
+    "name": "马朱罗"
+   }
+  ],
+  "mauritania": [
+   {
+    "locode": "MRNKC",
+    "name": "努瓦克肖特"
+   }
+  ],
+  "mauritius": [
+   {
+    "locode": "MUPLU",
+    "name": "路易港"
+   }
+  ],
+  "mexico": [
+   {
+    "locode": "MXZLO",
+    "name": "曼萨尼约"
+   },
+   {
+    "locode": "MXLZC",
+    "name": "拉萨罗卡德纳斯"
+   },
+   {
+    "locode": "MXVER",
+    "name": "韦拉克鲁斯"
+   }
+  ],
+  "micronesia": [
+   {
+    "locode": "FMPNI",
+    "name": "波纳佩"
+   }
+  ],
+  "monaco": [
+   {
+    "locode": "MCMON",
+    "name": "摩纳哥"
+   }
+  ],
+  "montenegro": [
+   {
+    "locode": "MEBAR",
+    "name": "巴尔"
+   }
+  ],
+  "morocco": [
+   {
+    "locode": "MAPTM",
+    "name": "丹吉尔地中海港"
+   },
+   {
+    "locode": "MACAS",
+    "name": "卡萨布兰卡"
+   }
+  ],
+  "mozambique": [
+   {
+    "locode": "MZMPM",
+    "name": "马普托"
+   },
+   {
+    "locode": "MZBEW",
+    "name": "贝拉"
+   }
+  ],
+  "myanmar": [
+   {
+    "locode": "MMRGN",
+    "name": "仰光"
+   }
+  ],
+  "namibia": [
+   {
+    "locode": "NAWVB",
+    "name": "鲸湾港"
+   }
+  ],
+  "nauru": [
+   {
+    "locode": "NRINU",
+    "name": "瑙鲁"
+   }
+  ],
+  "netherlands": [
+   {
+    "locode": "NLRTM",
+    "name": "鹿特丹"
+   }
+  ],
+  "new-zealand": [
+   {
+    "locode": "NZAKL",
+    "name": "奥克兰"
+   },
+   {
+    "locode": "NZTRG",
+    "name": "陶朗加"
+   }
+  ],
+  "nicaragua": [
+   {
+    "locode": "NICIO",
+    "name": "科林托"
+   }
+  ],
+  "nigeria": [
+   {
+    "locode": "NGAPP",
+    "name": "阿帕帕（拉各斯）"
+   },
+   {
+    "locode": "NGTIN",
+    "name": "庭坎岛"
+   }
+  ],
+  "north-korea": [
+   {
+    "locode": "KPNAM",
+    "name": "南浦"
+   }
+  ],
+  "norway": [
+   {
+    "locode": "NOOSL",
+    "name": "奥斯陆"
+   }
+  ],
+  "oman": [
+   {
+    "locode": "OMSOH",
+    "name": "苏哈尔"
+   },
+   {
+    "locode": "OMSLL",
+    "name": "塞拉莱"
+   }
+  ],
+  "pakistan": [
+   {
+    "locode": "PKKHI",
+    "name": "卡拉奇"
+   },
+   {
+    "locode": "PKBQM",
+    "name": "卡西姆港"
+   }
+  ],
+  "palau": [
+   {
+    "locode": "PWROR",
+    "name": "科罗尔"
+   }
+  ],
+  "panama": [
+   {
+    "locode": "PABLB",
+    "name": "巴尔博亚"
+   },
+   {
+    "locode": "PAMIT",
+    "name": "曼萨尼约（巴拿马）"
+   },
+   {
+    "locode": "PAONX",
+    "name": "科隆"
+   }
+  ],
+  "papua-new-guinea": [
+   {
+    "locode": "PGLAE",
+    "name": "莱城"
+   },
+   {
+    "locode": "PGPOM",
+    "name": "莫尔兹比港"
+   }
+  ],
+  "peru": [
+   {
+    "locode": "PECLL",
+    "name": "卡亚俄"
+   }
+  ],
+  "philippines": [
+   {
+    "locode": "PHMNL",
+    "name": "马尼拉"
+   },
+   {
+    "locode": "PHCEB",
+    "name": "宿务"
+   }
+  ],
+  "poland": [
+   {
+    "locode": "PLGDN",
+    "name": "格但斯克"
+   },
+   {
+    "locode": "PLGDY",
+    "name": "格丁尼亚"
+   }
+  ],
+  "portugal": [
+   {
+    "locode": "PTSIE",
+    "name": "锡尼什"
+   },
+   {
+    "locode": "PTLIS",
+    "name": "里斯本"
+   }
+  ],
+  "qatar": [
+   {
+    "locode": "QAHMD",
+    "name": "哈马德港"
+   }
+  ],
+  "romania": [
+   {
+    "locode": "ROCND",
+    "name": "康斯坦察"
+   }
+  ],
+  "russia": [
+   {
+    "locode": "RUVVO",
+    "name": "符拉迪沃斯托克"
+   },
+   {
+    "locode": "RULED",
+    "name": "圣彼得堡"
+   },
+   {
+    "locode": "RUNVS",
+    "name": "新罗西斯克"
+   }
+  ],
+  "saint-kitts-and-nevis": [
+   {
+    "locode": "KNBAS",
+    "name": "巴斯特尔"
+   }
+  ],
+  "saint-lucia": [
+   {
+    "locode": "LCCAS",
+    "name": "卡斯特里"
+   }
+  ],
+  "saint-vincent-and-the-grenadines": [
+   {
+    "locode": "VCKTN",
+    "name": "金斯敦（圣文森特）"
+   }
+  ],
+  "samoa": [
+   {
+    "locode": "WSAPW",
+    "name": "阿皮亚"
+   }
+  ],
+  "sao-tome-and-principe": [
+   {
+    "locode": "STTMS",
+    "name": "圣多美"
+   }
+  ],
+  "saudi-arabia": [
+   {
+    "locode": "SAJED",
+    "name": "吉达"
+   },
+   {
+    "locode": "SADMM",
+    "name": "达曼"
+   }
+  ],
+  "senegal": [
+   {
+    "locode": "SNDKR",
+    "name": "达喀尔"
+   }
+  ],
+  "seychelles": [
+   {
+    "locode": "SCVIC",
+    "name": "维多利亚"
+   }
+  ],
+  "sierra-leone": [
+   {
+    "locode": "SLFNA",
+    "name": "弗里敦"
+   }
+  ],
+  "singapore": [
+   {
+    "locode": "SGSIN",
+    "name": "新加坡"
+   }
+  ],
+  "slovenia": [
+   {
+    "locode": "SIKOP",
+    "name": "科佩尔"
+   }
+  ],
+  "solomon-islands": [
+   {
+    "locode": "SBHIR",
+    "name": "霍尼亚拉"
+   }
+  ],
+  "somalia": [
+   {
+    "locode": "SOMGQ",
+    "name": "摩加迪沙"
+   },
+   {
+    "locode": "SOBBO",
+    "name": "柏培拉"
+   }
+  ],
+  "south-africa": [
+   {
+    "locode": "ZADUR",
+    "name": "德班"
+   },
+   {
+    "locode": "ZACPT",
+    "name": "开普敦"
+   },
+   {
+    "locode": "ZAPLZ",
+    "name": "伊丽莎白港"
+   }
+  ],
+  "south-korea": [
+   {
+    "locode": "KRPUS",
+    "name": "釜山"
+   },
+   {
+    "locode": "KRINC",
+    "name": "仁川"
+   }
+  ],
+  "spain": [
+   {
+    "locode": "ESVLC",
+    "name": "瓦伦西亚"
+   },
+   {
+    "locode": "ESALG",
+    "name": "阿尔赫西拉斯"
+   },
+   {
+    "locode": "ESBCN",
+    "name": "巴塞罗那"
+   }
+  ],
+  "sri-lanka": [
+   {
+    "locode": "LKCMB",
+    "name": "科伦坡"
+   }
+  ],
+  "sudan": [
+   {
+    "locode": "SDPZU",
+    "name": "苏丹港"
+   }
+  ],
+  "suriname": [
+   {
+    "locode": "SRPBM",
+    "name": "帕拉马里博"
+   }
+  ],
+  "sweden": [
+   {
+    "locode": "SEGOT",
+    "name": "哥德堡"
+   }
+  ],
+  "syria": [
+   {
+    "locode": "SYLTK",
+    "name": "拉塔基亚"
+   }
+  ],
+  "taiwan": [
+   {
+    "locode": "TWKHH",
+    "name": "高雄"
+   },
+   {
+    "locode": "TWKEL",
+    "name": "基隆"
+   },
+   {
+    "locode": "TWTXG",
+    "name": "台中"
+   }
+  ],
+  "tanzania": [
+   {
+    "locode": "TZDAR",
+    "name": "达累斯萨拉姆"
+   }
+  ],
+  "thailand": [
+   {
+    "locode": "THLCH",
+    "name": "林查班"
+   },
+   {
+    "locode": "THBKK",
+    "name": "曼谷"
+   }
+  ],
+  "timor-leste": [
+   {
+    "locode": "TLDIL",
+    "name": "帝力"
+   }
+  ],
+  "togo": [
+   {
+    "locode": "TGLFW",
+    "name": "洛美"
+   }
+  ],
+  "tonga": [
+   {
+    "locode": "TOTBU",
+    "name": "努库阿洛法"
+   }
+  ],
+  "trinidad-and-tobago": [
+   {
+    "locode": "TTPOS",
+    "name": "西班牙港"
+   },
+   {
+    "locode": "TTPTS",
+    "name": "利萨斯角"
+   }
+  ],
+  "tunisia": [
+   {
+    "locode": "TNTUN",
+    "name": "突尼斯"
+   },
+   {
+    "locode": "TNSFA",
+    "name": "斯法克斯"
+   }
+  ],
+  "turkey": [
+   {
+    "locode": "TRMER",
+    "name": "梅尔辛"
+   },
+   {
+    "locode": "TRIST",
+    "name": "安巴利（伊斯坦布尔）"
+   },
+   {
+    "locode": "TRIZM",
+    "name": "伊兹密尔"
+   }
+  ],
+  "tuvalu": [
+   {
+    "locode": "TVFUN",
+    "name": "富纳富提"
+   }
+  ],
+  "ukraine": [
+   {
+    "locode": "UAODS",
+    "name": "敖德萨"
+   }
+  ],
+  "united-arab-emirates": [
+   {
+    "locode": "AEJEA",
+    "name": "杰贝阿里"
+   },
+   {
+    "locode": "AEKHL",
+    "name": "哈利法港（阿布扎比）"
+   }
+  ],
+  "united-kingdom": [
+   {
+    "locode": "GBFXT",
+    "name": "费利克斯托"
+   },
+   {
+    "locode": "GBSOU",
+    "name": "南安普敦"
+   },
+   {
+    "locode": "GBLGP",
+    "name": "伦敦门户"
+   }
+  ],
+  "united-states": [
+   {
+    "locode": "USLAX",
+    "name": "洛杉矶"
+   },
+   {
+    "locode": "USLGB",
+    "name": "长滩"
+   },
+   {
+    "locode": "USNYC",
+    "name": "纽约"
+   },
+   {
+    "locode": "USSAV",
+    "name": "萨凡纳"
+   },
+   {
+    "locode": "USHOU",
+    "name": "休斯顿"
+   },
+   {
+    "locode": "USSEA",
+    "name": "西雅图"
+   }
+  ],
+  "uruguay": [
+   {
+    "locode": "UYMVD",
+    "name": "蒙得维的亚"
+   }
+  ],
+  "vanuatu": [
+   {
+    "locode": "VUVLI",
+    "name": "维拉港"
+   }
+  ],
+  "venezuela": [
+   {
+    "locode": "VELAG",
+    "name": "拉瓜伊拉"
+   },
+   {
+    "locode": "VEPBL",
+    "name": "卡贝略港"
+   }
+  ],
+  "vietnam": [
+   {
+    "locode": "VNSGN",
+    "name": "胡志明"
+   },
+   {
+    "locode": "VNHPH",
+    "name": "海防"
+   },
+   {
+    "locode": "VNVUT",
+    "name": "盖梅（头顿）"
+   }
+  ],
+  "yemen": [
+   {
+    "locode": "YEADE",
+    "name": "亚丁"
+   },
+   {
+    "locode": "YEHOD",
+    "name": "荷台达"
+   }
+  ]
+ }
+}

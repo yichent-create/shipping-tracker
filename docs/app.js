@@ -108,7 +108,11 @@
       ? `<div class="qbad">报价表有 ${q.skipped.length} 行格式错误，未显示：${q.skipped.slice(0, 5).map((s) => `第 ${s.line} 行（${esc(s.reason)}）`).join('；')}${q.skipped.length > 5 ? ' 等' : ''}</div>` : '';
     const note = `<span class="muted">人工录入${q.latest_entry ? '，最近录入 ' + esc(q.latest_entry) : ''}，以实际询价为准</span>`;
     if (!q.rows.length) return `${head} ${note}</div><div class="muted">报价表还没有录入任何报价。</div>${bad}`;
-    const rows = q.rows.filter((r) => r.pol === pol && (!pod || r.pod === pod));
+    const today = new Date().toLocaleDateString('sv-SE');  // 浏览器本地日期 YYYY-MM-DD
+    const ago = (d) => (Date.parse(today) - Date.parse(d)) / 86400000;
+    const rows = q.rows.filter((r) => r.pol === pol && (!pod || r.pod === pod))
+      .map((r) => ({ ...r, expired: r.valid_to < today, stale: ago(r.entered) > 7 }))
+      .sort((a, b) => a.expired - b.expired);
     const where = `${esc(pn(pol))} → ${pod ? esc(pn(pod)) : '全部目的港'}`;
     if (!rows.length) return `${head} ${note}</div><div class="muted">${where}：暂无本公司报价，下方为国家级参考价。</div>${bad}`;
     const money = (r) => `${r.price.toLocaleString('en-US')} ${esc(r.currency)}`;
@@ -346,6 +350,37 @@
     $('#cus-no').onkeydown = (e) => { if (e.key === 'Enter') go(); };
   }
 
+  /* ---------- 申报要素查询（第一步：只给出查询入口，不抓取） ---------- */
+  const YMT = 'https://www.yunmaotong.net';
+  function renderHs() {
+    const el = $('#hs-body');
+    el.innerHTML = `
+      <div class="toolbar">
+        <input id="hs-q" placeholder="商品编码（例如 3926909090）或中文品名（例如 塑料制品）">
+        <button id="hs-go" class="btn">查询</button>
+      </div>
+      <div class="muted" style="margin:-4px 0 8px">查询内容只在你的浏览器里处理，不会上传到本站。关税、监管条件、申报要素请在下方网站查看；本站自己的离线查询（数据来自海关总署公开文件）正在准备。</div>
+      <div id="hs-result"></div>`;
+    const go = () => {
+      const raw = $('#hs-q').value.trim();
+      const code = raw.replace(/[\s.]/g, '');
+      if (!raw) { $('#hs-result').innerHTML = ''; return; }
+      let main, note = '';
+      if (/^\d{10}$/.test(code)) {
+        main = `<a href="${YMT}/hsCode/details?hs=${code}&tn=${code.slice(0, 8)}" target="_blank" rel="noopener">云贸通 · ${code} 详情</a>（关税、监管条件、申报要素；需要先登录云贸通）`;
+      } else if (/^\d+$/.test(code)) {
+        note = code.length < 10 ? `<div class="muted">输入的是 ${code.length} 位编码，详情页需要完整的 10 位编码；可以先到云贸通搜索。</div>` : '<div class="bad">编码超过 10 位，请核对</div>';
+        main = `<a href="${YMT}/IntelligentClassification" target="_blank" rel="noopener">云贸通 · 智能归类查询</a>（在页面上输入编码搜索）`;
+      } else {
+        main = `<a href="${YMT}/IntelligentClassification" target="_blank" rel="noopener">云贸通 · 智能归类查询</a>（在页面上输入“${esc(raw)}”搜索，选中编码后可看关税、监管条件、申报要素）`;
+      }
+      $('#hs-result').innerHTML = `<div class="result">${note}<div class="rline"><span class="l">去查询：</span><br>· ${main}</div>
+        <div class="muted">云贸通是第三方平台，本站只提供链接，不抓取、不转载其内容。</div></div>`;
+    };
+    $('#hs-go').onclick = go;
+    $('#hs-q').onkeydown = (e) => { if (e.key === 'Enter') go(); };
+  }
+
   /* ---------- 更多数据（折叠区） ---------- */
   let moreDone = false;
   async function renderMore() {
@@ -416,7 +451,7 @@
     .then(async (d) => {
       DATA = d;
       $('#updated').textContent = d.updated_at ? `数据最近更新：${d.updated_at}（北京时间）` : '';
-      for (const [name, fn] of [['status', renderStatus], ['sea', renderSea], ['air', renderAir], ['vessel', renderVessel], ['customs', renderCustoms]]) {
+      for (const [name, fn] of [['status', renderStatus], ['sea', renderSea], ['air', renderAir], ['vessel', renderVessel], ['hs', renderHs], ['customs', renderCustoms]]) {
         try { await fn(); } catch (e) { console.error(name, e); }
       }
       if ($('#more').open) renderMore().catch(console.error);

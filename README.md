@@ -16,6 +16,7 @@
 | 目的港（各国常用基本港，UN/LOCODE） | 本站整理：`scraper/data/base_ports.json`（非 SINO 提供） | 随代码更新 |
 | 空运目的地机场与三字代码（约 1,100 个国际大型机场） | [OurAirports](https://ourairports.com/data/)（公共领域） | 每月检查 |
 | PVG 出发空运航司报价（条数、航司、时效；价格需该货代同意后公开） | [kplsha.com 运价表](http://www.kplsha.com/TicketInfo.aspx?QYG=PVG&MDG=&HKGS=)（第三方货代公开页面） | 约每 12 小时 |
+| 申报要素查询入口（输入商品编码或中文品名，跳转查询） | 链接到 [云贸通](https://www.yunmaotong.net/IntelligentClassification)（第三方，需登录；robots 禁止抓取其 /netflowapi/，本站不抓取） | — |
 | 本公司海运报价（起运港→目的港、箱型、价格、船公司、有效期） | 仓库内报价表 `scraper/data/quotes/company.csv`（人工录入，见下文） | 改表后自动更新；过期/超 7 天标记每次运行刷新 |
 | 通关、箱货跟踪 | 只提供链接：[单一窗口通关全流程查询](https://swapp.singlewindow.cn/qspserver/sw/qsp/query/view/export?ngBasePath=https://swapp.singlewindow.cn:443/qspserver/)（滑块验证）、[四港物流宝](https://tracking.4portun.com/)（robots 禁止自动查询） | — |
 | 全球集装箱码头目录（约 1,200 个码头，含运营商、坐标、官网） | [SMDG 码头代码表](https://github.com/smdg-org/Terminal-Code-List) | 每天 |

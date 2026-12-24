@@ -199,7 +199,8 @@
       ${pendingLine('航司、航班：需要开通付费航班数据后显示（目前没有合规的免费来源）。')}
       <div class="muted">机场数据：OurAirports（公共领域），${aps.length} 个国际大型机场（不含中国境内）。</div>`;
     if (!aps.length) { $('#air-result').innerHTML = '<div class="empty">机场列表尚未生成，下一次自动抓取后显示</div>'; return; }
-    const label = (a) => `${a.iata} ${a.city_zh || a.city}${a.city_zh && a.city ? ' ' + a.city : ''}（${(czh[a.country] || {}).name || a.iso}）`;
+    const hasAir = (a) => czh[a.country] && czh[a.country].air_perkg != null;
+    const label = (a) => `${a.iata} ${a.city_zh || a.city}${a.city_zh && a.city ? ' ' + a.city : ''}（${(czh[a.country] || {}).name || a.iso}${hasAir(a) ? '' : '，无报价'}）`;
     const fill = () => {
       const q = $('#air-q').value.trim().toLowerCase();
       const cur = $('#air-dest').value;
@@ -238,7 +239,7 @@
     el.innerHTML = `
       <div class="toolbar"><input id="ves-q" placeholder="输入船名，例如 MAERSK ..."><button id="ves-go" class="btn">查询</button></div>
       <div id="ves-result"></div>
-      ${pendingLine('当前位置：需要开通付费 AIS 船位数据（如船讯网）后显示。')}
+      <div class="pending">· 当前位置：可先到 <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网</a> 输入船名查看；接入船讯网接口后，本页可显示关注船舶的位置。</div>
       ${conf.length ? '' : pendingLine('后续靠泊码头与到港时间（含上海外高桥 / 洋山）：需要开通马士基免费开发者 Key 后显示。')}`;
     const go = () => {
       const q = $('#ves-q').value.trim().toLowerCase();
@@ -270,6 +271,7 @@
     for (let i = 0; i < 10; i++) sum += val(no[i]) * 2 ** i;
     return (sum % 11) % 10 === +no[10];
   }
+  const SW_QSP = 'https://swapp.singlewindow.cn/qspserver/sw/qsp/query/view/export?ngBasePath=https://swapp.singlewindow.cn:443/qspserver/';
   function renderCustoms() {
     const el = $('#customs-body');
     el.innerHTML = `
@@ -279,6 +281,7 @@
         <button id="cus-go" class="btn">给出查询入口</button>
       </div>
       <div class="muted" style="margin:-4px 0 8px">号码只在你的浏览器里处理，不会上传到任何服务器。官方网站需要你自己输入号码和验证码。</div>
+      <div class="pending">· 海关通关状态：<a href="${SW_QSP}" target="_blank" rel="noopener">单一窗口 · 通关全流程状态查询</a>（支持进口 / 出口，可只填提单号或报关单号；查询时需要自己完成滑块验证；不能按箱号查询）</div>
       <div id="cus-result"></div>
       ${pendingLine('海关放行、码头放行、装船状态直接在本页显示：需要开通付费提单跟踪接口后提供。')}`;
     const go = () => {
@@ -290,8 +293,7 @@
       const c = CARRIERS[PREFIX[no.slice(0, 4)]];
       const links = [];
       if (c) links.push(`<a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])} 官网</a>（首页"货物追踪 / Tracking"）`);
-      links.push('<a href="https://www.singlewindow.cn/" target="_blank" rel="noopener">中国国际贸易单一窗口</a>（报关单、舱单状态，需登录）');
-      links.push('<a href="https://online.customs.gov.cn/" target="_blank" rel="noopener">互联网＋海关</a>（报关单状态查询）');
+      links.push(`<a href="${SW_QSP}" target="_blank" rel="noopener">单一窗口 · 通关全流程状态查询</a>（支持进口 / 出口，可只填提单号或报关单号；查询时需要自己完成滑块验证；不能按箱号查询${type === 'ctn' ? '。请先在船公司官网用箱号查到提单号，再到单一窗口查询' : ''}）`);
       $('#cus-result').innerHTML = `<div class="result">${notes.map((n) => `<div>${n}</div>`).join('')}
         <div>${c ? `按号码前缀判断船公司：<b>${esc(c[0])}</b>` : '无法从前缀判断船公司，请到对应船公司官网查询。'}</div>
         <div class="rline"><span class="l">去官方查询：</span><br>${links.map((l) => '· ' + l).join('<br>')}</div></div>`;

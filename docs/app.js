@@ -308,9 +308,10 @@
     OOCL: ['东方海外 OOCL', 'https://www.oocl.com/'], EMC: ['长荣 Evergreen', 'https://www.evergreen-line.com/'],
     HL: ['赫伯罗特 Hapag-Lloyd', 'https://www.hapag-lloyd.com/'], ONE: ['海洋网联 ONE', 'https://www.one-line.com/'],
     YML: ['阳明 Yang Ming', 'https://www.yangming.com/'], ZIM: ['以星 ZIM', 'https://www.zim.com/'], HMM: ['现代商船 HMM', 'https://www.hmm21.com/'],
+    SITC: ['海丰国际 SITC', 'https://www.sitcline.com/'],
   };
   // 箱主代码 / 提单 SCAC 前缀 -> 船公司
-  const PREFIX = { MSKU: 'Maersk', MRKU: 'Maersk', MRSU: 'Maersk', MAEU: 'Maersk', SUDU: 'Maersk', MSCU: 'MSC', MEDU: 'MSC', CMAU: 'CMA', CGMU: 'CMA', APZU: 'CMA', CMDU: 'CMA', COSU: 'COSCO', CBHU: 'COSCO', CCLU: 'COSCO', CSNU: 'COSCO', OOLU: 'OOCL', OOCU: 'OOCL', EGLV: 'EMC', EGHU: 'EMC', EMCU: 'EMC', EISU: 'EMC', HLXU: 'HL', HLBU: 'HL', HLCU: 'HL', ONEY: 'ONE', ONEU: 'ONE', YMLU: 'YML', YMMU: 'YML', ZIMU: 'ZIM', HDMU: 'HMM' };
+  const PREFIX = { MSKU: 'Maersk', MRKU: 'Maersk', MRSU: 'Maersk', MAEU: 'Maersk', SUDU: 'Maersk', MSCU: 'MSC', MEDU: 'MSC', CMAU: 'CMA', CGMU: 'CMA', APZU: 'CMA', CMDU: 'CMA', COSU: 'COSCO', CBHU: 'COSCO', CCLU: 'COSCO', CSNU: 'COSCO', OOLU: 'OOCL', OOCU: 'OOCL', EGLV: 'EMC', EGHU: 'EMC', EMCU: 'EMC', EISU: 'EMC', HLXU: 'HL', HLBU: 'HL', HLCU: 'HL', ONEY: 'ONE', ONEU: 'ONE', YMLU: 'YML', YMMU: 'YML', ZIMU: 'ZIM', HDMU: 'HMM', SITU: 'SITC', SITG: 'SITC' };  // SITG：海丰提单号常见开头（按 Tang 提供的样例）
   function iso6346ok(no) {
     if (!/^[A-Z]{3}[UJZ]\d{7}$/.test(no)) return false;
     const val = (ch) => { if (/\d/.test(ch)) return +ch; let v = 10 + ch.charCodeAt(0) - 65; v += Math.floor((v - 1) / 10); return v; }; // 跳过 11 的倍数
@@ -327,10 +328,9 @@
         <input id="cus-no" placeholder="例如 MSKU1234565 或提单号">
         <button id="cus-go" class="btn">给出查询入口</button>
       </div>
-      <div class="muted" style="margin:-4px 0 8px">号码只在你的浏览器里处理，不会上传到任何服务器。官方网站需要你自己输入号码和验证码。</div>
-      <div class="pending">· 海关通关状态：<a href="${SW_QSP}" target="_blank" rel="noopener">单一窗口 · 通关全流程状态查询</a>（支持进口 / 出口，可只填提单号或报关单号；查询时需要自己完成滑块验证；不能按箱号查询）</div>
+      <div class="muted" style="margin:-4px 0 8px">号码只在你的浏览器里处理，不会上传到任何服务器。点下方链接时会自动复制号码，到官方网站直接粘贴即可；单一窗口的滑块验证需要你自己完成（本站不能代做）。</div>
       <div id="cus-result"></div>
-      <div class="pending">· 按箱号或提单号查海放、码放、装船、靠泊：<a href="https://tracking.4portun.com/" target="_blank" rel="noopener">四港物流宝</a>（请在该网站上自行查询）</div>`;
+      <div id="cus-copied" class="muted"></div>`;
     const go = () => {
       const type = $('#cus-type').value;
       const no = $('#cus-no').value.trim().toUpperCase().replace(/[\s-]/g, '');
@@ -339,12 +339,20 @@
       if (type === 'ctn') notes.push(iso6346ok(no) ? '<span class="ok">箱号格式和校验位正确</span>' : '<span class="bad">箱号格式或校验位不正确，请核对（标准格式：4 个字母 + 7 位数字）</span>');
       const c = CARRIERS[PREFIX[no.slice(0, 4)]];
       const links = [];
-      if (c) links.push(`<a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])} 官网</a>（首页"货物追踪 / Tracking"）`);
-      links.push('<a href="https://tracking.4portun.com/" target="_blank" rel="noopener">四港物流宝</a>（可按箱号或提单号查海放 / 码放 / 装船 / 靠泊）');
-      links.push(`<a href="${SW_QSP}" target="_blank" rel="noopener">单一窗口 · 通关全流程状态查询</a>（支持进口 / 出口，可只填提单号或报关单号；查询时需要自己完成滑块验证；不能按箱号查询${type === 'ctn' ? '。请先在船公司官网用箱号查到提单号，再到单一窗口查询' : ''}）`);
+      const A = (href, text) => `<a href="${href}" target="_blank" rel="noopener" data-copy="1">${text}</a>`;
+      if (c) links.push(`${A(c[1], esc(c[0]) + ' 官网')}（首页"货物追踪 / Tracking"）`);
+      links.push(`${A('https://tracking.4portun.com/', '四港物流宝')}（可按箱号或提单号查海放 / 码放 / 装船 / 靠泊）`);
+      links.push(`${A(SW_QSP, '单一窗口 · 通关全流程状态查询')}（支持进口 / 出口，可只填提单号或报关单号；查询时需要自己完成滑块验证；不能按箱号查询${type === 'ctn' ? '。请先在船公司官网用箱号查到提单号，再到单一窗口查询' : ''}）`);
       $('#cus-result').innerHTML = `<div class="result">${notes.map((n) => `<div>${n}</div>`).join('')}
         <div>${c ? `按号码前缀判断船公司：<b>${esc(c[0])}</b>` : '无法从前缀判断船公司，请到对应船公司官网查询。'}</div>
-        <div class="rline"><span class="l">去官方查询：</span><br>${links.map((l) => '· ' + l).join('<br>')}</div></div>`;
+        <div class="rline"><span class="l">去官方查询（点链接会自动复制号码 ${esc(no)}）：</span><br>${links.map((l) => '· ' + l).join('<br>')}</div></div>`;
+      $('#cus-copied').textContent = '';
+      $('#cus-result').querySelectorAll('a[data-copy]').forEach((a) => { a.onclick = () => copyNo(no); });
+    };
+    const copyNo = (no) => {
+      const done = (ok) => { $('#cus-copied').innerHTML = ok ? `<span class="ok">已复制 ${esc(no)}，到打开的网站里粘贴（Ctrl+V）即可</span>` : `复制失败，请手动复制：${esc(no)}`; };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(no).then(() => done(true), () => done(false));
+      else done(false);
     };
     $('#cus-go').onclick = go;
     $('#cus-no').onkeydown = (e) => { if (e.key === 'Enter') go(); };

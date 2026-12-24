@@ -33,7 +33,7 @@
 第一行表头必须是：
 
 ```
-起运港,目的港,箱型,价格,币种,船公司,有效期起,有效期止,录入日期,录入人
+起运港,目的港,箱型,价格,币种,船公司,有效期起,有效期止,录入日期,录入人,编号,已删除
 ```
 
 | 列 | 要求 | 例子 |
@@ -45,8 +45,58 @@
 | 船公司 | 可空 | |
 | 有效期起 / 有效期止 / 录入日期 | YYYY-MM-DD | 2026-12-24 |
 | 录入人 | 只填缩写，不超过 10 个字符，不要填全名或手机号 | ZS |
+| 编号 | 网页录入自动生成；手工录入可空（网页用行号代替） | W7K2M9PQX |
+| 已删除 | 空 = 显示；填“是” = 不显示（软删除，改回空即可恢复） | 是 |
+
+船公司、录入人不能以 = + - @ 开头（防止用 Excel 打开时被当成公式）。
 
 格式错的行不会显示，网页上会列出“第几行、什么原因”。有效期止早于今天的行显示为灰色“已过期”；录入日期超过 7 天的显示黄色“录入超过 7 天”。
+
+## 网页录入报价（Cloudflare Worker）
+
+网页上“＋ 录入报价”表单把报价发给一个 Cloudflare Worker（代码在 `worker/`）。Worker 校验后，在 `company.csv` 末尾追加一行。这次提交会触发抓取任务（`scrape.yml` 的 push 事件，路径是 `scraper/**`），几分钟后网页就会显示。
+
+- 按 Tang 的决定（2026-12-24）不设口令：任何访客都能录入，网页上标注“未经验证”。
+- 网页只能新增报价，不能删除或修改。删除请在 GitHub 上编辑 `company.csv`，把那一行的“已删除”填“是”。
+- 防滥用措施：
+  - 每个 IP 每小时最多 20 条，全站每天最多 100 条；
+  - 请求体最大 2KB；
+  - 表单里有蜜罐字段；
+  - 字段按白名单校验；
+  - 只允许本站来源（CORS）。
+- 每条报价都是一次单独的 git 提交，被乱改的话可以随时恢复。提交信息里不记录 IP。
+
+### 一次性设置（Tang 操作，约 15 分钟）
+
+1. 注册 Cloudflare：打开 https://dash.cloudflare.com/sign-up ，用邮箱注册免费账号。
+2. 创建 KV 存储（用来计数限流）：左侧菜单 **存储和数据库 → KV**（Storage & Databases → KV）→ **创建**，名称填 `quotes-limit`。创建后复制它的 **ID**，发给 Claude，填进 `worker/wrangler.toml`。ID 不是机密。
+3. 复制账户 ID：Cloudflare 首页右侧有 **账户 ID**（Account ID）。
+4. 创建 Cloudflare 部署令牌：右上角头像 → **我的个人资料 → API 令牌 → 创建令牌 → 创建自定义令牌**。
+   - 权限选：帐户 → **Workers 脚本 → 编辑**（Account → Workers Scripts → Edit），只选这一项。
+   - 有效期选 1 年。
+   - 创建后复制令牌。
+5. 把这两个值存进 GitHub：仓库 **Settings → Secrets and variables → Actions → New repository secret**，添加：
+   - `CLOUDFLARE_API_TOKEN` = 第 4 步的令牌
+   - `CLOUDFLARE_ACCOUNT_ID` = 第 3 步的账户 ID
+6. 创建 GitHub 写入令牌：GitHub 右上角头像 → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**。
+   - Expiration：90 天
+   - Repository access：Only select repositories → 只选 `shipping-tracker`
+   - Permissions → Repository permissions：只选 **Contents: Read and write**，其他都不选
+   - 生成后复制令牌。
+7. Claude 合并 KV ID 后，部署会自动完成。然后在 Cloudflare 左侧 **Workers 和 Pages → shipping-quotes → 设置 → 变量和机密**，添加：
+   - 类型选 **机密**（Secret）
+   - 名称 `GITHUB_TOKEN`
+   - 值 = 第 6 步的令牌
+8. 把 Worker 的网址（`https://shipping-quotes.<你的子域>.workers.dev`）告诉 Claude，填进网页后就能用了。
+
+令牌只由 Tang 自己填写，Claude 不经手，也不写进仓库或日志。
+
+注意：网页录入的提交在 GitHub 上会显示成 Tang 本人账号提交的，因为用的是他的令牌，但实际是访客通过网页录入的。
+
+### 续期提醒
+
+- GitHub 写入令牌 90 天后过期。过期后网页会提示“写入报价表失败 401”。重新做第 6、7 步即可。
+- Cloudflare 部署令牌 1 年后过期。过期后只影响修改 Worker 代码后的自动部署，不影响录入。重新做第 4、5 步即可。
 
 ## 税率数据（申报要素查询）
 

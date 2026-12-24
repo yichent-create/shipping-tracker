@@ -1,0 +1,43 @@
+name: 报价录入 Worker
+
+on:
+  push:
+    branches: [main]
+    paths: ["worker/**", ".github/workflows/worker.yml"]
+  pull_request:
+    paths: ["worker/**", ".github/workflows/worker.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 单元测试
+        working-directory: worker
+        run: node --test
+      - name: 检查是否已完成 Cloudflare 设置
+        id: ready
+        if: github.event_name != 'pull_request'
+        env:
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TOKEN" != "true" ] || grep -q REPLACE_WITH_KV_NAMESPACE_ID worker/wrangler.toml; then
+            echo "Cloudflare 尚未设置（缺 CLOUDFLARE_API_TOKEN 或 KV ID），跳过部署"; echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: 部署到 Cloudflare
+        if: steps.ready.outputs.go == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker

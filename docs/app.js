@@ -106,7 +106,7 @@
     if (!q) return `${head} <span class="muted">暂无（报价表还没有生成）</span></div>`;
     const bad = q.skipped && q.skipped.length
       ? `<div class="qbad">报价表有 ${q.skipped.length} 行格式错误，未显示：${q.skipped.slice(0, 5).map((s) => `第 ${s.line} 行（${esc(s.reason)}）`).join('；')}${q.skipped.length > 5 ? ' 等' : ''}</div>` : '';
-    const note = `<span class="muted">人工录入${q.latest_entry ? '，最近录入 ' + esc(q.latest_entry) : ''}，以实际询价为准</span>`;
+    const note = `<span class="muted">人工或网页录入，未经验证${q.latest_entry ? '，最近录入 ' + esc(q.latest_entry) : ''}，以实际询价为准</span>`;
     if (!q.rows.length) return `${head} ${note}</div><div class="muted">报价表还没有录入任何报价。</div>${bad}`;
     const today = new Date().toLocaleDateString('sv-SE');  // 浏览器本地日期 YYYY-MM-DD
     const ago = (d) => (Date.parse(today) - Date.parse(d)) / 86400000;
@@ -120,6 +120,49 @@
       <div class="tablebox"><table><thead><tr><th>航线</th><th>箱型</th><th class="n">价格</th><th>船公司</th><th>有效期</th><th>录入</th></tr></thead><tbody>${rows.slice(0, 50).map((r) =>
         `<tr${r.expired ? ' class="expired"' : ''}><td>${esc(pn(r.pol))} → ${esc(pn(r.pod))}</td><td>${esc(r.container)}</td><td class="n">${money(r)}</td><td>${esc(r.carrier || '—')}</td><td>${esc(r.valid_from)} 至 ${esc(r.valid_to)}${r.expired ? ' <span class="tag gray">已过期</span>' : ''}</td><td>${esc(r.entered)} ${esc(r.by)}${r.stale && !r.expired ? ' <span class="tag warn">录入超过 7 天</span>' : ''}</td></tr>`).join('')}</tbody></table></div>
       ${rows.length > 50 ? `<div class="muted">共 ${rows.length} 条，只显示前 50 条</div>` : ''}${bad}`;
+  }
+
+  /* ---------- 1b. 网页录入报价（Cloudflare Worker，只能新增；删除请在 GitHub 上把“已删除”列填“是”） ---------- */
+  const QUOTE_API = ''; // Worker 部署后填入，例如 https://shipping-quotes.xxx.workers.dev
+  const QUOTE_BOXES = ['20GP', '40GP', '40HQ', '45HQ', '20RF', '40RF', '40NOR', '20OT', '40OT', '20FR', '40FR', '20TK'];
+  function renderQuoteForm() {
+    const box = $('#quote-form-box');
+    const today = new Date().toLocaleDateString('sv-SE');
+    const pods = [];
+    for (const lst of Object.values(DATA.base_ports || {})) for (const p of lst) pods.push(p);
+    pods.sort((a, b) => a.locode.localeCompare(b.locode));
+    box.innerHTML = `<details class="qform"><summary>＋ 录入报价</summary>
+      ${QUOTE_API ? '' : '<div class="qbad">录入功能还在开通中（需要先完成 Cloudflare 设置），暂时不能提交。</div>'}
+      <form id="qf" autocomplete="off">
+        <label>起运港 <select name="pol">${ORIGINS.map((c) => `<option value="${c}">${esc(pn(c))}</option>`).join('')}</select></label>
+        <label>目的港 <select name="pod">${pods.map((p) => `<option value="${esc(p.locode)}">${esc(p.name)} ${esc(p.locode)}</option>`).join('')}</select></label>
+        <label>箱型 <select name="container">${QUOTE_BOXES.map((b) => `<option>${b}</option>`).join('')}</select></label>
+        <label>价格 <input name="price" inputmode="decimal" required placeholder="例如 1850" size="8"></label>
+        <label>币种 <select name="currency"><option>USD</option><option>CNY</option><option>EUR</option></select></label>
+        <label>船公司 <input name="carrier" maxlength="30" size="10" placeholder="可空"></label>
+        <label>有效期 <input type="date" name="valid_from" required value="${today}"> 至 <input type="date" name="valid_to" required></label>
+        <label>录入人 <input name="by" maxlength="10" size="6" required placeholder="缩写"></label>
+        <input name="website" class="hp" tabindex="-1" aria-hidden="true">
+        <button class="btn" ${QUOTE_API ? '' : 'disabled'}>提交</button>
+      </form>
+      <div id="qf-msg" class="muted">提交后几分钟内显示。网页只能新增报价；如需删除或修改，请联系管理员。录入人只填缩写，不要填姓名或手机号。</div>
+    </details>`;
+    $('#qf').onsubmit = async (e) => {
+      e.preventDefault();
+      if (!QUOTE_API) return;
+      const body = Object.fromEntries(new FormData(e.target).entries());
+      const msg = $('#qf-msg');
+      msg.textContent = '提交中…';
+      try {
+        const r = await fetch(QUOTE_API + '/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const j = await r.json();
+        msg.innerHTML = j.ok ? `<span class="ok">已提交（编号 ${esc(j.id)}），几分钟后刷新页面即可看到。</span>` : `<span class="bad">未提交：${esc(j.error || r.status)}</span>`;
+        if (j.ok) e.target.reset();
+      } catch (err) {
+        msg.innerHTML = `<span class="bad">提交失败：${esc(err.message)}。请稍后重试。</span>`;
+      }
+    };
+    if (QUOTE_API) fetch(QUOTE_API + '/stats').then((r) => r.json()).then((s) => { if (s.full) $('#qf-msg').insertAdjacentHTML('afterbegin', `<div class="qbad">今天全站已录入 ${s.limit} 条，达到上限，请明天再试。</div>`); }).catch(() => {});
   }
 
   /* ---------- 1. 海运价格 ---------- */
@@ -151,6 +194,7 @@
       </div>
       <div class="muted" style="margin:-4px 0 8px">起运港用于筛选本公司报价和"直达 / 中转"船期，不影响下方国家级参考价。</div>
       <div id="sea-quotes" class="quotes"></div>
+      <div id="quote-form-box"></div>
       <div class="qhead"><b>国家级参考价</b> <span class="muted">SINO Shipping 月度基准</span></div>
       <div id="sea-result"></div>
       <div class="muted" style="margin-top:8px">许可（原文）：${esc(d.license)}</div>`;
@@ -200,6 +244,7 @@
         return `<tr${r.provenance_cn === '实测' ? '' : ' class="est"'}><td>${esc(r.name)}</td><td>${esc(ps)}</td><td class="n">${rng(r.sea_20gp)}</td><td class="n">${rng(r.sea_40gp)}</td><td class="n">${days(r.transit_sea)}</td><td>${provTag(r.provenance_cn)}</td></tr>`;
       }).join('')}</tbody></table></div><div class="muted" style="margin-top:6px">单位：美元/箱；有效期：${esc(d.month)} 月度基准价，非确定报价。灰色斜体为推算数据。</div>` : '<div class="empty">没有符合条件的目的港</div>';
     };
+    renderQuoteForm(draw);
     $('#sea-q').oninput = draw;
     $('#sea-measured').onchange = draw;
     $('#sea-pod').onchange = draw;

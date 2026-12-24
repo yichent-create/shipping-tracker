@@ -70,3 +70,8 @@ tr.expired td{color:#9aa0ab}
 .tag.warn{background:#fff3c4;color:#8a6100}
 table.mini td{padding:2px 8px 2px 0;border:0}
 table.mini td.n{white-space:nowrap}
+.qform{margin:6px 0 14px}
+.qform summary{cursor:pointer;color:var(--brand);font-size:14px}
+.qform form{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
+.qform .hp{position:absolute;left:-9999px;width:1px;height:1px}
+.btn:disabled{opacity:.45;cursor:not-allowed}

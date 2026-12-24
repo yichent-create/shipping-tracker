@@ -182,6 +182,27 @@
   }
 
   /* ---------- 2. 空运价格 ---------- */
+  function kplLine() {
+    const k = DATA.kpl;
+    if (!k) return pendingLine('航司报价：kplsha.com 运价表尚未抓取。');
+    return `<div style="margin-top:10px">${srcLine('kpl', k.url, 'kplsha.com 运价表（第三方货代公开报价）', '')}<div class="muted" style="margin-top:-6px">航司报价共 ${k.total} 条，覆盖 ${Object.keys(k.by_pod || {}).length} 个目的地；页面未注明币种，以询价为准。</div></div>`;
+  }
+  function kplBlock(iata) {
+    const k = DATA.kpl;
+    if (!k) return '';
+    const g = (k.by_pod || {})[iata];
+    if (!g) return `<div class="result"><div class="rline"><span class="l">航司报价（kplsha.com）：</span>该运价表暂无 PVG → ${esc(iata)} 的报价。</div></div>`;
+    let html = `<div class="result"><div class="rt">航司报价（kplsha.com 运价表） <span class="muted">抓取于 ${esc(k.fetched)}，未注明币种</span></div>
+      <div class="rline"><span class="l">报价条数：</span>${g.count} 条　<span class="l">航司：</span>${esc(g.airlines.join('、'))}</div>
+      <div class="rline"><span class="l">时效：</span>${esc(g.transit.join('、'))}　<span class="l">生效日期：</span>${esc(g.effective.join('、'))}</div>`;
+    if (k.publish_prices && g.rows) {
+      html += `<div class="tablebox"><table><thead><tr><th>航司</th><th>班期</th><th>时效</th>${['45', '100', '300', '500', '1000', '2000'].map((b) => `<th class="n">+${b}kg</th>`).join('')}<th>生效</th><th>备注</th></tr></thead><tbody>${g.rows.map((x) => `<tr><td>${esc(x.airline)}</td><td>${esc(x.frequency)}</td><td>${esc(x.transit)}</td>${['45', '100', '300', '500', '1000', '2000'].map((b) => `<td class="n">${x.rates[b] == null ? '—' : fmt(x.rates[b])}</td>`).join('')}<td>${esc(x.effective)}</td><td>${esc(x.remark)}</td></tr>`).join('')}</tbody></table></div>`;
+    } else {
+      html += `<div class="muted">具体价格：需该货代同意后才在本站公开，可先到 <a href="${esc(k.url)}" target="_blank" rel="noopener">来源网页</a> 查看。</div>`;
+    }
+    return html + '</div>';
+  }
+
   async function renderAir() {
     const el = $('#air-body');
     const d = DATA.sino;
@@ -196,7 +217,7 @@
         <label>目的地 <select id="air-dest"></select></label>
       </div>
       <div id="air-result"></div>
-      ${pendingLine('航司、航班：需要开通付费航班数据后显示（目前没有合规的免费来源）。')}
+      ${kplLine()}
       <div class="muted">机场数据：OurAirports（公共领域），${aps.length} 个国际大型机场（不含中国境内）。</div>`;
     if (!aps.length) { $('#air-result').innerHTML = '<div class="empty">机场列表尚未生成，下一次自动抓取后显示</div>'; return; }
     const hasAir = (a) => czh[a.country] && czh[a.country].air_perkg != null;
@@ -223,7 +244,7 @@
           <div><div class="l">环比</div><div class="v">${pct(r.mom_air)}</div></div>
           <div><div class="l">有效期</div><div class="v sm">${esc(d.month)} 月度基准价</div><div class="muted">非确定报价</div></div>
         </div>` : `<div class="muted">该国家/地区暂无空运基准价。</div>`}
-        <div class="muted">城市：${esc(a.city_zh || '')} ${esc(a.city)}；国家/地区：${esc((r || {}).name || a.iso)}。</div></div>`;
+        <div class="muted">城市：${esc(a.city_zh || '')} ${esc(a.city)}；国家/地区：${esc((r || {}).name || a.iso)}。</div></div>` + kplBlock(a.iata);
     };
     $('#air-q').oninput = () => { fill(); draw(); };
     $('#air-dest').onchange = draw;

@@ -13,12 +13,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from datetime import datetime  # noqa: E402
 
 from common import CST, DATA_DIR, HISTORY_DIR, now_cst, now_iso, read_json, session, write_json  # noqa: E402
-from sources import airports, dcsa, drewry, news, sino, sse, terminals  # noqa: E402
+from sources import airports, dcsa, drewry, kpl, news, sino, sse, terminals  # noqa: E402
 
 CONFIG = yaml.safe_load((Path(__file__).parent / "config.yaml").read_text(encoding="utf-8"))
 
 # 各数据源最短抓取间隔（小时）。定时任务每小时运行，周更指数不必每次都请求。
-INTERVAL = {"sse": 3, "drewry": 3, "terminals": 24, "schedule": 3, "news": 1, "sino": 24, "airports": 720}
+INTERVAL = {"sse": 3, "drewry": 3, "terminals": 24, "schedule": 3, "news": 1, "sino": 24, "airports": 720, "kpl": 6}
 
 
 STATE_PATH = Path(__file__).resolve().parent.parent / ".state" / "checked.json"  # 不提交，由 Actions 缓存保存
@@ -107,6 +107,11 @@ def main(only: set[str] | None = None) -> int:
         city_zh = read_json(SCRAPER_DIR / "data" / "airport_city_zh.json", {}).get("cities", {})
         write_json(DATA_DIR / "airports.json", airports.fetch(s, known, city_zh))
     run("airports", job_airports)
+
+    # 2d. PVG 空运运价表（第三方货代公开页；未获对方同意前不公开价格）
+    def job_kpl():
+        latest["kpl"] = kpl.summarize(kpl.fetch(s), bool(CONFIG.get("kpl_publish_prices")))
+    run("kpl", job_kpl)
 
     # 各国常用基本港（仓库内静态对照表，不抓取）
     latest["base_ports"] = read_json(SCRAPER_DIR / "data" / "base_ports.json", {}).get("ports", {})

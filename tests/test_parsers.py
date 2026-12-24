@@ -192,3 +192,54 @@ def test_base_ports_table():
             assert p["name"]
             assert p["locode"] not in seen, p
             seen.add(p["locode"])
+
+
+def test_kpl_parse_pages_and_dates():
+    from datetime import date
+    from sources import kpl
+    today = date(2026, 12, 24)
+    rows, has_next, form = kpl.parse_page((FX / "kpl_page1.html").read_text(encoding="utf-8"), today)
+    assert has_next and form["__VIEWSTATE"] == "VS1"
+    assert len(rows) == 3
+    sin = rows[0]
+    assert (sin["pol"], sin["pod"], sin["airline"], sin["direct"]) == ("PVG", "SIN", "CK/MU", True)
+    assert sin["rates"]["45"] == 1.11 and sin["rates"]["2000"] == 2.22
+    assert sin["effective"] == "2026-12-26"
+    assert rows[1]["rates"]["45"] is None and rows[1]["effective"] == "未注明"  # “/” 与无日期
+    assert rows[2]["effective"] == "2027-01-03"  # 12 月看到 1/3 → 明年
+    rows2, has_next2, _ = kpl.parse_page((FX / "kpl_page2.html").read_text(encoding="utf-8"), today)
+    assert not has_next2 and rows2[0]["via"] == ["ICN"] and not rows2[0]["direct"]
+    assert kpl.effective_date("12/26 起", date(2027, 1, 5)) == "2026-12-26"
+
+
+def test_kpl_layout_change_and_private_summary():
+    import pytest
+    from datetime import date
+    from sources import kpl
+    html = (FX / "kpl_page1.html").read_text(encoding="utf-8").replace("航空公司 AIRLINE", "承运人")
+    with pytest.raises(kpl.LayoutChanged):
+        kpl.parse_page(html, date(2026, 12, 24))
+    rows, _, _ = kpl.parse_page((FX / "kpl_page1.html").read_text(encoding="utf-8"), date(2026, 12, 24))
+    d = {"url": kpl.URL, "pages": 1, "truncated": False, "currency": "未注明", "fetched": "x", "rows": rows}
+    s = kpl.summarize(d, publish_prices=False)
+    assert s["by_pod"]["SIN"]["count"] == 2 and s["total"] == 3
+    assert "rows" not in s["by_pod"]["SIN"]
+    assert "1.11" not in json.dumps(s) and "示例条款" not in json.dumps(s, ensure_ascii=False)  # 不含价格和备注
+    assert "rows" in kpl.summarize(d, publish_prices=True)["by_pod"]["SIN"]
+
+
+def test_kpl_fetch_follows_postback(monkeypatch):
+    from sources import kpl
+    pages = [(FX / "kpl_page1.html").read_text(encoding="utf-8"), (FX / "kpl_page2.html").read_text(encoding="utf-8")]
+    sent = []
+
+    class R:
+        def __init__(self, t): self.text, self.apparent_encoding = t, "utf-8"
+        def raise_for_status(self): pass
+
+    monkeypatch.setattr(kpl, "get", lambda s, url: R(pages[0]))
+    monkeypatch.setattr(kpl, "post", lambda s, url, data, headers: (sent.append(data), R(pages[1]))[1])
+    monkeypatch.setattr(kpl, "PAGE_DELAY", 0)
+    d = kpl.fetch(None)
+    assert d["pages"] == 2 and len(d["rows"]) == 4 and not d["truncated"]
+    assert sent[0]["__EVENTARGUMENT"] == "Page$Next" and sent[0]["__VIEWSTATE"] == "VS1"

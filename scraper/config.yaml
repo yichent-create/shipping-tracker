@@ -37,3 +37,7 @@ lanes:
 # news:
 #   - {name: 国际船舶网·航运, url: "https://www.eworldship.com/shipping"}
 news: []
+
+# PVG 空运运价表（kplsha.com，第三方货代公开报价）。
+# 未取得该货代同意前保持 false：网页只显示每个目的地的报价条数、航司和来源链接，不公开价格。
+kpl_publish_prices: false

@@ -83,12 +83,21 @@ class RobotsDisallowed(Exception):
 
 
 def get(s: requests.Session, url: str, *, retries: int = 3, timeout: int = 40, **kw) -> requests.Response:
+    return _request(s, "GET", url, retries=retries, timeout=timeout, **kw)
+
+
+def post(s: requests.Session, url: str, *, retries: int = 3, timeout: int = 40, **kw) -> requests.Response:
+    """POST（例如 ASP.NET 翻页回发），与 get 一样做 robots 检查、超时和重试。"""
+    return _request(s, "POST", url, retries=retries, timeout=timeout, **kw)
+
+
+def _request(s: requests.Session, method: str, url: str, *, retries: int, timeout: int, **kw) -> requests.Response:
     if not robots_allowed(s, url):
         raise RobotsDisallowed(f"robots.txt 不允许抓取 {url}")
     last: Exception | None = None
     for i in range(retries):
         try:
-            r = s.get(url, timeout=timeout, **kw)
+            r = s.request(method, url, timeout=timeout, **kw)
             if r.status_code >= 500:
                 raise requests.HTTPError(f"HTTP {r.status_code}")
             return r

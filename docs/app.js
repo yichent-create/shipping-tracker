@@ -108,7 +108,11 @@
       ? `<div class="qbad">报价表有 ${q.skipped.length} 行格式错误，未显示：${q.skipped.slice(0, 5).map((s) => `第 ${s.line} 行（${esc(s.reason)}）`).join('；')}${q.skipped.length > 5 ? ' 等' : ''}</div>` : '';
     const note = `<span class="muted">人工录入${q.latest_entry ? '，最近录入 ' + esc(q.latest_entry) : ''}，以实际询价为准</span>`;
     if (!q.rows.length) return `${head} ${note}</div><div class="muted">报价表还没有录入任何报价。</div>${bad}`;
-    const rows = q.rows.filter((r) => r.pol === pol && (!pod || r.pod === pod));
+    const today = new Date().toLocaleDateString('sv-SE');  // 浏览器本地日期 YYYY-MM-DD
+    const ago = (d) => (Date.parse(today) - Date.parse(d)) / 86400000;
+    const rows = q.rows.filter((r) => r.pol === pol && (!pod || r.pod === pod))
+      .map((r) => ({ ...r, expired: r.valid_to < today, stale: ago(r.entered) > 7 }))
+      .sort((a, b) => a.expired - b.expired);
     const where = `${esc(pn(pol))} → ${pod ? esc(pn(pod)) : '全部目的港'}`;
     if (!rows.length) return `${head} ${note}</div><div class="muted">${where}：暂无本公司报价，下方为国家级参考价。</div>${bad}`;
     const money = (r) => `${r.price.toLocaleString('en-US')} ${esc(r.currency)}`;
@@ -304,9 +308,10 @@
     OOCL: ['东方海外 OOCL', 'https://www.oocl.com/'], EMC: ['长荣 Evergreen', 'https://www.evergreen-line.com/'],
     HL: ['赫伯罗特 Hapag-Lloyd', 'https://www.hapag-lloyd.com/'], ONE: ['海洋网联 ONE', 'https://www.one-line.com/'],
     YML: ['阳明 Yang Ming', 'https://www.yangming.com/'], ZIM: ['以星 ZIM', 'https://www.zim.com/'], HMM: ['现代商船 HMM', 'https://www.hmm21.com/'],
+    SITC: ['海丰国际 SITC', 'https://www.sitcline.com/'],
   };
   // 箱主代码 / 提单 SCAC 前缀 -> 船公司
-  const PREFIX = { MSKU: 'Maersk', MRKU: 'Maersk', MRSU: 'Maersk', MAEU: 'Maersk', SUDU: 'Maersk', MSCU: 'MSC', MEDU: 'MSC', CMAU: 'CMA', CGMU: 'CMA', APZU: 'CMA', CMDU: 'CMA', COSU: 'COSCO', CBHU: 'COSCO', CCLU: 'COSCO', CSNU: 'COSCO', OOLU: 'OOCL', OOCU: 'OOCL', EGLV: 'EMC', EGHU: 'EMC', EMCU: 'EMC', EISU: 'EMC', HLXU: 'HL', HLBU: 'HL', HLCU: 'HL', ONEY: 'ONE', ONEU: 'ONE', YMLU: 'YML', YMMU: 'YML', ZIMU: 'ZIM', HDMU: 'HMM' };
+  const PREFIX = { MSKU: 'Maersk', MRKU: 'Maersk', MRSU: 'Maersk', MAEU: 'Maersk', SUDU: 'Maersk', MSCU: 'MSC', MEDU: 'MSC', CMAU: 'CMA', CGMU: 'CMA', APZU: 'CMA', CMDU: 'CMA', COSU: 'COSCO', CBHU: 'COSCO', CCLU: 'COSCO', CSNU: 'COSCO', OOLU: 'OOCL', OOCU: 'OOCL', EGLV: 'EMC', EGHU: 'EMC', EMCU: 'EMC', EISU: 'EMC', HLXU: 'HL', HLBU: 'HL', HLCU: 'HL', ONEY: 'ONE', ONEU: 'ONE', YMLU: 'YML', YMMU: 'YML', ZIMU: 'ZIM', HDMU: 'HMM', SITU: 'SITC', SITG: 'SITC' };  // SITG：海丰提单号常见开头（按 Tang 提供的样例）
   function iso6346ok(no) {
     if (!/^[A-Z]{3}[UJZ]\d{7}$/.test(no)) return false;
     const val = (ch) => { if (/\d/.test(ch)) return +ch; let v = 10 + ch.charCodeAt(0) - 65; v += Math.floor((v - 1) / 10); return v; }; // 跳过 11 的倍数
@@ -323,10 +328,9 @@
         <input id="cus-no" placeholder="例如 MSKU1234565 或提单号">
         <button id="cus-go" class="btn">给出查询入口</button>
       </div>
-      <div class="muted" style="margin:-4px 0 8px">号码只在你的浏览器里处理，不会上传到任何服务器。官方网站需要你自己输入号码和验证码。</div>
-      <div class="pending">· 海关通关状态：<a href="${SW_QSP}" target="_blank" rel="noopener">单一窗口 · 通关全流程状态查询</a>（支持进口 / 出口，可只填提单号或报关单号；查询时需要自己完成滑块验证；不能按箱号查询）</div>
+      <div class="muted" style="margin:-4px 0 8px">号码只在你的浏览器里处理，不会上传到任何服务器。点下方链接时会自动复制号码，到官方网站直接粘贴即可；单一窗口的滑块验证需要你自己完成（本站不能代做）。</div>
       <div id="cus-result"></div>
-      <div class="pending">· 按箱号或提单号查海放、码放、装船、靠泊：<a href="https://tracking.4portun.com/" target="_blank" rel="noopener">四港物流宝</a>（请在该网站上自行查询）</div>`;
+      <div id="cus-copied" class="muted"></div>`;
     const go = () => {
       const type = $('#cus-type').value;
       const no = $('#cus-no').value.trim().toUpperCase().replace(/[\s-]/g, '');
@@ -335,15 +339,54 @@
       if (type === 'ctn') notes.push(iso6346ok(no) ? '<span class="ok">箱号格式和校验位正确</span>' : '<span class="bad">箱号格式或校验位不正确，请核对（标准格式：4 个字母 + 7 位数字）</span>');
       const c = CARRIERS[PREFIX[no.slice(0, 4)]];
       const links = [];
-      if (c) links.push(`<a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])} 官网</a>（首页"货物追踪 / Tracking"）`);
-      links.push('<a href="https://tracking.4portun.com/" target="_blank" rel="noopener">四港物流宝</a>（可按箱号或提单号查海放 / 码放 / 装船 / 靠泊）');
-      links.push(`<a href="${SW_QSP}" target="_blank" rel="noopener">单一窗口 · 通关全流程状态查询</a>（支持进口 / 出口，可只填提单号或报关单号；查询时需要自己完成滑块验证；不能按箱号查询${type === 'ctn' ? '。请先在船公司官网用箱号查到提单号，再到单一窗口查询' : ''}）`);
+      const A = (href, text) => `<a href="${href}" target="_blank" rel="noopener" data-copy="1">${text}</a>`;
+      if (c) links.push(`${A(c[1], esc(c[0]) + ' 官网')}（首页"货物追踪 / Tracking"）`);
+      links.push(`${A('https://tracking.4portun.com/', '四港物流宝')}（可按箱号或提单号查海放 / 码放 / 装船 / 靠泊）`);
+      links.push(`${A(SW_QSP, '单一窗口 · 通关全流程状态查询')}（支持进口 / 出口，可只填提单号或报关单号；查询时需要自己完成滑块验证；不能按箱号查询${type === 'ctn' ? '。请先在船公司官网用箱号查到提单号，再到单一窗口查询' : ''}）`);
       $('#cus-result').innerHTML = `<div class="result">${notes.map((n) => `<div>${n}</div>`).join('')}
         <div>${c ? `按号码前缀判断船公司：<b>${esc(c[0])}</b>` : '无法从前缀判断船公司，请到对应船公司官网查询。'}</div>
-        <div class="rline"><span class="l">去官方查询：</span><br>${links.map((l) => '· ' + l).join('<br>')}</div></div>`;
+        <div class="rline"><span class="l">去官方查询（点链接会自动复制号码 ${esc(no)}）：</span><br>${links.map((l) => '· ' + l).join('<br>')}</div></div>`;
+      $('#cus-copied').textContent = '';
+      $('#cus-result').querySelectorAll('a[data-copy]').forEach((a) => { a.onclick = () => copyNo(no); });
+    };
+    const copyNo = (no) => {
+      const done = (ok) => { $('#cus-copied').innerHTML = ok ? `<span class="ok">已复制 ${esc(no)}，到打开的网站里粘贴（Ctrl+V）即可</span>` : `复制失败，请手动复制：${esc(no)}`; };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(no).then(() => done(true), () => done(false));
+      else done(false);
     };
     $('#cus-go').onclick = go;
     $('#cus-no').onkeydown = (e) => { if (e.key === 'Enter') go(); };
+  }
+
+  /* ---------- 申报要素查询（第一步：只给出查询入口，不抓取） ---------- */
+  const YMT = 'https://www.yunmaotong.net';
+  function renderHs() {
+    const el = $('#hs-body');
+    el.innerHTML = `
+      <div class="toolbar">
+        <input id="hs-q" placeholder="商品编码（例如 3926909090）或中文品名（例如 塑料制品）">
+        <button id="hs-go" class="btn">查询</button>
+      </div>
+      <div class="muted" style="margin:-4px 0 8px">查询内容只在你的浏览器里处理，不会上传到本站。关税、监管条件、申报要素请在下方网站查看；本站自己的离线查询（数据来自海关总署公开文件）正在准备。</div>
+      <div id="hs-result"></div>`;
+    const go = () => {
+      const raw = $('#hs-q').value.trim();
+      const code = raw.replace(/[\s.]/g, '');
+      if (!raw) { $('#hs-result').innerHTML = ''; return; }
+      let main, note = '';
+      if (/^\d{10}$/.test(code)) {
+        main = `<a href="${YMT}/hsCode/details?hs=${code}&tn=${code.slice(0, 8)}" target="_blank" rel="noopener">云贸通 · ${code} 详情</a>（关税、监管条件、申报要素；需要先登录云贸通）`;
+      } else if (/^\d+$/.test(code)) {
+        note = code.length < 10 ? `<div class="muted">输入的是 ${code.length} 位编码，详情页需要完整的 10 位编码；可以先到云贸通搜索。</div>` : '<div class="bad">编码超过 10 位，请核对</div>';
+        main = `<a href="${YMT}/IntelligentClassification" target="_blank" rel="noopener">云贸通 · 智能归类查询</a>（在页面上输入编码搜索）`;
+      } else {
+        main = `<a href="${YMT}/IntelligentClassification" target="_blank" rel="noopener">云贸通 · 智能归类查询</a>（在页面上输入“${esc(raw)}”搜索，选中编码后可看关税、监管条件、申报要素）`;
+      }
+      $('#hs-result').innerHTML = `<div class="result">${note}<div class="rline"><span class="l">去查询：</span><br>· ${main}</div>
+        <div class="muted">云贸通是第三方平台，本站只提供链接，不抓取、不转载其内容。</div></div>`;
+    };
+    $('#hs-go').onclick = go;
+    $('#hs-q').onkeydown = (e) => { if (e.key === 'Enter') go(); };
   }
 
   /* ---------- 更多数据（折叠区） ---------- */
@@ -416,7 +459,7 @@
     .then(async (d) => {
       DATA = d;
       $('#updated').textContent = d.updated_at ? `数据最近更新：${d.updated_at}（北京时间）` : '';
-      for (const [name, fn] of [['status', renderStatus], ['sea', renderSea], ['air', renderAir], ['vessel', renderVessel], ['customs', renderCustoms]]) {
+      for (const [name, fn] of [['status', renderStatus], ['sea', renderSea], ['air', renderAir], ['vessel', renderVessel], ['hs', renderHs], ['customs', renderCustoms]]) {
         try { await fn(); } catch (e) { console.error(name, e); }
       }
       if ($('#more').open) renderMore().catch(console.error);

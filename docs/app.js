@@ -123,7 +123,7 @@
   }
 
   /* ---------- 1b. 网页录入报价（Cloudflare Worker，只能新增；删除请在 GitHub 上把“已删除”列填“是”） ---------- */
-  const QUOTE_API = 'https://shipping-quotes.shipping-tracker-quotes.workers.dev';
+  const QUOTE_API = 'https://quotes.shipping-tracker.com';
   const QUOTE_BOXES = ['20GP', '40GP', '40HQ', '45HQ', '20RF', '40RF', '40NOR', '20OT', '40OT', '20FR', '40FR', '20TK'];
   function renderQuoteForm() {
     const box = $('#quote-form-box');

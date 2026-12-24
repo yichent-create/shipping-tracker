@@ -393,7 +393,7 @@
         <tr><th>出口税率</th><td>${exp}</td></tr>
       </tbody></table></div>
       ${ymtLinks(code10, it.code)}
-      <div class="muted">来源：<a href="${esc(meta.source_url)}" target="_blank" rel="noopener">${esc(meta.source)}</a>，${esc(meta.version)} 起实施。暂定税率年中可能调整，以海关最新公告为准；有暂定税率的按税则规定从低或优先适用。</div>
+      <div class="muted">来源：<a href="${esc(meta.source_url)}" target="_blank" rel="noopener">${esc(meta.source)}</a>，${esc(meta.version)} 起实施。税则按 8 位税号列税率，海关申报用 10 位编码：同一个 8 位税号下，不同 10 位编码可能适用不同的暂定税率或出口税率，以 10 位编码对应的海关规定为准。暂定税率年中可能调整，以海关最新公告为准。</div>
     </div>`;
   }
   function renderHs() {

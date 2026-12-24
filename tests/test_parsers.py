@@ -243,3 +243,53 @@ def test_kpl_fetch_follows_postback(monkeypatch):
     d = kpl.fetch(None)
     assert d["pages"] == 2 and len(d["rows"]) == 4 and not d["truncated"]
     assert sent[0]["__EVENTARGUMENT"] == "Page$Next" and sent[0]["__VIEWSTATE"] == "VS1"
+
+
+# 本公司报价表：以下全部是虚构的示例数据，非真实报价
+QUOTE_HEAD = "起运港,目的港,箱型,价格,币种,船公司,有效期起,有效期止,录入日期,录入人\n"
+
+
+def test_quotes_parse_flags_and_skips():
+    from datetime import date
+
+    from sources import quotes
+    text = "\ufeff" + QUOTE_HEAD + (
+        "CNSHA,DEHAM,40HQ,\"1,234\",usd,示例船司A,2026-12-20,2027-01-05,2026-12-22,ZS\n"
+        "cnsha,nlrtm,20gp,999,USD,,2026-12-01,2026-12-15,2026-12-01,LS\n"   # 已过期
+        "CNSHA,DEHAM,20GP,500,USD,示例船司B,2026-12-10,2027-01-31,2026-12-10,WW\n"  # 录入超过 7 天
+        "\n"
+        "CNSHA,HAMBURG,20GP,1,USD,X,2026-12-01,2026-12-31,2026-12-01,ZS\n"
+        "CNSHA,DEHAM,20GP,abc,USD,X,2026-12-01,2026-12-31,2026-12-01,ZS\n"
+        "CNSHA,DEHAM,20GP,10,USD,X,2026/12/01,2026-12-31,2026-12-01,ZS\n"
+        "CNSHA,DEHAM,20GP,10,USD,X,2026-12-31,2026-12-01,2026-12-01,ZS\n"
+        "CNSHA,DEHAM,20GP,10,USD,X,2026-12-01,2026-12-31,2026-12-01,13800138000\n"
+        "CNSHA,DEHAM,20GP,10,USD\n"
+    )
+    d = quotes.parse(text, date(2026, 12, 24))
+    assert [(r["pod"], r["container"], r["price"], r["expired"], r["stale"]) for r in d["rows"]] == [
+        ("DEHAM", "20GP", 500.0, False, True),
+        ("DEHAM", "40HQ", 1234.0, False, False),
+        ("NLRTM", "20GP", 999.0, True, True),
+    ]
+    assert d["rows"][1]["currency"] == "USD" and d["latest_entry"] == "2026-12-22"
+    reasons = {s["line"]: s["reason"] for s in d["skipped"]}
+    assert sorted(reasons) == [6, 7, 8, 9, 10, 11]
+    assert "UN/LOCODE" in reasons[6] and reasons[7] == "价格须为数字"
+    assert "有效期起须为 YYYY-MM-DD" in reasons[8] and "晚于" in reasons[9]
+    assert "手机号" in reasons[10] and "应有 10 列" in reasons[11]
+    assert d["source"].startswith("本公司报价")
+
+
+def test_quotes_bad_header_and_repo_sheet():
+    from datetime import date
+
+    import pytest
+
+    from sources import quotes
+    with pytest.raises(ValueError, match="表头应为"):
+        quotes.parse("起运港,目的港\n", date(2026, 12, 24))
+    with pytest.raises(ValueError, match="为空"):
+        quotes.parse("", date(2026, 12, 24))
+    # 仓库里的报价表必须能通过校验，且没有格式错误的行
+    d = quotes.parse((ROOT / "scraper" / "data" / "quotes" / "company.csv").read_text(encoding="utf-8"), date(2026, 12, 24))
+    assert d["skipped"] == []

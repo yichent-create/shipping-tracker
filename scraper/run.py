@@ -13,13 +13,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from datetime import datetime  # noqa: E402
 
 from common import CST, DATA_DIR, HISTORY_DIR, now_cst, now_iso, read_json, session, write_json  # noqa: E402
-from sources import airports, dcsa, drewry, kpl, news, sino, sse, terminals  # noqa: E402
+from sources import airports, dcsa, drewry, kpl, news, quotes, sino, sse, terminals  # noqa: E402
 
 CONFIG = yaml.safe_load((Path(__file__).parent / "config.yaml").read_text(encoding="utf-8"))
 
 # 各数据源最短抓取间隔（小时）。Tang 要求约 12 小时更新一次；定时任务每 4 小时尝试，未到间隔的来源跳过。
-INTERVAL = {"sse": 12, "drewry": 12, "terminals": 24, "schedule": 12, "news": 12, "sino": 24, "airports": 720, "kpl": 12}
+# quotes 是仓库内的报价表，不联网，每次运行都重新读取（过期/超 7 天标记随日期变化）。
+# 判断是否到期时留 1 小时余量，避免定时任务晚几分钟启动就整整错过一轮。
+INTERVAL = {"sse": 12, "drewry": 12, "terminals": 24, "schedule": 12, "news": 12, "sino": 24, "airports": 720, "kpl": 12, "quotes": 0}
 
+
+DUE_MARGIN = 3600  # 秒
 
 STATE_PATH = Path(__file__).resolve().parent.parent / ".state" / "checked.json"  # 不提交，由 Actions 缓存保存
 SCRAPER_DIR = Path(__file__).resolve().parent
@@ -33,7 +37,7 @@ def _due(checked: dict, status: dict, name: str, force: bool) -> bool:
         last = datetime.strptime(checked[name], "%Y-%m-%d %H:%M").replace(tzinfo=CST)
     except ValueError:
         return True
-    return (now_cst() - last).total_seconds() >= hours * 3600 - 300
+    return (now_cst() - last).total_seconds() >= hours * 3600 - DUE_MARGIN
 
 
 def _snap(d: dict) -> str:
@@ -115,6 +119,12 @@ def main(only: set[str] | None = None) -> int:
 
     # 各国常用基本港（仓库内静态对照表，不抓取）
     latest["base_ports"] = read_json(SCRAPER_DIR / "data" / "base_ports.json", {}).get("ports", {})
+
+    # 本公司报价表（仓库内 CSV，人工录入，不联网）
+    def job_quotes():
+        text = (SCRAPER_DIR / "data" / "quotes" / "company.csv").read_text(encoding="utf-8")
+        latest["quotes"] = quotes.parse(text, now_cst().date())
+    run("quotes", job_quotes)
 
     # 3. 码头目录
     term_list: list = read_json(DATA_DIR / "terminals.json", [])

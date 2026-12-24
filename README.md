@@ -16,10 +16,35 @@
 | 目的港（各国常用基本港，UN/LOCODE） | 本站整理：`scraper/data/base_ports.json`（非 SINO 提供） | 随代码更新 |
 | 空运目的地机场与三字代码（约 1,100 个国际大型机场） | [OurAirports](https://ourairports.com/data/)（公共领域） | 每月检查 |
 | PVG 出发空运航司报价（条数、航司、时效；价格需该货代同意后公开） | [kplsha.com 运价表](http://www.kplsha.com/TicketInfo.aspx?QYG=PVG&MDG=&HKGS=)（第三方货代公开页面） | 约每 12 小时 |
+| 本公司海运报价（起运港→目的港、箱型、价格、船公司、有效期） | 仓库内报价表 `scraper/data/quotes/company.csv`（人工录入，见下文） | 改表后自动更新；过期/超 7 天标记每次运行刷新 |
 | 通关、箱货跟踪 | 只提供链接：[单一窗口通关全流程查询](https://swapp.singlewindow.cn/qspserver/sw/qsp/query/view/export?ngBasePath=https://swapp.singlewindow.cn:443/qspserver/)（滑块验证）、[四港物流宝](https://tracking.4portun.com/)（robots 禁止自动查询） | — |
 | 全球集装箱码头目录（约 1,200 个码头，含运营商、坐标、官网） | [SMDG 码头代码表](https://github.com/smdg-org/Terminal-Code-List) | 每天 |
 
 网页上每个板块都显示**来源链接、数据期、数据更新时间**。某个来源抓取失败时，保留上一次成功的数据并标红"过期"，不会填入任何假数据。指数走势图从上线后逐周累积。
+
+## 本公司报价表怎么填
+
+文件：`scraper/data/quotes/company.csv`，在 GitHub 网页上点文件 → 铅笔图标编辑 → Commit 即可，几分钟后网站自动更新。也可以用 Excel 编辑后“另存为 CSV UTF-8”再上传。
+
+只录**本公司自己的报价**。不要从运去哪等第三方平台抄录：运去哪用户协议规定平台内容和数据归其所有，未经书面许可不得复制、传播。仓库是公开的，表里的内容任何人都能看到。
+
+第一行表头必须是：
+
+```
+起运港,目的港,箱型,价格,币种,船公司,有效期起,有效期止,录入日期,录入人
+```
+
+| 列 | 要求 | 例子 |
+|---|---|---|
+| 起运港 / 目的港 | 5 位 UN/LOCODE | CNSHA、DEHAM |
+| 箱型 | 20GP/40GP/40HQ/45HQ/20RF/40RF/40NOR/20OT/40OT/20FR/40FR/20TK | 40HQ |
+| 价格 | 大于 0 的数字，可带千分位逗号（整格加英文引号） | 1850 |
+| 币种 | 3 位字母 | USD |
+| 船公司 | 可空 | |
+| 有效期起 / 有效期止 / 录入日期 | YYYY-MM-DD | 2026-12-24 |
+| 录入人 | 只填缩写，不超过 10 个字符，不要填全名或手机号 | ZS |
+
+格式错的行不会显示，网页上会列出“第几行、什么原因”。有效期止早于今天的行显示为灰色“已过期”；录入日期超过 7 天的显示黄色“录入超过 7 天”。
 
 ## 运行方式
 

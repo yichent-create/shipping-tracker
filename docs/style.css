@@ -62,3 +62,9 @@ main>section.card{padding:16px 18px}
 #more>summary{cursor:pointer;color:var(--brand);text-align:center}
 footer{text-align:left}
 footer>.muted{text-align:center}
+.quotes{margin-bottom:14px}
+.qhead{margin:6px 0 6px;font-size:14px}
+.qbad{margin-top:6px;font-size:12px;color:#9a6700;background:#fff8e6;border:1px solid #f3dfa6;border-radius:6px;padding:6px 10px}
+tr.expired td{color:#9aa0ab}
+.tag.gray{background:#eceef2;color:#6b7385}
+.tag.warn{background:#fff3c4;color:#8a6100}

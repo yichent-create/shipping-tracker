@@ -8,20 +8,22 @@
 
 | 板块 | 来源 | 抓取频率 |
 |---|---|---|
-| 集装箱运价指数 SCFIS / CICFI / SEAFI / TWFI（页脚“更多数据”） | [上海航运交易所](https://www.sse.net.cn) | 每 3 小时检查（官方每周发布） |
+| 集装箱运价指数 SCFIS / CICFI / SEAFI / TWFI（页脚“更多数据”） | [上海航运交易所](https://www.sse.net.cn) | 约每 12 小时检查（官方每周发布） |
 | 中国→各国海运 20GP / 40GP 月度基准价（中国各港统一、未分港口）、航程；空运每公斤价格（国家级，实测/推算分开标注） | [SINO Shipping Lane Tracker](https://www.sino-shipping.com/zh/lane-tracker/) 开放数据（CC BY 4.0，单一货代月度基准，非船公司报价） | 每天检查（官方每月发布） |
-| Drewry 世界集装箱指数 WCI（综合 + 主要航线） | [Drewry](https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry) | 每 3 小时检查（官方每周四发布） |
-| 港口挂靠船舶、航次、**靠泊码头**、预计/实际到离港时间（未来 7 天） | 船公司官方 DCSA 船期接口（需免费 API Key） | 每 3 小时 |
-| 点到点航线船期（开航、抵达、航程、中转地） | 同上 | 每 3 小时 |
+| Drewry 世界集装箱指数 WCI（综合 + 主要航线） | [Drewry](https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry) | 约每 12 小时检查（官方每周四发布） |
+| 港口挂靠船舶、航次、**靠泊码头**、预计/实际到离港时间（未来 7 天） | 船公司官方 DCSA 船期接口（需免费 API Key，可选） | 约每 12 小时 |
+| 点到点航线船期（开航、抵达、航程、中转地） | 同上 | 约每 12 小时 |
 | 目的港（各国常用基本港，UN/LOCODE） | 本站整理：`scraper/data/base_ports.json`（非 SINO 提供） | 随代码更新 |
 | 空运目的地机场与三字代码（约 1,100 个国际大型机场） | [OurAirports](https://ourairports.com/data/)（公共领域） | 每月检查 |
+| PVG 出发空运航司报价（条数、航司、时效；价格需该货代同意后公开） | [kplsha.com 运价表](http://www.kplsha.com/TicketInfo.aspx?QYG=PVG&MDG=&HKGS=)（第三方货代公开页面） | 约每 12 小时 |
+| 通关、箱货跟踪 | 只提供链接：[单一窗口通关全流程查询](https://swapp.singlewindow.cn/qspserver/sw/qsp/query/view/export?ngBasePath=https://swapp.singlewindow.cn:443/qspserver/)（滑块验证）、[四港物流宝](https://tracking.4portun.com/)（robots 禁止自动查询） | — |
 | 全球集装箱码头目录（约 1,200 个码头，含运营商、坐标、官网） | [SMDG 码头代码表](https://github.com/smdg-org/Terminal-Code-List) | 每天 |
 
 网页上每个板块都显示**来源链接、数据期、数据更新时间**。某个来源抓取失败时，保留上一次成功的数据并标红"过期"，不会填入任何假数据。指数走势图从上线后逐周累积。
 
 ## 运行方式
 
-- `.github/workflows/scrape.yml`：GitHub Actions 每小时运行一次 `scraper/run.py`，把结果写入 `docs/data/`，**数据有变化才提交**。
+- `.github/workflows/scrape.yml`：GitHub Actions 每 4 小时尝试运行一次 `scraper/run.py`（各来源约每 12 小时更新，间隔见 `run.py` 的 `INTERVAL`），把结果写入 `docs/data/`，**数据有变化才提交**。
 - `docs/`：网页本体（`index.html` + `app.js` + `style.css`），由 GitHub Pages 发布。图表库 ECharts 精简版（仅折线图和柱状图，约 190KB gzip）放在 `docs/vendor/`，用 `tools/echarts/build.sh` 重新生成，**页面没有任何外部 CDN、字体或 Google 资源**，国内打开不会卡在外部资源上。
 - 每个数据源单独处理异常，一个失败不影响其他；请求有超时（40 秒）和重试（3 次）。
 
@@ -43,7 +45,9 @@ python -m http.server -d docs 8000 # 浏览 http://localhost:8000
 
 API Key **只存放在 GitHub Secrets**，不会出现在代码、日志或网页里。其他支持 DCSA 标准的船公司（赫伯罗特、MSC 等）可在 `scraper/config.yaml` 的 `carriers` 中按同样格式添加。要查询的港口、航线也在 `config.yaml` 中修改。
 
-## 备用定时触发（cron-job.org）
+## 备用定时触发（cron-job.org）——已停用
+
+> Tang 已将更新频率改为约 12 小时一次，GitHub 原生定时足够，**本方案已停用，无需配置**。以下内容仅作存档。
 
 GitHub 自带的定时任务（`schedule`）在新仓库上可能延迟数小时甚至不触发，因此另设一路外部触发：cron-job.org 每小时第 17 分钟调用 `workflow_dispatch`。
 
@@ -88,4 +92,4 @@ docs/               网页（GitHub Pages 发布目录）
 
 ## 使用说明
 
-数据来自各机构公开页面，仅供参考，以官方发布为准。抓取频率已刻意控制（周更指数每 3 小时最多请求一次），请勿调高。
+数据来自各机构公开页面，仅供参考，以官方发布为准。抓取频率已刻意控制（各来源约每 12 小时最多请求一次），请勿调高。

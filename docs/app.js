@@ -142,7 +142,7 @@
     };
     const transit = (pol, pod) => {
       if (!pod) return '';
-      if (!schedConfigured().length) return '<span class="muted">需开通船公司船期数据（马士基免费 Key）后显示</span>';
+      if (!schedConfigured().length) return '<span class="muted">暂无该航线的船期数据</span>';
       const rs = routes.filter((r) => samePort(r.pol, pol) && samePort(r.pod, pod));
       if (!rs.length) return '<span class="muted">已开通的船公司暂无该航线船期</span>';
       return rs.slice(0, 4).map((r) => `${dt(r.departure).slice(0, 10)} 开：${r.transshipments === 0 ? '直达' : '中转 ' + esc((r.via || []).map(pn).join('、'))}（${esc(r.carrier)}，${r.transit_days ?? '—'} 天）`).join('<br>');
@@ -261,11 +261,11 @@
       <div class="toolbar"><input id="ves-q" placeholder="输入船名，例如 MAERSK ..."><button id="ves-go" class="btn">查询</button></div>
       <div id="ves-result"></div>
       <div class="pending">· 当前位置：可先到 <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网</a> 输入船名查看；接入船讯网接口后，本页可显示关注船舶的位置。</div>
-      ${conf.length ? '' : pendingLine('后续靠泊码头与到港时间（含上海外高桥 / 洋山）：需要开通马士基免费开发者 Key 后显示。')}`;
+`;
     const go = () => {
       const q = $('#ves-q').value.trim().toLowerCase();
       if (!q) { $('#ves-result').innerHTML = ''; return; }
-      if (!conf.length) { $('#ves-result').innerHTML = '<div class="muted">尚未开通任何船期数据，暂时无法查询。</div>'; return; }
+      if (!conf.length) { $('#ves-result').innerHTML = `<div class="muted">本站暂无该船数据，可到 <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网</a> 查看。</div>`; return; }
       const rows = calls.filter((c) => (c.vessel || '').toLowerCase().includes(q)).sort((a, b) => String(a.eta).localeCompare(String(b.eta)));
       $('#ves-result').innerHTML = rows.length
         ? `<div class="tablebox"><table><thead><tr><th>船名</th><th>港口</th><th>靠泊码头</th><th>预计到港</th><th>预计离港</th><th>航次</th><th>船公司</th></tr></thead><tbody>${rows.map((c) => `<tr><td>${esc(c.vessel)}</td><td>${esc(pn(c.port))}</td><td>${esc(c.terminal || '—')}${c.area ? ` <span class="tag">${esc(c.area)}</span>` : ''}</td><td>${dt(c.eta)}</td><td>${dt(c.etd)}</td><td>${esc(c.voyage_out || c.voyage_in || '—')}</td><td>${esc(c.carrier)}</td></tr>`).join('')}</tbody></table></div>`
@@ -304,7 +304,7 @@
       <div class="muted" style="margin:-4px 0 8px">号码只在你的浏览器里处理，不会上传到任何服务器。官方网站需要你自己输入号码和验证码。</div>
       <div class="pending">· 海关通关状态：<a href="${SW_QSP}" target="_blank" rel="noopener">单一窗口 · 通关全流程状态查询</a>（支持进口 / 出口，可只填提单号或报关单号；查询时需要自己完成滑块验证；不能按箱号查询）</div>
       <div id="cus-result"></div>
-      ${pendingLine('海关放行、码头放行、装船状态直接在本页显示：需要开通付费提单跟踪接口后提供。')}`;
+      <div class="pending">· 按箱号或提单号查海放、码放、装船、靠泊：<a href="https://tracking.4portun.com/" target="_blank" rel="noopener">四港物流宝</a>（请在该网站上自行查询）</div>`;
     const go = () => {
       const type = $('#cus-type').value;
       const no = $('#cus-no').value.trim().toUpperCase().replace(/[\s-]/g, '');
@@ -314,6 +314,7 @@
       const c = CARRIERS[PREFIX[no.slice(0, 4)]];
       const links = [];
       if (c) links.push(`<a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])} 官网</a>（首页"货物追踪 / Tracking"）`);
+      links.push('<a href="https://tracking.4portun.com/" target="_blank" rel="noopener">四港物流宝</a>（可按箱号或提单号查海放 / 码放 / 装船 / 靠泊）');
       links.push(`<a href="${SW_QSP}" target="_blank" rel="noopener">单一窗口 · 通关全流程状态查询</a>（支持进口 / 出口，可只填提单号或报关单号；查询时需要自己完成滑块验证；不能按箱号查询${type === 'ctn' ? '。请先在船公司官网用箱号查到提单号，再到单一窗口查询' : ''}）`);
       $('#cus-result').innerHTML = `<div class="result">${notes.map((n) => `<div>${n}</div>`).join('')}
         <div>${c ? `按号码前缀判断船公司：<b>${esc(c[0])}</b>` : '无法从前缀判断船公司，请到对应船公司官网查询。'}</div>
@@ -380,10 +381,6 @@
     if (!$('#term-src')) $('#term-table').closest('.card').querySelector('h3').insertAdjacentHTML('afterend', `<div id="term-src">${srcLine('terminals', 'https://github.com/smdg-org/Terminal-Code-List', 'SMDG 码头代码表')}</div>`);
   }
 
-  function renderStatus() {
-    const st = DATA.status || {};
-    $('#status-table').innerHTML = `<table class="plain"><tr><th>数据项</th><th>状态</th><th>时间</th><th>说明</th></tr>${Object.entries(st).sort().map(([k, v]) => `<tr><td>${esc(k)}</td><td>${k.startsWith('schedule:') && !((DATA.schedules || {})[k.slice(9)] || {}).configured ? '<span class="muted">未配置 API Key</span>' : v.ok ? '<span class="ok">正常</span>' : '<span class="bad">失败</span>'}</td><td>${esc(v.time)}</td><td class="muted">${esc(v.error || '')}</td></tr>`).join('')}</table>`;
-  }
 
   function renderStatus() {
     const st = DATA.status || {};

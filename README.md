@@ -87,7 +87,7 @@
    - 类型选 **机密**（Secret）
    - 名称 `GITHUB_TOKEN`
    - 值 = 第 6 步的令牌
-8. 把 Worker 的网址（`https://shipping-quotes.<你的子域>.workers.dev`）告诉 Claude，填进网页后就能用了。
+8. `*.workers.dev` 在国内被屏蔽（boce 90/90 不可达），所以要在 Worker 的 Domains 页绑定自有域名。本站用的是 `https://quotes.shipping-tracker.com`（域名 shipping-tracker.com 在 Cloudflare Registrar 购买），网页里的 `QUOTE_API` 填这个地址。
 
 令牌只由 Tang 自己填写，Claude 不经手，也不写进仓库或日志。
 
@@ -97,6 +97,16 @@
 
 - GitHub 写入令牌 90 天后过期。过期后网页会提示“写入报价表失败 401”。重新做第 6、7 步即可。
 - Cloudflare 部署令牌 1 年后过期。过期后只影响修改 Worker 代码后的自动部署，不影响录入。重新做第 4、5 步即可。
+- 域名 shipping-tracker.com 在 2027-12-24 到期（每年 $11.17）。Cloudflare Registrar 已开启自动续费，扣款用账户里的付款方式；如果付款方式失效，域名到期后录入表单就打不开了。WHOIS 注册人信息由 Cloudflare 默认隐去。
+
+### 应急：发现乱填或刷单时
+
+上线后前 1～2 周，每隔几天看一下 `scraper/data/quotes/company.csv`，检查有没有乱填的报价。发现滥用时，下面任选一步都能立刻让网页表单失效（已有报价不受影响）：
+
+1. **停用 Worker**：Cloudflare → Workers & Pages → shipping-quotes → Settings → 最下方 Danger zone，停用或删除这个 Worker；或者在 Domains 页把 `quotes.shipping-tracker.com` 移除。
+2. **撤销 GitHub 令牌**：GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens，找到 `shipping-quotes-worker`，点 Revoke。之后提交都会报“写入报价表失败 401”。
+
+乱填的行用“已删除”列标成“是”（软删除），不要直接删掉，方便事后查看。
 
 ## 税率数据（申报要素查询）
 

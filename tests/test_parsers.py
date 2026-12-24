@@ -293,3 +293,20 @@ def test_quotes_bad_header_and_repo_sheet():
     # 仓库里的报价表必须能通过校验，且没有格式错误的行
     d = quotes.parse((ROOT / "scraper" / "data" / "quotes" / "company.csv").read_text(encoding="utf-8"), date(2026, 12, 24))
     assert d["skipped"] == []
+
+
+def test_hs_tariff_data_matches_source_counts():
+    """税率数据：条目数与原件一致（进口 8972 个税目），每章文件带出处信息。"""
+    idx = json.loads((ROOT / "docs" / "data" / "hs" / "index.json").read_text(encoding="utf-8"))
+    meta = idx["meta"]
+    assert meta["sha256"] == "76af4db0b3af966ef4f95f4ffc6b4b2e34f1a95ef47f68e7299670a18b337d57"
+    assert meta["import_rows"] == meta["items"] == len(idx["items"]) == 8972
+    assert meta["export_rows"] == 102 and meta["export_unmatched"] == 0
+    assert "2025年第12号" in meta["source"] and meta["version"] == "2026-01-01"
+    ch = json.loads((ROOT / "docs" / "data" / "hs" / "ch" / "39.json").read_text(encoding="utf-8"))
+    it = ch["items"]["39269090"]
+    assert ch["meta"]["sha256"] == meta["sha256"]
+    assert it["mfn"] == {"rate": "10"} and it["general"] == {"rate": "80"}
+    assert [a["rate"] for a in it["agreements"]] == ["0", "5", "6.5", "6.9", "7", "8", "9.2"]
+    total = sum(len(json.loads(f.read_text(encoding="utf-8"))["items"]) for f in (ROOT / "docs" / "data" / "hs" / "ch").glob("*.json"))
+    assert total == 8972

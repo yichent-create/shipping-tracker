@@ -358,32 +358,86 @@
     $('#cus-no').onkeydown = (e) => { if (e.key === 'Enter') go(); };
   }
 
-  /* ---------- 申报要素查询（第一步：只给出查询入口，不抓取） ---------- */
+  /* ---------- 申报要素查询：税率来自《进出口税则（2026）》官方原件（离线数据，点查询时才加载） ---------- */
   const YMT = 'https://www.yunmaotong.net';
+  const HS = { index: null, ch: {} };
+  const hsJson = async (path) => { const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${path} ${r.status}`); return r.json(); };
+  const hsIndex = async () => (HS.index = HS.index || await hsJson('data/hs/index.json'));
+  const hsChapter = async (ch) => (HS.ch[ch] = HS.ch[ch] || await hsJson(`data/hs/ch/${ch}.json`));
+  const pctTxt = (r) => (r == null || r === '' ? '' : `${esc(r)}%`);
+  function rateCell(x) {
+    if (!x) return '—';
+    const parts = [];
+    if (x.rate != null) parts.push(pctTxt(x.rate));
+    if (x.provisional != null) parts.push(`<b>暂定 ${pctTxt(x.provisional)}</b>`);
+    if (x.notes) parts.push(...x.notes.map((n) => `<span class="muted">${esc(n)}</span>`));
+    return parts.join('<br>') || '—';
+  }
+  function ymtLinks(code10, code8) {
+    const d = code10 ? `<a href="${YMT}/hsCode/details?hs=${code10}&tn=${code8}" target="_blank" rel="noopener">云贸通 · ${code10} 详情</a>（需登录）`
+      : `<a href="${YMT}/IntelligentClassification" target="_blank" rel="noopener">云贸通 · 智能归类查询</a>（需登录；10 位编码请在那里选择）`;
+    return `<div class="rline"><span class="l">申报要素、监管条件：</span>${d}。<span class="muted">云贸通是第三方平台，本站只提供链接，不抓取其内容。</span></div>`;
+  }
+  function hsCard(it, meta, code10) {
+    const agr = it.agreements.length ? `<table class="mini"><tbody>${it.agreements.map((a) => `<tr><td class="n">${rateCell(a)}</td><td>${esc(a.parties)}</td></tr>`).join('')}</tbody></table>` : '—';
+    const exs = (it.ex || []).map((x) => `<div>· ex：${esc(x.name)}　${rateCell(x)}</div>`).join('');
+    const exp = (it.export || []).map((x) => `<div>${x.ex ? 'ex：' + esc(x.name) + '　' : ''}${rateCell(x)}</div>`).join('') || '<span class="muted">税则未列出口税率（不征出口关税）</span>';
+    return `<div class="result">
+      <div class="rt">${esc(it.code.slice(0, 4))}.${esc(it.code.slice(4))}　${esc(it.name)}</div>
+      <div class="muted" style="margin:-6px 0 8px">${it.path.map(esc).join(' › ')}</div>
+      <div class="tablebox"><table><tbody>
+        <tr><th>最惠国税率</th><td>${rateCell(it.mfn)}${exs ? `<div class="muted" style="margin-top:4px">部分商品暂定税率：</div>${exs}` : ''}</td></tr>
+        <tr><th>协定税率</th><td>${agr}</td></tr>
+        <tr><th>特惠税率</th><td>${it.special ? `${rateCell(it.special)}　${esc(it.special.parties)}` : '—'}</td></tr>
+        <tr><th>普通税率</th><td>${rateCell(it.general)}</td></tr>
+        <tr><th>出口税率</th><td>${exp}</td></tr>
+      </tbody></table></div>
+      ${ymtLinks(code10, it.code)}
+      <div class="muted">来源：<a href="${esc(meta.source_url)}" target="_blank" rel="noopener">${esc(meta.source)}</a>，${esc(meta.version)} 起实施。暂定税率年中可能调整，以海关最新公告为准；有暂定税率的按税则规定从低或优先适用。</div>
+    </div>`;
+  }
   function renderHs() {
     const el = $('#hs-body');
     el.innerHTML = `
       <div class="toolbar">
-        <input id="hs-q" placeholder="商品编码（例如 3926909090）或中文品名（例如 塑料制品）">
+        <input id="hs-q" placeholder="商品编码（例如 3926909090）或中文品名（例如 塑料）">
         <button id="hs-go" class="btn">查询</button>
       </div>
-      <div class="muted" style="margin:-4px 0 8px">查询内容只在你的浏览器里处理，不会上传到本站。关税、监管条件、申报要素请在下方网站查看；本站自己的离线查询（数据来自海关总署公开文件）正在准备。</div>
+      <div class="muted" style="margin:-4px 0 8px">税率来自国务院关税税则委员会发布的《进出口税则（2026）》（8 位税号）。申报要素和监管条件暂时链接到云贸通查看。查询只在你的浏览器里进行。</div>
       <div id="hs-result"></div>`;
+    const out = (h) => { $('#hs-result').innerHTML = h; };
+    const showCode = async (code) => {
+      const c8 = code.slice(0, 8);
+      out('<div class="empty">加载中…</div>');
+      let d;
+      try { d = await hsChapter(c8.slice(0, 2)); } catch (e) { out(`<div class="empty">没有第 ${esc(c8.slice(0, 2))} 章的数据（${esc(e.message)}）</div>`); return; }
+      const it = d.items[c8];
+      if (!it) {
+        const near = Object.keys(d.items).filter((k) => k.startsWith(c8.slice(0, 6))).slice(0, 20);
+        out(`<div class="result"><div>税则里没有 ${esc(c8)} 这个 8 位税号。</div>${near.length ? `<div class="rline">同一子目下的税号：${near.map((k) => `<a href="#" data-hs="${k}">${k}</a>`).join('、')}</div>` : ''}${ymtLinks('', c8)}</div>`);
+        bind();
+        return;
+      }
+      out(hsCard(it, d.meta, code.length === 10 ? code : ''));
+    };
+    const showName = async (q) => {
+      out('<div class="empty">加载中…</div>');
+      const idx = await hsIndex();
+      const hits = idx.items.filter(([, n, p]) => n.includes(q) || p.includes(q));
+      if (!hits.length) { out(`<div class="result">税则里没有找到包含“${esc(q)}”的商品名称。${ymtLinks('', '')}</div>`); return; }
+      out(`<div class="muted">找到 ${hits.length} 个税号${hits.length > 50 ? '，只显示前 50 个，请输入更具体的名称' : ''}：</div>
+        <div class="tablebox"><table><tbody>${hits.slice(0, 50).map(([c, n, p]) => `<tr><td><a href="#" data-hs="${c}">${c.slice(0, 4)}.${c.slice(4)}</a></td><td>${esc(n)}</td><td class="muted">${esc(p)}</td></tr>`).join('')}</tbody></table></div>`);
+      bind();
+    };
+    const bind = () => $('#hs-result').querySelectorAll('a[data-hs]').forEach((a) => { a.onclick = (e) => { e.preventDefault(); $('#hs-q').value = a.dataset.hs; showCode(a.dataset.hs); }; });
     const go = () => {
       const raw = $('#hs-q').value.trim();
       const code = raw.replace(/[\s.]/g, '');
-      if (!raw) { $('#hs-result').innerHTML = ''; return; }
-      let main, note = '';
-      if (/^\d{10}$/.test(code)) {
-        main = `<a href="${YMT}/hsCode/details?hs=${code}&tn=${code.slice(0, 8)}" target="_blank" rel="noopener">云贸通 · ${code} 详情</a>（关税、监管条件、申报要素；需要先登录云贸通）`;
-      } else if (/^\d+$/.test(code)) {
-        note = code.length < 10 ? `<div class="muted">输入的是 ${code.length} 位编码，详情页需要完整的 10 位编码；可以先到云贸通搜索。</div>` : '<div class="bad">编码超过 10 位，请核对</div>';
-        main = `<a href="${YMT}/IntelligentClassification" target="_blank" rel="noopener">云贸通 · 智能归类查询</a>（在页面上输入编码搜索）`;
-      } else {
-        main = `<a href="${YMT}/IntelligentClassification" target="_blank" rel="noopener">云贸通 · 智能归类查询</a>（在页面上输入“${esc(raw)}”搜索，选中编码后可看关税、监管条件、申报要素）`;
-      }
-      $('#hs-result').innerHTML = `<div class="result">${note}<div class="rline"><span class="l">去查询：</span><br>· ${main}</div>
-        <div class="muted">云贸通是第三方平台，本站只提供链接，不抓取、不转载其内容。</div></div>`;
+      if (!raw) { out(''); return; }
+      if (/^\d+$/.test(code)) {
+        if (code.length === 8 || code.length === 10) showCode(code);
+        else out(`<div class="result"><div class="bad">请输入 8 位或 10 位商品编码（现在是 ${code.length} 位）</div></div>`);
+      } else showName(raw).catch((e) => out(`<div class="empty">加载失败：${esc(e.message)}</div>`));
     };
     $('#hs-go').onclick = go;
     $('#hs-q').onkeydown = (e) => { if (e.key === 'Enter') go(); };

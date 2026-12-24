@@ -68,3 +68,5 @@ footer>.muted{text-align:center}
 tr.expired td{color:#9aa0ab}
 .tag.gray{background:#eceef2;color:#6b7385}
 .tag.warn{background:#fff3c4;color:#8a6100}
+table.mini td{padding:2px 8px 2px 0;border:0}
+table.mini td.n{white-space:nowrap}

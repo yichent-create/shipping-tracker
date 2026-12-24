@@ -16,7 +16,8 @@
 | 目的港（各国常用基本港，UN/LOCODE） | 本站整理：`scraper/data/base_ports.json`（非 SINO 提供） | 随代码更新 |
 | 空运目的地机场与三字代码（约 1,100 个国际大型机场） | [OurAirports](https://ourairports.com/data/)（公共领域） | 每月检查 |
 | PVG 出发空运航司报价（条数、航司、时效；价格需该货代同意后公开） | [kplsha.com 运价表](http://www.kplsha.com/TicketInfo.aspx?QYG=PVG&MDG=&HKGS=)（第三方货代公开页面） | 约每 12 小时 |
-| 申报要素查询入口（输入商品编码或中文品名，跳转查询） | 链接到 [云贸通](https://www.yunmaotong.net/IntelligentClassification)（第三方，需登录；robots 禁止抓取其 /netflowapi/，本站不抓取） | — |
+| 商品编码 / 品名查税率（最惠国、暂定、协定、特惠、普通、出口） | 《中华人民共和国进出口税则（2026）》官方原件，离线转换为 `docs/data/hs/`（见下文） | 每年随新版税则更新 |
+| 申报要素、监管条件 | 链接到 [云贸通](https://www.yunmaotong.net/IntelligentClassification)（第三方，需登录；robots 禁止抓取其 /netflowapi/，本站不抓取） | — |
 | 本公司海运报价（起运港→目的港、箱型、价格、船公司、有效期） | 仓库内报价表 `scraper/data/quotes/company.csv`（人工录入，见下文） | 改表后自动更新；过期/超 7 天标记每次运行刷新 |
 | 通关、箱货跟踪 | 只提供链接：[单一窗口通关全流程查询](https://swapp.singlewindow.cn/qspserver/sw/qsp/query/view/export?ngBasePath=https://swapp.singlewindow.cn:443/qspserver/)（滑块验证）、[四港物流宝](https://tracking.4portun.com/)（robots 禁止自动查询） | — |
 | 全球集装箱码头目录（约 1,200 个码头，含运营商、坐标、官网） | [SMDG 码头代码表](https://github.com/smdg-org/Terminal-Code-List) | 每天 |
@@ -46,6 +47,23 @@
 | 录入人 | 只填缩写，不超过 10 个字符，不要填全名或手机号 | ZS |
 
 格式错的行不会显示，网页上会列出“第几行、什么原因”。有效期止早于今天的行显示为灰色“已过期”；录入日期超过 7 天的显示黄色“录入超过 7 天”。
+
+## 税率数据（申报要素查询）
+
+- 原件：国务院关税税则委员会公告 2025 年第 12 号《中华人民共和国进出口税则（2026）》，2025-12-31 发布，2026-01-01 起实施。
+  - 下载地址：https://gss.mof.gov.cn/gzdt/zhengcefabu/202512/P020251231607833453633.pdf
+  - 文件大小 70,026,277 字节，共 1492 页
+  - SHA-256：`76af4db0b3af966ef4f95f4ffc6b4b2e34f1a95ef47f68e7299670a18b337d57`
+- 转换：`python scraper/tools/tariff_convert.py <原件.pdf> docs/data/hs`（需要 `pip install pdfplumber`，大约 6 分钟）。
+  - 输出 `index.json`（编码 + 名称，用于品名搜索）和 `ch/<章号>.json`（每章的完整税率）。
+  - 每个文件都带 `meta`，记录公告号、版本日期、SHA-256 和条目数。
+- 原件的进口税目共 8972 个（序号 1–8972 连续），出口税率表共 102 行，转换结果的条目数与原件一致。
+- 税率按原件原样保留：
+  - “∆” 后面的数字拆为暂定税率；
+  - 圈码脚注换成脚注原文，例如从量税、关税配额税率；
+  - “ex” 开头的部分商品暂定税率单独列出。
+- 税则里没有申报要素和监管条件，这两项暂时链接到云贸通查看。
+- 每年新版税则发布后，重新下载原件并运行转换，同时更新这里记录的公告号和 SHA-256。
 
 ## 运行方式
 

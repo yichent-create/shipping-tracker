@@ -7,6 +7,6 @@ workers_dev = true
 # Tang 在 Cloudflare 后台创建 KV 命名空间后，把它的 ID 填在这里（ID 不是机密）
 [[kv_namespaces]]
 binding = "QUOTES_KV"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "d86beaf8cec84391add55fa8dd638168"
 
 # GITHUB_TOKEN 是机密，只在 Cloudflare 后台 Settings → Variables and Secrets 里添加，不写进仓库

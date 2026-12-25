@@ -38,3 +38,12 @@ def test_phone():
 ])
 def test_guess_cus_type(raw, want):
     assert run(f"L.guessCusType({json.dumps(raw)})") == want
+
+
+def test_synonym_screw():
+    top = run("L.hsRank(IDX,'螺丝').slice(0,6).map(x=>x[0])")
+    assert sum(c.startswith("7318") for c in top) >= 3, top
+
+
+def test_synonym_plastic_bag():
+    assert run("L.hsRank(IDX,'塑料袋').map(x=>x[0])")[:2] == ["39232100", "39232900"]

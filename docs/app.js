@@ -511,7 +511,7 @@
       const idx = await hsIndex();
       const hits = window.ST.hsRank(idx, q);
       if (!hits.length) { out(`<div class="result">税则里没有找到包含“${esc(q)}”的商品名称。${ymtLinks('', '')}</div>`); return; }
-      out(`<div class="muted">找到 ${hits.length} 个税号${hits.length > 50 ? '，只显示最相关的前 50 个，可输入更具体的名称' : ''}（按相关程度排序：品名或品目标题含关键词的在前，同一章的排在一起）：</div>
+      out(`<div class="muted">找到 ${hits.length} 个税号${hits.length > 50 ? '，只显示最相关的前 50 个，可输入更具体的名称' : ''}（按相关程度排序：品名或品目标题含关键词的在前，同一章的排在一起）${(window.ST.SYN[q] || []).length ? `；已按税则用词“${esc(window.ST.SYN[q].join('、'))}”一并搜索` : ''}：</div>
         <div class="tablebox"><table><tbody>${hits.slice(0, 50).map(([c, n, p]) => `<tr><td><a href="#" data-hs="${c}">${c.slice(0, 4)}.${c.slice(4)}</a></td><td>${esc(n)}</td><td class="muted">${esc(p)}</td></tr>`).join('')}</tbody></table></div>`);
       bind();
     };

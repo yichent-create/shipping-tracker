@@ -105,3 +105,4 @@ section.card{scroll-margin-top:96px}
   table.plain{display:block;overflow-x:auto}
 }
 .grid2>*,.card{min-width:0}
+@media (max-width:640px){nav.jump{flex-wrap:wrap;overflow:visible;gap:6px}nav.jump a{font-size:12px;padding:3px 8px}}

@@ -75,3 +75,18 @@ table.mini td.n{white-space:nowrap}
 .qform form{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
 .qform .hp{position:absolute;left:-9999px;width:1px;height:1px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+/* 快速跳转导航（吸顶） */
+header{position:sticky;top:0;z-index:20}
+nav.jump{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;white-space:nowrap}
+nav.jump a{color:#dbe6ff;text-decoration:none;font-size:13px;padding:4px 10px;border-radius:14px;background:rgba(255,255,255,.08)}
+nav.jump a:hover{background:rgba(255,255,255,.2);color:#fff}
+section.card{scroll-margin-top:96px}
+/* 手机：输入框不撑破屏幕，表格横向滚动 */
+@media (max-width:760px){
+  .toolbar input[type=text],.toolbar input:not([type]),.toolbar select{min-width:0;width:100%;flex:1 1 100%}
+  .toolbar label{flex:1 1 100%}
+  .toolbar label select{min-width:0;flex:1}
+  .tablebox table{min-width:560px}
+  body{overflow-x:hidden}
+}
+@media (max-width:760px){header{position:static}section.card{scroll-margin-top:8px}}

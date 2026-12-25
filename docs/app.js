@@ -107,7 +107,7 @@
     const bad = q.skipped && q.skipped.length
       ? `<div class="qbad">报价表有 ${q.skipped.length} 行格式错误，未显示：${q.skipped.slice(0, 5).map((s) => `第 ${s.line} 行（${esc(s.reason)}）`).join('；')}${q.skipped.length > 5 ? ' 等' : ''}</div>` : '';
     const note = `<span class="muted">人工或网页录入，未经验证${q.latest_entry ? '，最近录入 ' + esc(q.latest_entry) : ''}，以实际询价为准</span>`;
-    if (!q.rows.length) return `${head} ${note}</div><div class="muted">报价表还没有录入任何报价。</div>${bad}`;
+    if (!q.rows.length) return `${head} ${note}</div><div class="muted">还没有录入报价，点下面的“+ 录入报价”添加。</div>${bad}`;
     const today = new Date().toLocaleDateString('sv-SE');  // 浏览器本地日期 YYYY-MM-DD
     const ago = (d) => (Date.parse(today) - Date.parse(d)) / 86400000;
     const rows = q.rows.filter((r) => r.pol === pol && (!pod || r.pod === pod))
@@ -184,7 +184,7 @@
     }
     const routes = schedConfigured().flatMap((v) => v.routes || []);
     el.innerHTML = `
-      <div class="notice"><b>"本公司报价"是我们自己录入的报价；"国家级参考价"是中国各港统一基准价（未分港口）</b>：参考价数据源按"中国 → 目的国"统计，同一国家各港口价格相同。来源是单一货代 SINO Shipping 的月度基准区间，不是船公司报价，实际以询价为准。目的港为本站整理的常用基本港。</div>
+      <div class="notice"><b>本公司报价</b>：我们自己录入的报价。<b>国家级参考价</b>：货代 SINO Shipping 每月公布的“中国 → 目的国”价格区间，国内各港相同，不是船公司报价，只供参考，实际以询价为准。</div>
       ${srcLine('sino', d.page, 'SINO Shipping Lane Tracker', d.month)}
       <div class="toolbar">
         <label>起运港 <select id="sea-pol">${ORIGINS.map((c) => `<option value="${c}">${esc(pn(c))}</option>`).join('')}</select></label>
@@ -331,12 +331,19 @@
     el.innerHTML = `
       <div class="toolbar"><input id="ves-q" placeholder="输入船名，例如 MAERSK ..."><button id="ves-go" class="btn">查询</button></div>
       <div id="ves-result"></div>
-      <div class="pending">· 当前位置：可先到 <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网</a> 输入船名查看；接入船讯网接口后，本页可显示关注船舶的位置。</div>
+      <div class="muted">船舶实时位置请到 <a href="https://www.shipxy.com/" target="_blank" rel="noopener" data-vcopy="1">船讯网</a> 查看：点查询后船名会自动复制，到船讯网粘贴即可。</div>
 `;
+    const copyName = (name) => {
+      if (!name || !(navigator.clipboard && window.isSecureContext)) return Promise.resolve(false);
+      return navigator.clipboard.writeText(name).then(() => true, () => false);
+    };
+    el.querySelector('a[data-vcopy]').onclick = () => { copyName($('#ves-q').value.trim()); };
     const go = () => {
       const q = $('#ves-q').value.trim().toLowerCase();
       if (!q) { $('#ves-result').innerHTML = ''; return; }
-      if (!conf.length) { $('#ves-result').innerHTML = `<div class="muted">本站暂无该船数据，可到 <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网</a> 查看。</div>`; return; }
+      const raw = $('#ves-q').value.trim();
+      const shipxy = (ok) => `<div class="rline">${ok ? `<span class="ok">已复制船名 ${esc(raw)}</span>，` : ''}到 <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网</a> 粘贴船名即可看到实时位置。</div>`;
+      if (!conf.length) { copyName(raw).then((ok) => { $('#ves-result').innerHTML = `<div class="result">本站还没有接入船期数据。${shipxy(ok)}</div>`; }); return; }
       const rows = calls.filter((c) => (c.vessel || '').toLowerCase().includes(q)).sort((a, b) => String(a.eta).localeCompare(String(b.eta)));
       $('#ves-result').innerHTML = rows.length
         ? `<div class="tablebox"><table><thead><tr><th>船名</th><th>港口</th><th>靠泊码头</th><th>预计到港</th><th>预计离港</th><th>航次</th><th>船公司</th></tr></thead><tbody>${rows.map((c) => `<tr><td>${esc(c.vessel)}</td><td>${esc(pn(c.port))}</td><td>${esc(c.terminal || '—')}${c.area ? ` <span class="tag">${esc(c.area)}</span>` : ''}</td><td>${dt(c.eta)}</td><td>${dt(c.etd)}</td><td>${esc(c.voyage_out || c.voyage_in || '—')}</td><td>${esc(c.carrier)}</td></tr>`).join('')}</tbody></table></div>`
@@ -372,7 +379,7 @@
       <div class="toolbar">
         <label><select id="cus-type"><option value="ctn">箱号</option><option value="bl">提单号</option><option value="dec">报关单号</option></select></label>
         <input id="cus-no" placeholder="例如 MSKU1234565、提单号或 18 位报关单号">
-        <button id="cus-go" class="btn">给出查询入口</button>
+        <button id="cus-go" class="btn">查询</button>
       </div>
       <div class="muted" style="margin:-4px 0 8px">号码只在你的浏览器里处理，不会上传到任何服务器。点下方链接时会自动复制号码，到官方网站直接粘贴即可；单一窗口的滑块验证、海关总署的图片验证码都需要你自己完成（本站不能代做）。</div>
       <div id="cus-result"></div>

@@ -17,7 +17,7 @@
 | 空运目的地机场与三字代码（约 1,100 个国际大型机场） | [OurAirports](https://ourairports.com/data/)（公共领域） | 每月检查 |
 | PVG 出发空运航司报价（条数、航司、时效；价格需该货代同意后公开） | [kplsha.com 运价表](http://www.kplsha.com/TicketInfo.aspx?QYG=PVG&MDG=&HKGS=)（第三方货代公开页面） | 约每 12 小时 |
 | 商品编码 / 品名查税率（最惠国、暂定、协定、特惠、普通、出口） | 《中华人民共和国进出口税则（2026）》官方原件，离线转换为 `docs/data/hs/`（见下文） | 每年随新版税则更新 |
-| 申报要素、监管条件 | 链接到海关总署政务服务平台“[通关参数](https://online.customs.gov.cn/ociswebserver/pages/cus/#/tgcs/index)”（官方，不用登录），点击时自动复制品目或 10 位编码；[云贸通](https://www.yunmaotong.net/IntelligentClassification)作为备用链接。海关页面的数据是加密加载的，属于保护措施，本站不批量抓取 | — |
+| 申报要素、监管条件 | 本站不显示，只给[云贸通](https://www.yunmaotong.net/IntelligentClassification)链接（需登录）。2026-12-25 按 Tang 要求去掉了海关总署“通关参数”的两个链接。海关该页面数据加密加载，本站从不抓取 | — |
 | 本公司海运报价（起运港→目的港、箱型、价格、船公司、有效期） | 仓库内报价表 `scraper/data/quotes/company.csv`（人工录入，见下文） | 改表后自动更新；过期/超 7 天标记每次运行刷新 |
 | 通关、箱货跟踪 | 只提供链接：[单一窗口通关全流程查询](https://swapp.singlewindow.cn/qspserver/sw/qsp/query/view/export?ngBasePath=https://swapp.singlewindow.cn:443/qspserver/)（滑块验证）、[四港物流宝](https://tracking.4portun.com/)（robots 禁止自动查询） | — |
 | 全球集装箱码头目录（约 1,200 个码头，含运营商、坐标、官网） | [SMDG 码头代码表](https://github.com/smdg-org/Terminal-Code-List) | 每天 |
@@ -108,10 +108,11 @@
 
 乱填的行用“已删除”列标成“是”（软删除），不要直接删掉，方便事后查看。
 
-## 税率数据（申报要素查询）
+## 税率数据（税率查询）
 
 - 原件：国务院关税税则委员会公告 2025 年第 12 号《中华人民共和国进出口税则（2026）》，2025-12-31 发布，2026-01-01 起实施。
-  - 下载地址：https://gss.mof.gov.cn/gzdt/zhengcefabu/202512/P020251231607833453633.pdf
+  - 公告页：https://gss.mof.gov.cn/gzdt/zhengcefabu/202512/t20251231_3981044.htm（页面上的来源链接指向这里）
+  - 原件 PDF（约 70MB，点击会直接下载）：https://gss.mof.gov.cn/gzdt/zhengcefabu/202512/P020251231607833453633.pdf
   - 文件大小 70,026,277 字节，共 1492 页
   - SHA-256：`76af4db0b3af966ef4f95f4ffc6b4b2e34f1a95ef47f68e7299670a18b337d57`
 - 转换：`python scraper/tools/tariff_convert.py <原件.pdf> docs/data/hs`（需要 `pip install pdfplumber`，大约 6 分钟）。
@@ -122,7 +123,7 @@
   - “∆” 后面的数字拆为暂定税率；
   - 圈码脚注换成脚注原文，例如从量税、关税配额税率；
   - “ex” 开头的部分商品暂定税率单独列出。
-- 税则里没有申报要素和监管条件。这两项链接到海关总署“通关参数”页：申报要素按 4 位品目查（“申报要素(规格型号)”），监管条件按 10 位编码查（“海关税则编号(HS编码)”，代码含义见“随附单证（监管证件）”）。该页面接口返回加密数据，所以不做离线全量数据。
+- 税则里没有申报要素和监管条件，本站不显示，只给云贸通链接。海关总署“通关参数”页（https://online.customs.gov.cn/ociswebserver/pages/cus/#/tgcs/index）接口返回加密数据，不抓取；2026-12-25 起页面上也不再放它的链接。
 - 通关查询：报关单号（18 位数字）链接到海关总署“[通关流转状态](https://online.customs.gov.cn/ociswebserver/pages/tglzzt/index.html)”（报关单号 + 图片验证码，不用登录），提单号仍用单一窗口。验证码由查询的人自己输入。
 - 每年新版税则发布后，重新下载原件并运行转换，同时更新这里记录的公告号和 SHA-256。
 

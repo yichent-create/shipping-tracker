@@ -432,13 +432,12 @@
     $('#cus-no').onkeydown = (e) => { if (e.key === 'Enter') go(); };
   }
 
-  /* ---------- 申报要素查询：税率来自《进出口税则（2026）》官方原件（离线数据，点查询时才加载） ---------- */
+  /* ---------- 税率查询：税率来自《进出口税则（2026）》官方原件（离线数据，点查询时才加载） ---------- */
   const YMT = 'https://www.yunmaotong.net';
   const HS = { index: null, ch: {} };
   const hsJson = async (path) => { const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${path} ${r.status}`); return r.json(); };
   const hsIndex = async () => (HS.index = HS.index || await hsJson('data/hs/index.json'));
   const hsChapter = async (ch) => (HS.ch[ch] = HS.ch[ch] || await hsJson(`data/hs/ch/${ch}.json`));
-  const CUS_PARAM = 'https://online.customs.gov.cn/ociswebserver/pages/cus/#/tgcs/index'; // 海关总署政务服务平台·通关参数（无需登录；数据由页面加密加载，本站只放链接）
   const pctTxt = (r) => (r == null || r === '' ? '' : `${esc(r)}%`);
   function rateCell(x) {
     if (!x) return '—';
@@ -448,19 +447,10 @@
     if (x.notes) parts.push(...x.notes.map((n) => `<span class="muted">${esc(n)}</span>`));
     return parts.join('<br>') || '—';
   }
-  function cusLinks(code8, code10) {
-    const head = code8.slice(0, 4);
-    const full = code10 || code8;
-    const L = (copy, text) => `<a href="${CUS_PARAM}" target="_blank" rel="noopener" data-cuscopy="${copy}">${text}</a>`;
-    return `<div class="rline"><span class="l">申报要素、监管条件（海关总署官方）：</span><br>
-      · ${L(head, `查申报要素（点击复制品目 ${head}）`)}：打开后点“申报要素(规格型号)”，左边选“商品编号”，粘贴 ${head} 后点搜索。<br>
-      · ${L(full, `查监管条件（点击复制编码 ${full}）`)}：打开后点“海关税则编号(HS编码)”，左边选“商品编号”，粘贴后点搜索，“监管条件代码”列的字母含义见“随附单证（监管证件）”。<br>
-      <span class="muted">海关总署政务服务平台不用登录。该页面的数据由海关加密加载，本站只提供链接，不抓取其内容。</span><span id="cus-copied-hs" class="ok"></span></div>`;
-  }
   function ymtLinks(code10, code8) {
     const d = code10 ? `<a href="${YMT}/hsCode/details?hs=${code10}&tn=${code8}" target="_blank" rel="noopener">云贸通 · ${code10} 详情</a>（需登录）`
       : `<a href="${YMT}/IntelligentClassification" target="_blank" rel="noopener">云贸通 · 智能归类查询</a>（需登录；10 位编码请在那里选择）`;
-    return `<div class="rline"><span class="l">备用查询：</span>${d}。<span class="muted">云贸通是第三方平台，本站只提供链接，不抓取其内容。</span></div>`;
+    return `<div class="rline"><span class="l">申报要素、监管条件：</span>本站不显示，可到 ${d} 查看。<span class="muted">云贸通是第三方平台，本站只提供链接，不抓取其内容。</span></div>`;
   }
   function hsCard(it, meta, code10) {
     const agr = it.agreements.length ? `<table class="mini"><tbody>${it.agreements.map((a) => `<tr><td class="n">${rateCell(a)}</td><td>${esc(a.parties)}</td></tr>`).join('')}</tbody></table>` : '—';
@@ -476,9 +466,8 @@
         <tr><th>普通税率</th><td>${rateCell(it.general)}</td></tr>
         <tr><th>出口税率</th><td>${exp}</td></tr>
       </tbody></table></div>
-      ${cusLinks(it.code, code10)}
       ${ymtLinks(code10, it.code)}
-      <div class="muted">来源：<a href="${esc(meta.source_url)}" target="_blank" rel="noopener">${esc(meta.source)}</a>，${esc(meta.version)} 起实施。税则按 8 位税号列税率，海关申报用 10 位编码：同一个 8 位税号下，不同 10 位编码可能适用不同的暂定税率或出口税率，以 10 位编码对应的海关规定为准。暂定税率年中可能调整，以海关最新公告为准。</div>
+      <div class="muted">来源：<a href="${esc(meta.source_page || meta.source_url)}" target="_blank" rel="noopener">${esc(meta.source)}</a>（财政部关税司公告页，原件 PDF 约 70MB，在公告页底部的附件里下载），${esc(meta.version)} 起实施。税则按 8 位税号列税率，海关申报用 10 位编码：同一个 8 位税号下，不同 10 位编码可能适用不同的暂定税率或出口税率，以 10 位编码对应的海关规定为准。暂定税率年中可能调整，以海关最新公告为准。</div>
     </div>`;
   }
   function renderHs() {
@@ -488,7 +477,7 @@
         <input id="hs-q" placeholder="商品编码（例如 3926909090）或中文品名（例如 塑料）">
         <button id="hs-go" class="btn">查询</button>
       </div>
-      <div class="muted" style="margin:-4px 0 8px">税率来自国务院关税税则委员会发布的《进出口税则（2026）》（8 位税号）；申报要素和监管条件给出海关总署官方查询页的链接，点击时自动复制编码。查询只在你的浏览器里进行。</div>
+      <div class="muted" style="margin:-4px 0 8px">输入商品编码或中文品名，显示《进出口税则（2026）》里的进口、出口税率（8 位税号）。本站不显示申报要素和监管条件，结果下方给出第三方平台的查询链接。</div>
       <div id="hs-result"></div>`;
     const out = (h) => { $('#hs-result').innerHTML = h; };
     const showCode = async (code) => {
@@ -504,7 +493,6 @@
         return;
       }
       out(hsCard(it, d.meta, code.length === 10 ? code : ''));
-      bindCopy();
     };
     const showName = async (q) => {
       out('<div class="empty">加载中…</div>');
@@ -515,14 +503,6 @@
         <div class="tablebox"><table><tbody>${hits.slice(0, 50).map(([c, n, p]) => `<tr><td><a href="#" data-hs="${c}">${c.slice(0, 4)}.${c.slice(4)}</a></td><td>${esc(n)}</td><td class="muted">${esc(p)}</td></tr>`).join('')}</tbody></table></div>`);
       bind();
     };
-    const bindCopy = () => $('#hs-result').querySelectorAll('a[data-cuscopy]').forEach((a) => {
-      a.onclick = () => {
-        const v = a.dataset.cuscopy;
-        const done = (ok) => { const m = $('#cus-copied-hs'); if (m) m.textContent = ok ? ` 已复制 ${v}，到海关页面粘贴（Ctrl+V）即可` : ` 复制失败，请手动输入 ${v}`; };
-        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(() => done(true), () => done(false));
-        else done(false);
-      };
-    });
     const bind = () => $('#hs-result').querySelectorAll('a[data-hs]').forEach((a) => { a.onclick = (e) => { e.preventDefault(); $('#hs-q').value = a.dataset.hs; showCode(a.dataset.hs); }; });
     const go = () => {
       const raw = $('#hs-q').value.trim();

@@ -457,7 +457,7 @@
     else if (ok8) lk = `<a href="${LKC}/hscode.html?code=${code8}&name=" target="_blank" rel="noopener">立刻查 · ${code8} 下的 10 位编码</a>（不用登录），在列表里点“申报要素 · 查看”`;
     else lk = `<a href="${LKC}/hscode.html" target="_blank" rel="noopener">立刻查 · HS 编码查询</a>（不用登录）`;
     const y = code10 ? `<a href="${YMT}/hsCode/details?hs=${code10}&tn=${code8}" target="_blank" rel="noopener">云贸通</a>` : `<a href="${YMT}/IntelligentClassification" target="_blank" rel="noopener">云贸通</a>`;
-    return `<div class="rline"><span class="l">申报要素、监管条件：</span>${lk}。<br><span class="muted">立刻查（苏州立刻电子商务）、${y}（备用，需登录）都是第三方平台，本站只提供链接，不复制其内容；以海关最新规定为准。</span></div>`;
+    return `<div class="rline"><span class="l">申报要素、监管条件：</span>${lk}。<br><span class="muted">立刻查（苏州立刻电子商务）、${y}（备用，需登录）都是第三方平台，内容版权归各平台，本站只提供链接、不复制其内容；以海关最新规定为准。</span></div>`;
   }
   function hsCard(it, meta, code10) {
     const agr = it.agreements.length ? `<table class="mini"><tbody>${it.agreements.map((a) => `<tr><td class="n">${rateCell(a)}</td><td>${esc(a.parties)}</td></tr>`).join('')}</tbody></table>` : '—';

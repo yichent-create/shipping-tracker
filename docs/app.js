@@ -128,36 +128,51 @@
   function renderQuoteForm() {
     const box = $('#quote-form-box');
     const today = new Date().toLocaleDateString('sv-SE');
-    const pods = [];
-    for (const lst of Object.values(DATA.base_ports || {})) for (const p of lst) pods.push(p);
-    pods.sort((a, b) => a.locode.localeCompare(b.locode));
+    // 目的港按国家分组（国家名取自参考价数据），组内按港名
+    const cname = Object.fromEntries(((DATA.sino || {}).rows || []).map((r) => [r.slug, r.name]));
+    const groups = Object.entries(DATA.base_ports || {}).filter(([, l]) => l && l.length)
+      .map(([slug, l]) => [cname[slug] || slug, [...l].sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'))])
+      .sort((a, b) => a[0].localeCompare(b[0], 'zh-CN'));
+    const d0 = new Date();
+    const monthEnd = new Date(d0.getFullYear(), d0.getMonth() + 1, 0).toLocaleDateString('sv-SE');
     box.innerHTML = `<details class="qform"><summary>＋ 录入报价</summary>
       ${QUOTE_API ? '' : '<div class="qbad">录入功能还在开通中（需要先完成 Cloudflare 设置），暂时不能提交。</div>'}
       <form id="qf" autocomplete="off">
         <label>起运港 <select name="pol">${ORIGINS.map((c) => `<option value="${c}">${esc(pn(c))}</option>`).join('')}</select></label>
-        <label>目的港 <select name="pod">${pods.map((p) => `<option value="${esc(p.locode)}">${esc(p.name)} ${esc(p.locode)}</option>`).join('')}</select></label>
+        <label>目的港 <select name="pod">${groups.map(([c, l]) => `<optgroup label="${esc(c)}">${l.map((p) => `<option value="${esc(p.locode)}">${esc(p.name)} ${esc(p.locode)}</option>`).join('')}</optgroup>`).join('')}</select></label>
         <label>箱型 <select name="container">${QUOTE_BOXES.map((b) => `<option>${b}</option>`).join('')}</select></label>
         <label>价格 <input name="price" inputmode="decimal" required placeholder="例如 1850" size="8"></label>
         <label>币种 <select name="currency"><option>USD</option><option>CNY</option><option>EUR</option></select></label>
         <label>船公司 <input name="carrier" maxlength="30" size="10" placeholder="可空"></label>
-        <label>有效期 <input type="date" name="valid_from" required value="${today}"> 至 <input type="date" name="valid_to" required></label>
+        <label>有效期 <input type="date" name="valid_from" required value="${today}"> 至 <input type="date" name="valid_to" required value="${monthEnd}"></label>
         <label>录入人 <input name="by" maxlength="10" size="6" required placeholder="缩写"></label>
         <input name="website" class="hp" tabindex="-1" aria-hidden="true">
         <button class="btn" ${QUOTE_API ? '' : 'disabled'}>提交</button>
       </form>
-      <div id="qf-msg" class="muted">提交后几分钟内显示。网页只能新增报价；如需删除或修改，请联系管理员。录入人只填缩写，不要填姓名或手机号。</div>
+      <div id="qf-msg" class="muted">打开时会自动带入上面选中的起运港和目的港，有效期默认到本月底。提交后几分钟内显示。网页只能新增报价；如需删除或修改，请联系管理员。录入人只填缩写，不要填姓名或手机号。</div>
     </details>`;
+    // 展开表单时带入海运区当前选择的起运港 / 目的港
+    const qf = $('#qf');
+    box.querySelector('details').addEventListener('toggle', (ev) => {
+      if (!ev.target.open) return;
+      const pol = $('#sea-pol') && $('#sea-pol').value;
+      const pod = (($('#sea-pod') && $('#sea-pod').value) || '').split('|')[1];
+      if (pol) qf.pol.value = pol;
+      if (pod && [...qf.pod.options].some((o) => o.value === pod)) qf.pod.value = pod;
+    });
     $('#qf').onsubmit = async (e) => {
       e.preventDefault();
       if (!QUOTE_API) return;
       const body = Object.fromEntries(new FormData(e.target).entries());
       const msg = $('#qf-msg');
+      body.price = String(body.price || '').replace(/[,，\s]/g, '');
+      if (body.valid_to && body.valid_from && body.valid_to < body.valid_from) { msg.innerHTML = '<span class="bad">有效期止早于有效期起，请检查日期</span>'; return; }
       msg.textContent = '提交中…';
       try {
         const r = await fetch(QUOTE_API + '/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         const j = await r.json();
         msg.innerHTML = j.ok ? `<span class="ok">已提交（编号 ${esc(j.id)}），几分钟后刷新页面即可看到。</span>` : `<span class="bad">未提交：${esc(j.error || r.status)}</span>`;
-        if (j.ok) e.target.reset();
+        if (j.ok) { const keep = { pol: qf.pol.value, pod: qf.pod.value, by: qf.by.value }; e.target.reset(); qf.pol.value = keep.pol; qf.pod.value = keep.pod; qf.by.value = keep.by; }
       } catch (err) {
         msg.innerHTML = `<span class="bad">提交失败：${esc(err.message)}。请稍后重试。</span>`;
       }
@@ -481,7 +496,7 @@
     const el = $('#hs-body');
     el.innerHTML = `
       <div class="toolbar">
-        <input id="hs-q" placeholder="商品编码（例如 3926909090）或中文品名（例如 塑料）">
+        <input id="hs-q" placeholder="商品编码（4–10 位，例如 3926 或 3926909090）或中文品名（例如 塑料）">
         <button id="hs-go" class="btn">查询</button>
       </div>
       <div class="muted" style="margin:-4px 0 8px">输入商品编码或中文品名，显示《进出口税则（2026）》里的进口、出口税率（8 位税号）。申报要素和监管条件点结果下方的“立刻查”链接查看（第三方网站，不用登录）。</div>
@@ -510,6 +525,16 @@
         <div class="tablebox"><table><tbody>${hits.slice(0, 50).map(([c, n, p]) => `<tr><td><a href="#" data-hs="${c}">${c.slice(0, 4)}.${c.slice(4)}</a></td><td>${esc(n)}</td><td class="muted">${esc(p)}</td></tr>`).join('')}</tbody></table></div>`);
       bind();
     };
+    const showPrefix = async (pre) => {
+      out('<div class="empty">加载中…</div>');
+      const idx = await hsIndex();
+      const hits = idx.items.filter(([c]) => c.startsWith(pre));
+      const head = (idx.headings || {})[pre.slice(0, 4)];
+      if (!hits.length) { out(`<div class="result">税则里没有以 ${esc(pre)} 开头的税号，请核对。</div>`); return; }
+      out(`<div class="muted">${esc(pre.length > 4 ? pre.slice(0, 4) + '.' + pre.slice(4) : pre)}${head ? '（品目：' + esc(head) + '）' : ''}：共 ${hits.length} 个 8 位税号，点编码看税率和申报要素链接：</div>
+        <div class="tablebox"><table><tbody>${hits.map(([c, n, p]) => `<tr><td><a href="#" data-hs="${c}">${c.slice(0, 4)}.${c.slice(4)}</a></td><td>${esc(n)}</td><td class="muted">${esc(p)}</td></tr>`).join('')}</tbody></table></div>`);
+      bind();
+    };
     const bind = () => $('#hs-result').querySelectorAll('a[data-hs]').forEach((a) => { a.onclick = (e) => { e.preventDefault(); $('#hs-q').value = a.dataset.hs; showCode(a.dataset.hs); }; });
     const go = () => {
       const raw = $('#hs-q').value.trim();
@@ -517,7 +542,8 @@
       if (!raw) { out(''); return; }
       if (/^\d+$/.test(code)) {
         if (code.length === 8 || code.length === 10) showCode(code);
-        else out(`<div class="result"><div class="bad">请输入 8 位或 10 位商品编码（现在是 ${code.length} 位）</div></div>`);
+        else if (code.length === 4 || code.length === 6) showPrefix(code).catch((e) => out(`<div class="empty">加载失败：${esc(e.message)}</div>`));
+        else out(`<div class="result"><div class="bad">请输入 4、6、8 或 10 位商品编码（现在是 ${code.length} 位）</div></div>`);
       } else showName(raw).catch((e) => out(`<div class="empty">加载失败：${esc(e.message)}</div>`));
     };
     $('#hs-go').onclick = go;

@@ -90,3 +90,18 @@ section.card{scroll-margin-top:96px}
   body{overflow-x:hidden}
 }
 @media (max-width:760px){header{position:static}section.card{scroll-margin-top:8px}}
+/* 海运参考价：电脑显示表格，手机显示卡片 */
+.cards{display:none}
+.pcard{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.pcard.est{color:#666;font-style:italic}
+.pcard .pc1{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.pcard .pc2{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.pcard .pc3{font-size:12px;color:#666;margin-top:4px}
+.scrollx{overflow-x:auto}
+.hint{padding:10px 0}
+@media (max-width:640px){
+  .wide-only{display:none}
+  .cards{display:block;max-height:560px;overflow:auto}
+  table.plain{display:block;overflow-x:auto}
+}
+.grid2>*,.card{min-width:0}

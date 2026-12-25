@@ -359,18 +359,18 @@
     el.innerHTML = `
       <div class="toolbar"><input id="ves-q" placeholder="输入船名，例如 MAERSK ..."><button id="ves-go" class="btn">查询</button></div>
       <div id="ves-result"></div>
-      <div class="muted">船舶实时位置请到 <a href="https://www.shipxy.com/" target="_blank" rel="noopener" data-vcopy="1">船讯网</a> 查看：点查询后船名会自动复制，到船讯网粘贴即可。</div>
+      <div class="muted">船舶实时位置请到 <a href="https://www.shipxy.com/" target="_blank" rel="noopener" data-vcopy="1">船讯网</a> 或 <a href="https://www.weiyun001.com/shipLocate" target="_blank" rel="noopener" data-vcopy="1">维运网 · 船舶定位</a> 查看：点查询后船名会自动复制，到那里粘贴即可（第三方网站，本站只提供链接）。</div>
 `;
     const copyName = (name) => {
       if (!name || !(navigator.clipboard && window.isSecureContext)) return Promise.resolve(false);
       return navigator.clipboard.writeText(name).then(() => true, () => false);
     };
-    el.querySelector('a[data-vcopy]').onclick = () => { copyName($('#ves-q').value.trim()); };
+    el.querySelectorAll('a[data-vcopy]').forEach((a) => { a.onclick = () => { copyName($('#ves-q').value.trim()); }; });
     const go = () => {
       const q = $('#ves-q').value.trim().toLowerCase();
       if (!q) { $('#ves-result').innerHTML = ''; return; }
       const raw = $('#ves-q').value.trim();
-      const shipxy = (ok) => `<div class="rline">${ok ? `<span class="ok">已复制船名 ${esc(raw)}</span>，` : ''}到 <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网</a> 粘贴船名即可看到实时位置。</div>`;
+      const shipxy = (ok) => `<div class="rline">${ok ? `<span class="ok">已复制船名 ${esc(raw)}</span>，` : ''}到 <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网</a> 或 <a href="https://www.weiyun001.com/shipLocate" target="_blank" rel="noopener">维运网 · 船舶定位</a> 粘贴船名即可看到实时位置。</div>`;
       if (!conf.length) { copyName(raw).then((ok) => { $('#ves-result').innerHTML = `<div class="result">本站还没有接入船期数据。${shipxy(ok)}</div>`; }); return; }
       const rows = calls.filter((c) => (c.vessel || '').toLowerCase().includes(q)).sort((a, b) => String(a.eta).localeCompare(String(b.eta)));
       $('#ves-result').innerHTML = rows.length

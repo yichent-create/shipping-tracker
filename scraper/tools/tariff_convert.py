@@ -215,6 +215,17 @@ def _agreements(words: list[tuple]) -> list[dict]:
     return out
 
 
+def headings(items: dict) -> dict:
+    """4 位品目 -> 品目标题（供品名搜索按"品目标题命中"排序）。"""
+    out: dict[str, str] = {}
+    for c8, it in items.items():
+        p = it.get("path") or []
+        m = re.match(r"^\d\d\.\d\d (.+)$", p[0]) if p else None
+        if m:
+            out.setdefault(c8[:4], m.group(1))
+    return out
+
+
 def main() -> None:
     pdf_path, out = Path(sys.argv[1]), Path(sys.argv[2])
     sha = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
@@ -227,7 +238,8 @@ def main() -> None:
     for ch, d in chapters.items():
         (out / "ch" / f"{ch}.json").write_text(json.dumps({"meta": meta, "items": d}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     index = [[c8, it["name"], (it["path"][-1] if it["path"] else "")] for c8, it in items.items()]
-    (out / "index.json").write_text(json.dumps({"meta": meta, "items": index}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (out / "index.json").write_text(json.dumps({"meta": meta, "items": index, "headings": headings(items)},
+                                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps(meta, ensure_ascii=False))
 
 

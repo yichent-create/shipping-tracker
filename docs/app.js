@@ -42,7 +42,7 @@
   function srcLine(statusKey, url, label, period) {
     const st = (DATA.status || {})[statusKey] || {};
     let state;
-    if (st.ok) state = `<span class="ok">● 正常</span> 数据更新于 ${esc(st.time)}`;
+    if (st.ok) state = `<span class="ok">● 正常</span>（自动定期检查）· 上次数据变化 ${esc(st.time)}`;
     else if (st.time) state = `<span class="bad">● 过期</span> 最近一次抓取失败（${esc(st.time)}），显示的是 ${esc(st.last_ok || '更早')} 的数据`;
     else state = '<span class="muted">尚未抓取</span>';
     return `<div class="muted" style="margin:-4px 0 10px">来源：<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>${period ? ' · 数据期：' + esc(period) : ''} · ${state}${statusKey.startsWith('sse') || statusKey === 'drewry' || statusKey === 'sino' ? periodStale(period) : ''}</div>`;
@@ -107,7 +107,7 @@
     const bad = q.skipped && q.skipped.length
       ? `<div class="qbad">报价表有 ${q.skipped.length} 行格式错误，未显示：${q.skipped.slice(0, 5).map((s) => `第 ${s.line} 行（${esc(s.reason)}）`).join('；')}${q.skipped.length > 5 ? ' 等' : ''}</div>` : '';
     const note = `<span class="muted">人工或网页录入，未经验证${q.latest_entry ? '，最近录入 ' + esc(q.latest_entry) : ''}，以实际询价为准</span>`;
-    if (!q.rows.length) return `${head} ${note}</div><div class="muted">报价表还没有录入任何报价。</div>${bad}`;
+    if (!q.rows.length) return `${head} ${note}</div><div class="muted">还没有录入报价，点下面的“+ 录入报价”添加。</div>${bad}`;
     const today = new Date().toLocaleDateString('sv-SE');  // 浏览器本地日期 YYYY-MM-DD
     const ago = (d) => (Date.parse(today) - Date.parse(d)) / 86400000;
     const rows = q.rows.filter((r) => r.pol === pol && (!pod || r.pod === pod))
@@ -184,7 +184,7 @@
     }
     const routes = schedConfigured().flatMap((v) => v.routes || []);
     el.innerHTML = `
-      <div class="notice"><b>"本公司报价"是我们自己录入的报价；"国家级参考价"是中国各港统一基准价（未分港口）</b>：参考价数据源按"中国 → 目的国"统计，同一国家各港口价格相同。来源是单一货代 SINO Shipping 的月度基准区间，不是船公司报价，实际以询价为准。目的港为本站整理的常用基本港。</div>
+      <div class="notice"><b>本公司报价</b>：我们自己录入的报价。<b>国家级参考价</b>：货代 SINO Shipping 每月公布的“中国 → 目的国”价格区间，国内各港相同，不是船公司报价，只供参考，实际以询价为准。</div>
       ${srcLine('sino', d.page, 'SINO Shipping Lane Tracker', d.month)}
       <div class="toolbar">
         <label>起运港 <select id="sea-pol">${ORIGINS.map((c) => `<option value="${c}">${esc(pn(c))}</option>`).join('')}</select></label>
@@ -238,11 +238,15 @@
         return;
       }
       const slugs = [...new Set(list.map((x) => x.slug))];
-      $('#sea-result').innerHTML = slugs.length ? `<div class="tablebox"><table><thead><tr><th>目的国</th><th>常用基本港</th><th class="n">20GP</th><th class="n">40GP</th><th class="n">大约航程</th><th>数据性质</th></tr></thead><tbody>${slugs.map((s) => {
+      $('#sea-result').innerHTML = slugs.length ? `<div class="tablebox wide-only"><table><thead><tr><th>目的国</th><th>常用基本港</th><th class="n">20GP</th><th class="n">40GP</th><th class="n">大约航程</th><th>数据性质</th></tr></thead><tbody>${slugs.map((s) => {
         const r = bySlug[s];
         const ps = (ports[s] || []).map((p) => `${p.name} ${p.locode}`).join('、') || '内陆国 / 无常用基本港';
         return `<tr${r.provenance_cn === '实测' ? '' : ' class="est"'}><td>${esc(r.name)}</td><td>${esc(ps)}</td><td class="n">${rng(r.sea_20gp)}</td><td class="n">${rng(r.sea_40gp)}</td><td class="n">${days(r.transit_sea)}</td><td>${provTag(r.provenance_cn)}</td></tr>`;
-      }).join('')}</tbody></table></div><div class="muted" style="margin-top:6px">单位：美元/箱；有效期：${esc(d.month)} 月度基准价，非确定报价。灰色斜体为推算数据。</div>` : '<div class="empty">没有符合条件的目的港</div>';
+      }).join('')}</tbody></table></div><div class="cards">${slugs.map((s) => {
+        const r = bySlug[s];
+        const ps = (ports[s] || []).map((p) => `${p.name} ${p.locode}`).join('、') || '内陆国 / 无常用基本港';
+        return `<div class="pcard${r.provenance_cn === '实测' ? '' : ' est'}"><div class="pc1"><b>${esc(r.name)}</b> ${provTag(r.provenance_cn)}</div><div class="pc2"><span>20GP <b>${rng(r.sea_20gp)}</b></span><span>40GP <b>${rng(r.sea_40gp)}</b></span></div><div class="pc3">航程 ${days(r.transit_sea)} · ${esc(ps)}</div></div>`;
+      }).join('')}</div><div class="muted" style="margin-top:6px">单位：美元/箱；有效期：${esc(d.month)} 月度基准价，非确定报价。灰色斜体为推算数据。</div>` : '<div class="empty">没有符合条件的目的港</div>';
     };
     renderQuoteForm(draw);
     $('#sea-q').oninput = draw;
@@ -303,7 +307,7 @@
     const draw = () => {
       const code = $('#air-dest').value;
       const a = aps.find((x) => x.iata === code);
-      if (!a) { $('#air-result').innerHTML = ''; return; }
+      if (!a) { $('#air-result').innerHTML = '<div class="muted hint">↑ 在上面搜城市或机场代码（例如 法兰克福、LAX），选好目的地后显示空运基准价和航司报价。</div>'; return; }
       const r = czh[a.country];
       const has = r && r.air_perkg != null;
       const est = has && r.provenance_air_cn !== '实测';
@@ -331,12 +335,19 @@
     el.innerHTML = `
       <div class="toolbar"><input id="ves-q" placeholder="输入船名，例如 MAERSK ..."><button id="ves-go" class="btn">查询</button></div>
       <div id="ves-result"></div>
-      <div class="pending">· 当前位置：可先到 <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网</a> 输入船名查看；接入船讯网接口后，本页可显示关注船舶的位置。</div>
+      <div class="muted">船舶实时位置请到 <a href="https://www.shipxy.com/" target="_blank" rel="noopener" data-vcopy="1">船讯网</a> 查看：点查询后船名会自动复制，到船讯网粘贴即可。</div>
 `;
+    const copyName = (name) => {
+      if (!name || !(navigator.clipboard && window.isSecureContext)) return Promise.resolve(false);
+      return navigator.clipboard.writeText(name).then(() => true, () => false);
+    };
+    el.querySelector('a[data-vcopy]').onclick = () => { copyName($('#ves-q').value.trim()); };
     const go = () => {
       const q = $('#ves-q').value.trim().toLowerCase();
       if (!q) { $('#ves-result').innerHTML = ''; return; }
-      if (!conf.length) { $('#ves-result').innerHTML = `<div class="muted">本站暂无该船数据，可到 <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网</a> 查看。</div>`; return; }
+      const raw = $('#ves-q').value.trim();
+      const shipxy = (ok) => `<div class="rline">${ok ? `<span class="ok">已复制船名 ${esc(raw)}</span>，` : ''}到 <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网</a> 粘贴船名即可看到实时位置。</div>`;
+      if (!conf.length) { copyName(raw).then((ok) => { $('#ves-result').innerHTML = `<div class="result">本站还没有接入船期数据。${shipxy(ok)}</div>`; }); return; }
       const rows = calls.filter((c) => (c.vessel || '').toLowerCase().includes(q)).sort((a, b) => String(a.eta).localeCompare(String(b.eta)));
       $('#ves-result').innerHTML = rows.length
         ? `<div class="tablebox"><table><thead><tr><th>船名</th><th>港口</th><th>靠泊码头</th><th>预计到港</th><th>预计离港</th><th>航次</th><th>船公司</th></tr></thead><tbody>${rows.map((c) => `<tr><td>${esc(c.vessel)}</td><td>${esc(pn(c.port))}</td><td>${esc(c.terminal || '—')}${c.area ? ` <span class="tag">${esc(c.area)}</span>` : ''}</td><td>${dt(c.eta)}</td><td>${dt(c.etd)}</td><td>${esc(c.voyage_out || c.voyage_in || '—')}</td><td>${esc(c.carrier)}</td></tr>`).join('')}</tbody></table></div>`
@@ -371,8 +382,8 @@
     el.innerHTML = `
       <div class="toolbar">
         <label><select id="cus-type"><option value="ctn">箱号</option><option value="bl">提单号</option><option value="dec">报关单号</option></select></label>
-        <input id="cus-no" placeholder="例如 MSKU1234565、提单号或 18 位报关单号">
-        <button id="cus-go" class="btn">给出查询入口</button>
+        <input id="cus-no" placeholder="输入箱号、提单号或 18 位报关单号，类型会自动识别">
+        <button id="cus-go" class="btn">查询</button>
       </div>
       <div class="muted" style="margin:-4px 0 8px">号码只在你的浏览器里处理，不会上传到任何服务器。点下方链接时会自动复制号码，到官方网站直接粘贴即可；单一窗口的滑块验证、海关总署的图片验证码都需要你自己完成（本站不能代做）。</div>
       <div id="cus-result"></div>
@@ -408,6 +419,14 @@
       const done = (ok) => { $('#cus-copied').innerHTML = ok ? `<span class="ok">已复制 ${esc(no)}，到打开的网站里粘贴（Ctrl+V）即可</span>` : `复制失败，请手动复制：${esc(no)}`; };
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(no).then(() => done(true), () => done(false));
       else done(false);
+    };
+    // 按输入自动切换类型；用户手动改过下拉框后不再自动切换（直到清空输入）
+    let manual = false;
+    $('#cus-type').onchange = () => { manual = true; };
+    $('#cus-no').oninput = () => {
+      const t = window.ST.guessCusType($('#cus-no').value);
+      if (!t) { manual = false; return; }
+      if (!manual) $('#cus-type').value = t;
     };
     $('#cus-go').onclick = go;
     $('#cus-no').onkeydown = (e) => { if (e.key === 'Enter') go(); };
@@ -490,9 +509,9 @@
     const showName = async (q) => {
       out('<div class="empty">加载中…</div>');
       const idx = await hsIndex();
-      const hits = idx.items.filter(([, n, p]) => n.includes(q) || p.includes(q));
+      const hits = window.ST.hsRank(idx, q);
       if (!hits.length) { out(`<div class="result">税则里没有找到包含“${esc(q)}”的商品名称。${ymtLinks('', '')}</div>`); return; }
-      out(`<div class="muted">找到 ${hits.length} 个税号${hits.length > 50 ? '，只显示前 50 个，请输入更具体的名称' : ''}：</div>
+      out(`<div class="muted">找到 ${hits.length} 个税号${hits.length > 50 ? '，只显示最相关的前 50 个，可输入更具体的名称' : ''}（按相关程度排序：品名或品目标题含关键词的在前，同一章的排在一起）${(window.ST.SYN[q] || []).length ? `；已按税则用词“${esc(window.ST.SYN[q].join('、'))}”一并搜索` : ''}：</div>
         <div class="tablebox"><table><tbody>${hits.slice(0, 50).map(([c, n, p]) => `<tr><td><a href="#" data-hs="${c}">${c.slice(0, 4)}.${c.slice(4)}</a></td><td>${esc(n)}</td><td class="muted">${esc(p)}</td></tr>`).join('')}</tbody></table></div>`);
       bind();
     };

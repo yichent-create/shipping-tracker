@@ -75,3 +75,34 @@ table.mini td.n{white-space:nowrap}
 .qform form{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
 .qform .hp{position:absolute;left:-9999px;width:1px;height:1px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+/* 快速跳转导航（吸顶） */
+header{position:sticky;top:0;z-index:20}
+nav.jump{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;white-space:nowrap}
+nav.jump a{color:#dbe6ff;text-decoration:none;font-size:13px;padding:4px 10px;border-radius:14px;background:rgba(255,255,255,.08)}
+nav.jump a:hover{background:rgba(255,255,255,.2);color:#fff}
+section.card{scroll-margin-top:96px}
+/* 手机：输入框不撑破屏幕，表格横向滚动 */
+@media (max-width:760px){
+  .toolbar input[type=text],.toolbar input:not([type]),.toolbar select{min-width:0;width:100%;flex:1 1 100%}
+  .toolbar label{flex:1 1 100%}
+  .toolbar label select{min-width:0;flex:1}
+  .tablebox table{min-width:560px}
+  body{overflow-x:hidden}
+}
+@media (max-width:760px){header{position:static}section.card{scroll-margin-top:8px}}
+/* 海运参考价：电脑显示表格，手机显示卡片 */
+.cards{display:none}
+.pcard{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.pcard.est{color:#666;font-style:italic}
+.pcard .pc1{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.pcard .pc2{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.pcard .pc3{font-size:12px;color:#666;margin-top:4px}
+.scrollx{overflow-x:auto}
+.hint{padding:10px 0}
+@media (max-width:640px){
+  .wide-only{display:none}
+  .cards{display:block;max-height:560px;overflow:auto}
+  table.plain{display:block;overflow-x:auto}
+}
+.grid2>*,.card{min-width:0}
+@media (max-width:640px){nav.jump{flex-wrap:wrap;overflow:visible;gap:6px}nav.jump a{font-size:12px;padding:3px 8px}}

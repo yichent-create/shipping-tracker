@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>航运数据看板 · 海运 / 空运运价 · 船名查询 · 通关查询</title>
+<title>航运数据看板 · 海运 / 空运运价 · 船名查询 · 申报要素 · 通关查询</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,9 +11,10 @@
   <div class="wrap head">
     <div>
       <h1>航运数据看板</h1>
-      <div class="sub">海运价格 · 空运价格 · 船名查询 · 通关查询　<span id="updated">加载中…</span></div>
+      <div class="sub"><span id="updated">加载中…</span></div>
     </div>
   </div>
+  <nav class="wrap jump"><a href="#sea">海运价格</a><a href="#air">空运价格</a><a href="#vessel">船名查询</a><a href="#hs">申报要素</a><a href="#customs">通关查询</a></nav>
 </header>
 
 <main class="wrap">
@@ -49,13 +50,14 @@
         <tr><td>船期、靠泊码头、中转港</td><td>船公司官方 DCSA 船期接口</td><td>实时</td><td>约每 12 小时（需船公司免费 API Key，可选）</td></tr>
         <tr><td>码头目录</td><td><a href="https://github.com/smdg-org/Terminal-Code-List" target="_blank" rel="noopener">SMDG 码头代码表</a></td><td>不定期</td><td>每天检查</td></tr>
       </table>
-      <div id="status-table" style="margin-top:10px"></div>
+      <div id="status-table" class="scrollx" style="margin-top:10px"></div>
     </div>
   </details>
   <div class="muted" style="margin-top:8px">数据仅供参考，以各官方发布为准。</div>
 </footer>
 
 <script src="vendor/echarts.lite.min.js"></script>
+<script src="lib.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

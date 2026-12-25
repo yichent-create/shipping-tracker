@@ -19,7 +19,8 @@ from pathlib import Path
 import pdfplumber
 
 SOURCE = "国务院关税税则委员会公告2025年第12号《中华人民共和国进出口税则（2026）》"
-SOURCE_URL = "https://gss.mof.gov.cn/gzdt/zhengcefabu/202512/P020251231607833453633.pdf"
+SOURCE_URL = "https://gss.mof.gov.cn/gzdt/zhengcefabu/202512/P020251231607833453633.pdf"  # 原件 PDF（约 70MB，点击会下载）
+SOURCE_PAGE = "https://gss.mof.gov.cn/gzdt/zhengcefabu/202512/t20251231_3981044.htm"  # 公告网页（页面上显示这个链接）
 VERSION = "2026-01-01"
 CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"
 RATE = re.compile(rf"^(?:\d+(?:\.\d+)?)?[{CIRCLED}]*(?:[∆△]\d+(?:\.\d+)?[{CIRCLED}]*)?$")
@@ -230,7 +231,7 @@ def main() -> None:
     pdf_path, out = Path(sys.argv[1]), Path(sys.argv[2])
     sha = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
     items, counts = convert(pdf_path)
-    meta = {"source": SOURCE, "source_url": SOURCE_URL, "version": VERSION, "sha256": sha, **counts, "items": len(items)}
+    meta = {"source": SOURCE, "source_url": SOURCE_URL, "source_page": SOURCE_PAGE, "version": VERSION, "sha256": sha, **counts, "items": len(items)}
     (out / "ch").mkdir(parents=True, exist_ok=True)
     chapters: dict[str, dict] = {}
     for c8, it in items.items():

@@ -107,7 +107,7 @@
     const bad = q.skipped && q.skipped.length
       ? `<div class="qbad">报价表有 ${q.skipped.length} 行格式错误，未显示：${q.skipped.slice(0, 5).map((s) => `第 ${s.line} 行（${esc(s.reason)}）`).join('；')}${q.skipped.length > 5 ? ' 等' : ''}</div>` : '';
     const note = `<span class="muted">人工或网页录入，未经验证${q.latest_entry ? '，最近录入 ' + esc(q.latest_entry) : ''}，以实际询价为准</span>`;
-    if (!q.rows.length) return `${head} ${note}</div><div class="muted">还没有录入报价，点下面的“+ 录入报价”添加。</div>${bad}`;
+    if (!q.rows.length) return `${head} ${note}</div><div class="muted">还没有录入报价，<a href="#quote-form-box" data-openqf="1">点这里录入报价</a>。</div>${bad}`;
     const today = new Date().toLocaleDateString('sv-SE');  // 浏览器本地日期 YYYY-MM-DD
     const ago = (d) => (Date.parse(today) - Date.parse(d)) / 86400000;
     const rows = q.rows.filter((r) => r.pol === pol && (!pod || r.pod === pod))
@@ -151,6 +151,15 @@
       </form>
       <div id="qf-msg" class="muted">打开时会自动带入上面选中的起运港和目的港，有效期默认到本月底。提交后几分钟内显示。网页只能新增报价；如需删除或修改，请联系管理员。录入人只填缩写，不要填姓名或手机号。</div>
     </details>`;
+    // 空报价提示里的链接也能展开表单（事件委托，quotesBlock 会重绘）
+    document.addEventListener('click', (ev) => {
+      const a = ev.target.closest && ev.target.closest('a[data-openqf]');
+      if (!a) return;
+      ev.preventDefault();
+      const d = box.querySelector('details');
+      if (!d.open) d.open = true;
+      d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
     // 展开表单时带入海运区当前选择的起运港 / 目的港
     const qf = $('#qf');
     box.querySelector('details').addEventListener('toggle', (ev) => {

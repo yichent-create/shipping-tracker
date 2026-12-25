@@ -447,10 +447,17 @@
     if (x.notes) parts.push(...x.notes.map((n) => `<span class="muted">${esc(n)}</span>`));
     return parts.join('<br>') || '—';
   }
+  const LKC = 'https://www.likecha.com/tools';
   function ymtLinks(code10, code8) {
-    const d = code10 ? `<a href="${YMT}/hsCode/details?hs=${code10}&tn=${code8}" target="_blank" rel="noopener">云贸通 · ${code10} 详情</a>（需登录）`
-      : `<a href="${YMT}/IntelligentClassification" target="_blank" rel="noopener">云贸通 · 智能归类查询</a>（需登录；10 位编码请在那里选择）`;
-    return `<div class="rline"><span class="l">申报要素、监管条件：</span>本站不显示，可到 ${d} 查看。<span class="muted">云贸通是第三方平台，本站只提供链接，不抓取其内容。</span></div>`;
+    // 立刻查：不登录可看完整申报要素和监管条件；其《法律声明》禁止未经书面同意转载，但官方提供免费查询框（提交到其网站），所以本站只做跳转链接
+    const ok10 = /^\d{10}$/.test(code10 || '');
+    const ok8 = /^\d{8}$/.test(code8 || '');
+    let lk;
+    if (ok10) lk = `<a href="${LKC}/hscode/${code10}.html" target="_blank" rel="noopener">立刻查 · ${code10} 申报要素和监管条件</a>（不用登录）。如果打开后是空白，说明这个 10 位编码在 2026 年已不存在，请点 <a href="${LKC}/hscode.html?code=${code8}&name=" target="_blank" rel="noopener">按 ${code8} 列出现行 10 位编码</a> 重新选择`;
+    else if (ok8) lk = `<a href="${LKC}/hscode.html?code=${code8}&name=" target="_blank" rel="noopener">立刻查 · ${code8} 下的 10 位编码</a>（不用登录），在列表里点“申报要素 · 查看”`;
+    else lk = `<a href="${LKC}/hscode.html" target="_blank" rel="noopener">立刻查 · HS 编码查询</a>（不用登录）`;
+    const y = code10 ? `<a href="${YMT}/hsCode/details?hs=${code10}&tn=${code8}" target="_blank" rel="noopener">云贸通</a>` : `<a href="${YMT}/IntelligentClassification" target="_blank" rel="noopener">云贸通</a>`;
+    return `<div class="rline"><span class="l">申报要素、监管条件：</span>${lk}。<br><span class="muted">立刻查（苏州立刻电子商务）、${y}（备用，需登录）都是第三方平台，内容版权归各平台，本站只提供链接、不复制其内容；以海关最新规定为准。</span></div>`;
   }
   function hsCard(it, meta, code10) {
     const agr = it.agreements.length ? `<table class="mini"><tbody>${it.agreements.map((a) => `<tr><td class="n">${rateCell(a)}</td><td>${esc(a.parties)}</td></tr>`).join('')}</tbody></table>` : '—';
@@ -477,7 +484,7 @@
         <input id="hs-q" placeholder="商品编码（例如 3926909090）或中文品名（例如 塑料）">
         <button id="hs-go" class="btn">查询</button>
       </div>
-      <div class="muted" style="margin:-4px 0 8px">输入商品编码或中文品名，显示《进出口税则（2026）》里的进口、出口税率（8 位税号）。本站不显示申报要素和监管条件，结果下方给出第三方平台的查询链接。</div>
+      <div class="muted" style="margin:-4px 0 8px">输入商品编码或中文品名，显示《进出口税则（2026）》里的进口、出口税率（8 位税号）。申报要素和监管条件点结果下方的“立刻查”链接查看（第三方网站，不用登录）。</div>
       <div id="hs-result"></div>`;
     const out = (h) => { $('#hs-result').innerHTML = h; };
     const showCode = async (code) => {

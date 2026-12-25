@@ -17,7 +17,7 @@
 | 空运目的地机场与三字代码（约 1,100 个国际大型机场） | [OurAirports](https://ourairports.com/data/)（公共领域） | 每月检查 |
 | PVG 出发空运航司报价（条数、航司、时效；价格需该货代同意后公开） | [kplsha.com 运价表](http://www.kplsha.com/TicketInfo.aspx?QYG=PVG&MDG=&HKGS=)（第三方货代公开页面） | 约每 12 小时 |
 | 商品编码 / 品名查税率（最惠国、暂定、协定、特惠、普通、出口） | 《中华人民共和国进出口税则（2026）》官方原件，离线转换为 `docs/data/hs/`（见下文） | 每年随新版税则更新 |
-| 申报要素、监管条件 | 本站不显示，只给[云贸通](https://www.yunmaotong.net/IntelligentClassification)链接（需登录）。2026-12-25 按 Tang 要求去掉了海关总署“通关参数”的两个链接。海关该页面数据加密加载，本站从不抓取 | — |
+| 申报要素、监管条件 | 本站不显示，链接到[立刻查](https://www.likecha.com/tools/hscode.html)（不用登录，10 位编码直达 /tools/hscode/<10位>.html；其《法律声明》禁止未经书面同意转载，但官方免费提供查询框跳转，所以只做链接、不抓取），[云贸通](https://www.yunmaotong.net/IntelligentClassification)作备用（需登录）。2026-12-25 按 Tang 要求去掉了海关总署“通关参数”的两个链接。海关该页面数据加密加载，本站从不抓取 | — |
 | 本公司海运报价（起运港→目的港、箱型、价格、船公司、有效期） | 仓库内报价表 `scraper/data/quotes/company.csv`（人工录入，见下文） | 改表后自动更新；过期/超 7 天标记每次运行刷新 |
 | 通关、箱货跟踪 | 只提供链接：[单一窗口通关全流程查询](https://swapp.singlewindow.cn/qspserver/sw/qsp/query/view/export?ngBasePath=https://swapp.singlewindow.cn:443/qspserver/)（滑块验证）、[四港物流宝](https://tracking.4portun.com/)（robots 禁止自动查询） | — |
 | 全球集装箱码头目录（约 1,200 个码头，含运营商、坐标、官网） | [SMDG 码头代码表](https://github.com/smdg-org/Terminal-Code-List) | 每天 |

@@ -107,3 +107,24 @@ section.card{scroll-margin-top:96px}
 .grid2>*,.card{min-width:0}
 @media (max-width:640px){nav.jump{flex-wrap:wrap;overflow:visible;gap:6px}nav.jump a{font-size:12px;padding:3px 8px}}
 #hs-result th{white-space:nowrap;vertical-align:top}
+/* iPhone：输入框字号 ≥16px，避免 Safari 点输入框时自动放大页面；按钮和链接加大点击区域 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+@media (max-width:640px){
+  input,select,textarea,.toolbar input[type=text],.toolbar input:not([type]),.toolbar select{font-size:16px}
+  .toolbar input:not([type=checkbox]),.toolbar select{min-height:44px}
+  .btn{min-height:44px;padding:10px 18px;font-size:16px}
+  .toolbar .btn{flex:1 1 100%}
+  .qform input,.qform select{font-size:16px;min-height:40px;max-width:100%;min-width:0}
+  .qform label{flex:1 1 100%;max-width:100%;flex-wrap:nowrap}
+  .qform label select,.qform label input{flex:1 1 0;width:0}
+  .qform label input[type=date]{flex:1 1 0}
+  .qform .btn{flex:1 1 100%}
+  .qform label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+  .qform summary,details#more>summary{padding:10px 0}
+  nav.jump a{padding:7px 10px}
+  .cards{max-height:none;overflow:visible}
+  .cards .pcard:nth-child(n+21){display:none}
+  .cards.all .pcard{display:block}
+  .more-cards{width:100%;margin:4px 0 8px}
+}

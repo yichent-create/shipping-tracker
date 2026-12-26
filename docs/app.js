@@ -213,7 +213,7 @@
       <div class="toolbar">
         <label>起运港 <select id="sea-pol">${ORIGINS.map((c) => `<option value="${c}">${esc(pn(c))}</option>`).join('')}</select></label>
         <label>目的港 <select id="sea-pod"></select></label>
-        <input id="sea-q" placeholder="搜索目的港 / 国家 / 港口代码，例如 汉堡、德国、DEHAM">
+        <input id="sea-q" placeholder="搜港口或国家，如 汉堡、DEHAM">
         <label><input type="checkbox" id="sea-measured"> 只看实测</label>
       </div>
       <div class="muted" style="margin:-4px 0 8px">起运港用于筛选本公司报价和"直达 / 中转"船期，不影响下方国家级参考价。</div>
@@ -270,8 +270,14 @@
         const r = bySlug[s];
         const ps = (ports[s] || []).map((p) => `${p.name} ${p.locode}`).join('、') || '内陆国 / 无常用基本港';
         return `<div class="pcard${r.provenance_cn === '实测' ? '' : ' est'}"><div class="pc1"><b>${esc(r.name)}</b> ${provTag(r.provenance_cn)}</div><div class="pc2"><span>20GP <b>${rng(r.sea_20gp)}</b></span><span>40GP <b>${rng(r.sea_40gp)}</b></span></div><div class="pc3">航程 ${days(r.transit_sea)} · ${esc(ps)}</div></div>`;
-      }).join('')}</div><div class="muted" style="margin-top:6px">单位：美元/箱；有效期：${esc(d.month)} 月度基准价，非确定报价。灰色斜体为推算数据。</div>` : '<div class="empty">没有符合条件的目的港</div>';
+      }).join('')}${slugs.length > 20 ? `<button class="btn ghost more-cards" type="button">展开全部 ${slugs.length} 个国家</button>` : ''}</div><div class="muted" style="margin-top:6px">单位：美元/箱；有效期：${esc(d.month)} 月度基准价，非确定报价。灰色斜体为推算数据。</div>` : '<div class="empty">没有符合条件的目的港</div>';
     };
+    $('#sea-result').addEventListener('click', (ev) => {
+      const b = ev.target.closest('.more-cards');
+      if (!b) return;
+      b.parentElement.classList.add('all');
+      b.remove();
+    });
     renderQuoteForm(draw);
     $('#sea-q').oninput = draw;
     $('#sea-measured').onchange = draw;
@@ -312,7 +318,7 @@
       ${d ? srcLine('sino', d.page, 'SINO Shipping Lane Tracker', d.month) : ''}
       <div class="toolbar">
         <label>起运地 <span class="fixed">PVG 上海浦东国际机场</span></label>
-        <input id="air-q" placeholder="输入城市（中文或英文）、国家或三字代码，例如 法兰克福、Frankfurt、德国、FRA">
+        <input id="air-q" placeholder="城市、国家或三字码，如 法兰克福、LAX">
         <label>目的地 <select id="air-dest"></select></label>
       </div>
       <div id="air-result"></div>
@@ -357,7 +363,7 @@
     const conf = schedConfigured();
     const calls = conf.flatMap((v) => v.port_calls || []);
     el.innerHTML = `
-      <div class="toolbar"><input id="ves-q" placeholder="输入船名，例如 MAERSK ..."><button id="ves-go" class="btn">查询</button></div>
+      <div class="toolbar"><input id="ves-q" placeholder="输入船名，如 EVER GIVEN"><button id="ves-go" class="btn">查询</button></div>
       <div id="ves-result"></div>
       <div class="muted">船舶实时位置请到 <a href="https://www.shipxy.com/" target="_blank" rel="noopener" data-vcopy="1">船讯网</a> 或 <a href="https://www.weiyun001.com/shipLocate" target="_blank" rel="noopener" data-vcopy="1">维运网 · 船舶定位</a> 查看：点查询后船名会自动复制，到那里粘贴即可（第三方网站，本站只提供链接）。</div>
 `;
@@ -406,7 +412,7 @@
     el.innerHTML = `
       <div class="toolbar">
         <label><select id="cus-type"><option value="ctn">箱号</option><option value="bl">提单号</option><option value="dec">报关单号</option></select></label>
-        <input id="cus-no" placeholder="输入箱号、提单号或 18 位报关单号，类型会自动识别">
+        <input id="cus-no" placeholder="箱号 / 提单号 / 报关单号">
         <button id="cus-go" class="btn">查询</button>
       </div>
       <div class="muted" style="margin:-4px 0 8px">号码只在你的浏览器里处理，不会上传到任何服务器。点下方链接时会自动复制号码，到官方网站直接粘贴即可；单一窗口的滑块验证、海关总署的图片验证码都需要你自己完成（本站不能代做）。</div>
@@ -505,7 +511,7 @@
     const el = $('#hs-body');
     el.innerHTML = `
       <div class="toolbar">
-        <input id="hs-q" placeholder="商品编码（4–10 位，例如 3926 或 3926909090）或中文品名（例如 塑料）">
+        <input id="hs-q" placeholder="编码或品名，如 3926909090、塑料">
         <button id="hs-go" class="btn">查询</button>
       </div>
       <div class="muted" style="margin:-4px 0 8px">输入商品编码或中文品名，显示《进出口税则（2026）》里的进口、出口税率（8 位税号）。申报要素和监管条件点结果下方的“立刻查”链接查看（第三方网站，不用登录）。</div>

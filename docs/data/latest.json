@@ -10,15 +10,17 @@
   },
   "sse:seafi": {
    "ok": true,
-   "time": "2026-12-25 23:37"
+   "time": "2027-01-01 00:15"
   },
   "sse:twfi": {
    "ok": true,
    "time": "2026-12-31 05:57"
   },
   "drewry": {
-   "ok": true,
-   "time": "2026-12-24 08:11"
+   "ok": false,
+   "time": "2027-01-01 00:15",
+   "error": "ValueError: HTTP 429（最终地址 https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry）",
+   "last_ok": "2026-12-24 08:11"
   },
   "terminals": {
    "ok": true,
@@ -38,7 +40,7 @@
   },
   "kpl": {
    "ok": true,
-   "time": "2026-12-31 05:58"
+   "time": "2027-01-01 00:17"
   },
   "quotes": {
    "ok": true,
@@ -219,23 +221,23 @@
   "seafi": {
    "code": "seafi",
    "url": "https://www.sse.net.cn/index/singleIndex?indexType=seafi",
-   "period": "2026-12-25",
-   "prev_period": "2026-12-18",
+   "period": "2026-12-31",
+   "prev_period": "2026-12-25",
    "tables": [
     [
      [
       "航线",
       "单位",
-      "上期 2026-12-18",
-      "本期 2026-12-25",
+      "上期 2026-12-25",
+      "本期 2026-12-31",
       "与上期比涨跌"
      ],
      [
       "综合指数",
       "",
-      "5869.01",
       "5739.16",
-      "-129.85"
+      "5579.64",
+      "-159.52"
      ],
      [
       "新加坡",
@@ -282,10 +284,10 @@
     ]
    ],
    "values": {
-    "综合指数": 5739.16
+    "综合指数": 5579.64
    },
    "prev_values": {
-    "综合指数": 5869.01
+    "综合指数": 5739.16
    },
    "name": "东南亚集装箱运价指数 SEAFI",
    "group": "集装箱"
@@ -452,7 +454,7 @@
    "马士基 Maersk"
   ]
  },
- "updated_at": "2026-12-31 05:58",
+ "updated_at": "2027-01-01 00:17",
  "sino": {
   "url": "https://www.sino-shipping.com/lane-tracker/latest.json",
   "page": "https://www.sino-shipping.com/zh/lane-tracker/",
@@ -6965,31 +6967,28 @@
   "pages": 20,
   "truncated": true,
   "currency": "未注明",
-  "fetched": "2026-12-31 05:58",
+  "fetched": "2027-01-01 00:17",
   "publish_prices": false,
   "total": 600,
   "by_pod": {
    "SIN": {
-    "count": 11,
+    "count": 7,
     "airlines": [
      "CK/MU",
-     "VN",
-     "CK281X"
+     "VN"
     ],
     "transit": [
      "直达",
-     "HAN/SGN转",
-     "PEN转"
+     "HAN/SGN转"
     ],
     "effective": [
      "2026-12-31",
      "未注明",
-     "2026-07-09",
-     "2026-06-27"
+     "2027-07-09"
     ]
    },
    "HAN": {
-    "count": 35,
+    "count": 29,
     "airlines": [
      "CK",
      "CA3115",
@@ -7008,8 +7007,8 @@
      "2027-01-06",
      "2027-01-01",
      "2027-01-05",
-     "2026-11-26",
      "2027-05-27",
+     "2026-11-26",
      "2026-11-30"
     ]
    },
@@ -7034,7 +7033,7 @@
     ]
    },
    "ICN": {
-    "count": 8,
+    "count": 5,
     "airlines": [
      "CK257",
      "NX"
@@ -7050,7 +7049,7 @@
     ]
    },
    "PUS": {
-    "count": 5,
+    "count": 6,
     "airlines": [
      "CK257",
      "FM829"
@@ -7062,164 +7061,135 @@
     "effective": [
      "2027-01-01",
      "未注明",
-     "2026-11-01"
-    ]
-   },
-   "EBL": {
-    "count": 1,
-    "airlines": [
-     "QR"
-    ],
-    "transit": [
-     "DOH转"
-    ],
-    "effective": [
-     "2026-12-19"
+     "2026-11-01",
+     "2027-01-05"
     ]
    },
    "KAN": {
-    "count": 1,
+    "count": 2,
     "airlines": [
      "QR"
     ],
     "transit": [
      "DOH转"
-    ],
-    "effective": [
-     "2026-12-19"
-    ]
-   },
-   "MCT": {
-    "count": 4,
-    "airlines": [
-     "QR",
-     "GF",
-     "MU"
-    ],
-    "transit": [
-     "DOH转",
-     "BAH转",
-     "MLE转"
     ],
     "effective": [
      "2026-12-19",
-     "未注明",
-     "2026-06-02"
+     "2027-01-05"
     ]
    },
-   "SHJ": {
-    "count": 1,
-    "airlines": [
-     "QR"
-    ],
-    "transit": [
-     "DOH转"
-    ],
-    "effective": [
-     "2026-12-19"
-    ]
-   },
-   "EVN": {
-    "count": 1,
-    "airlines": [
-     "QR"
-    ],
-    "transit": [
-     "DOH转"
-    ],
-    "effective": [
-     "2026-12-19"
-    ]
-   },
-   "KTM": {
-    "count": 1,
-    "airlines": [
-     "QR"
-    ],
-    "transit": [
-     "DOH转"
-    ],
-    "effective": [
-     "2026-12-19"
-    ]
-   },
-   "MLE": {
-    "count": 3,
-    "airlines": [
-     "QR",
-     "GF",
-     "MU235"
-    ],
-    "transit": [
-     "DOH转",
-     "BAH转",
-     "直达"
-    ],
-    "effective": [
-     "2026-12-19",
-     "未注明",
-     "2027-01-02"
-    ]
-   },
-   "TAS": {
+   "MED": {
     "count": 2,
     "airlines": [
      "QR",
-     "MU6037"
+     "SV"
     ],
     "transit": [
      "DOH转",
-     "直达"
+     "RUH/JED"
     ],
     "effective": [
      "2026-12-19",
-     "2026-12-17"
+     "未注明"
+    ]
+   },
+   "SEZ": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2026-12-19",
+     "2027-01-05"
+    ]
+   },
+   "AGP": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19"
+    ]
+   },
+   "BLR": {
+    "count": 7,
+    "airlines": [
+     "QR",
+     "VN",
+     "统配"
+    ],
+    "transit": [
+     "DOH转",
+     "HAN转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-11-01",
+     "未注明",
+     "2026-12-29",
+     "2026-12-19"
+    ]
+   },
+   "DAR": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19"
     ]
    },
    "GVA": {
-    "count": 16,
+    "count": 10,
     "airlines": [
      "QR",
-     "CK209",
      "MU255",
-     "MU217",
-     "LH"
+     "CK209",
+     "MU217"
     ],
     "transit": [
      "DOH转",
-     "AMS转",
      "ZRH转",
-     "直达",
-     "FRA转"
+     "AMS转",
+     "直达"
     ],
     "effective": [
-     "2026-12-19",
+     "2027-01-05",
      "2026-11-01",
+     "2026-12-19",
      "未注明",
-     "2026-12-26",
-     "2026-10-26"
+     "2027-01-04"
     ]
    },
-   "LGG": {
-    "count": 5,
+   "LGW": {
+    "count": 4,
     "airlines": [
      "QR",
-     "LH",
-     "MU255",
      "CK209",
-     "MU569"
+     "GF"
     ],
     "transit": [
      "DOH转",
-     "FRA转",
-     "ZRH转",
      "AMS转",
-     "CDG转"
+     "BAH转"
     ],
     "effective": [
+     "2027-01-05",
      "2026-12-19",
-     "2026-10-26",
-     "2026-11-01"
+     "2026-11-01",
+     "未注明"
     ]
    },
    "NBJ": {
@@ -7231,7 +7201,7 @@
      "DOH转"
     ],
     "effective": [
-     "2026-12-19"
+     "2027-01-05"
     ]
    },
    "VIE": {
@@ -7247,27 +7217,12 @@
      "AMS转"
     ],
     "effective": [
-     "2026-12-19",
+     "2027-01-05",
      "2026-10-26",
      "2026-11-01"
     ]
    },
-   "FCO": {
-    "count": 2,
-    "airlines": [
-     "QR",
-     "LH"
-    ],
-    "transit": [
-     "DOH转",
-     "FRA转"
-    ],
-    "effective": [
-     "2026-12-19",
-     "2026-10-26"
-    ]
-   },
-   "KWI": {
+   "KHI": {
     "count": 2,
     "airlines": [
      "QR",
@@ -7282,7 +7237,202 @@
      "未注明"
     ]
    },
-   "MPM": {
+   "MLE": {
+    "count": 4,
+    "airlines": [
+     "QR",
+     "GF",
+     "MU235"
+    ],
+    "transit": [
+     "DOH转",
+     "BAH转",
+     "直达"
+    ],
+    "effective": [
+     "2026-12-19",
+     "2027-01-05",
+     "未注明",
+     "2027-01-02"
+    ]
+   },
+   "SHJ": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2026-12-19",
+     "2027-01-05"
+    ]
+   },
+   "ALA": {
+    "count": 3,
+    "airlines": [
+     "QR",
+     "MU6041"
+    ],
+    "transit": [
+     "DOH转",
+     "直达"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-11-07",
+     "2026-12-19"
+    ]
+   },
+   "BOG": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19"
+    ]
+   },
+   "DEL": {
+    "count": 7,
+    "airlines": [
+     "QR",
+     "统配",
+     "VN"
+    ],
+    "transit": [
+     "DOH转",
+     "HAN/SGN转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-29",
+     "2026-12-30",
+     "未注明",
+     "2026-12-19"
+    ]
+   },
+   "HAM": {
+    "count": 5,
+    "airlines": [
+     "QR",
+     "CK209",
+     "MU707",
+     "MU569"
+    ],
+    "transit": [
+     "DOH转",
+     "AMS转",
+     "CPH转",
+     "CDG转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-11-01",
+     "2026-12-19",
+     "2026-11-26"
+    ]
+   },
+   "LHE": {
+    "count": 2,
+    "airlines": [
+     "QR",
+     "GF"
+    ],
+    "transit": [
+     "DOH转",
+     "BAH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "未注明"
+    ]
+   },
+   "NBO": {
+    "count": 4,
+    "airlines": [
+     "QR",
+     "SV",
+     "GF"
+    ],
+    "transit": [
+     "DOH转",
+     "RUH/JED",
+     "BAH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19",
+     "未注明"
+    ]
+   },
+   "WAW": {
+    "count": 4,
+    "airlines": [
+     "QR",
+     "LH",
+     "CK209"
+    ],
+    "transit": [
+     "DOH转",
+     "FRA转",
+     "AMS转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19",
+     "2026-10-26",
+     "2026-11-01"
+    ]
+   },
+   "LGG": {
+    "count": 5,
+    "airlines": [
+     "QR",
+     "MU255",
+     "CK209",
+     "MU569"
+    ],
+    "transit": [
+     "DOH转",
+     "ZRH转",
+     "AMS转",
+     "CDG转"
+    ],
+    "effective": [
+     "2026-12-19",
+     "2027-01-05",
+     "2026-11-01"
+    ]
+   },
+   "MUC": {
+    "count": 5,
+    "airlines": [
+     "QR",
+     "LH",
+     "MU255",
+     "MU",
+     "CK209"
+    ],
+    "transit": [
+     "DOH转",
+     "FRA转",
+     "ZRH转",
+     "GVA转",
+     "AMS转"
+    ],
+    "effective": [
+     "2026-12-19",
+     "2026-10-26",
+     "2026-11-01"
+    ]
+   },
+   "TUN": {
     "count": 1,
     "airlines": [
      "QR"
@@ -7294,26 +7444,45 @@
      "2026-12-19"
     ]
    },
-   "TBS": {
-    "count": 3,
+   "AMS": {
+    "count": 6,
     "airlines": [
      "QR",
-     "GF",
-     "MU285"
+     "MU255",
+     "CK205"
     ],
     "transit": [
      "DOH转",
-     "BAH转",
+     "ZRH转",
      "直达"
     ],
     "effective": [
+     "2027-01-05",
+     "2026-11-01",
      "2026-12-19",
-     "未注明",
-     "2026-12-18"
+     "未注明"
+    ]
+   },
+   "BUD": {
+    "count": 4,
+    "airlines": [
+     "QR",
+     "CK209",
+     "MU255"
+    ],
+    "transit": [
+     "DOH转",
+     "AMS转",
+     "ZRH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19",
+     "2026-11-01"
     ]
    },
    "DUR": {
-    "count": 1,
+    "count": 2,
     "airlines": [
      "QR"
     ],
@@ -7321,6 +7490,7 @@
      "DOH转"
     ],
     "effective": [
+     "2027-01-05",
      "2026-12-19"
     ]
    },
@@ -7335,12 +7505,12 @@
      "BKK转"
     ],
     "effective": [
-     "2026-12-19",
+     "2027-01-05",
      "2026-12-15"
     ]
    },
    "LOS": {
-    "count": 1,
+    "count": 2,
     "airlines": [
      "QR"
     ],
@@ -7348,25 +7518,250 @@
      "DOH转"
     ],
     "effective": [
+     "2027-01-05",
      "2026-12-19"
     ]
    },
    "OSL": {
-    "count": 3,
+    "count": 5,
     "airlines": [
      "QR",
      "CK209",
-     "LH"
+     "LH",
+     "MU707"
     ],
     "transit": [
      "DOH转",
      "AMS转",
-     "FRA转"
+     "FRA转",
+     "CPH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19",
+     "2026-11-01",
+     "2026-10-26",
+     "2026-11-26"
+    ]
+   },
+   "LHR": {
+    "count": 4,
+    "airlines": [
+     "QR",
+     "CK209",
+     "GF"
+    ],
+    "transit": [
+     "DOH转",
+     "AMS转",
+     "BAH转"
     ],
     "effective": [
      "2026-12-19",
+     "2027-01-05",
      "2026-11-01",
+     "未注明"
+    ]
+   },
+   "AUH": {
+    "count": 5,
+    "airlines": [
+     "QR",
+     "GF",
+     "MU"
+    ],
+    "transit": [
+     "DOH转",
+     "BAH转",
+     "MLE转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19",
+     "未注明",
+     "2027-06-02"
+    ]
+   },
+   "CCU": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19"
+    ]
+   },
+   "DXB": {
+    "count": 5,
+    "airlines": [
+     "QR",
+     "MU",
+     "GF"
+    ],
+    "transit": [
+     "DOH转",
+     "MLE转",
+     "BAH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2027-06-02",
+     "未注明",
+     "2026-12-19"
+    ]
+   },
+   "JED": {
+    "count": 5,
+    "airlines": [
+     "QR",
+     "MU",
+     "GF",
+     "SV979"
+    ],
+    "transit": [
+     "DOH转",
+     "MLE转",
+     "BAH转",
+     "直飞"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2027-06-02",
+     "未注明"
+    ]
+   },
+   "MAD": {
+    "count": 10,
+    "airlines": [
+     "QR",
+     "MU",
+     "MU709",
+     "LH"
+    ],
+    "transit": [
+     "DOH转",
+     "GVA转",
+     "MLE转",
+     "直达",
+     "FRA转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19",
+     "2026-11-01",
+     "2027-06-02",
+     "未注明",
+     "2026-12-24",
      "2026-10-26"
+    ]
+   },
+   "RUH": {
+    "count": 6,
+    "airlines": [
+     "QR",
+     "MU",
+     "SV979",
+     "GF"
+    ],
+    "transit": [
+     "DOH转",
+     "MLE转",
+     "直飞",
+     "BAH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19",
+     "2027-06-02",
+     "未注明"
+    ]
+   },
+   "MXP": {
+    "count": 8,
+    "airlines": [
+     "QR",
+     "MU255",
+     "MU",
+     "GF",
+     "CK209",
+     "MU243"
+    ],
+    "transit": [
+     "DOH转",
+     "ZRH转",
+     "GVA转",
+     "BAH转",
+     "AMS转",
+     "直达"
+    ],
+    "effective": [
+     "2026-12-19",
+     "2027-01-05",
+     "2026-11-01",
+     "未注明"
+    ]
+   },
+   "VCE": {
+    "count": 7,
+    "airlines": [
+     "QR",
+     "LH",
+     "MU785"
+    ],
+    "transit": [
+     "DOH转",
+     "FRA转",
+     "直达"
+    ],
+    "effective": [
+     "2026-12-19",
+     "2027-01-05",
+     "2026-10-26",
+     "未注明"
+    ]
+   },
+   "ARN": {
+    "count": 5,
+    "airlines": [
+     "QR",
+     "CK209",
+     "MU289"
+    ],
+    "transit": [
+     "DOH转",
+     "AMS转",
+     "直达"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19",
+     "2026-11-01",
+     "2027-01-04",
+     "未注明"
+    ]
+   },
+   "CAI": {
+    "count": 5,
+    "airlines": [
+     "QR",
+     "SV",
+     "GF",
+     "MU223"
+    ],
+    "transit": [
+     "DOH转",
+     "RUH/JED",
+     "BAH转",
+     "直达"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19",
+     "未注明"
     ]
    },
    "DUS": {
@@ -7374,16 +7769,15 @@
     "airlines": [
      "QR",
      "CK209",
-     "MU569",
      "LH"
     ],
     "transit": [
      "DOH转",
      "AMS转",
-     "CDG转",
      "FRA转"
     ],
     "effective": [
+     "2027-01-05",
      "2026-12-19",
      "2026-11-01",
      "2026-10-26"
@@ -7400,7 +7794,7 @@
      "BAH转"
     ],
     "effective": [
-     "2026-12-19",
+     "2027-01-05",
      "未注明"
     ]
    },
@@ -7413,11 +7807,11 @@
      "DOH转"
     ],
     "effective": [
-     "2026-12-19"
+     "2027-01-05"
     ]
    },
    "PHC": {
-    "count": 1,
+    "count": 2,
     "airlines": [
      "QR"
     ],
@@ -7425,44 +7819,27 @@
      "DOH转"
     ],
     "effective": [
+     "2027-01-05",
      "2026-12-19"
     ]
    },
-   "HRE": {
-    "count": 1,
-    "airlines": [
-     "QR"
-    ],
-    "transit": [
-     "DOH转"
-    ],
-    "effective": [
-     "2026-12-19"
-    ]
-   },
-   "LHR": {
-    "count": 4,
+   "IST": {
+    "count": 2,
     "airlines": [
      "QR",
-     "LH",
-     "GF",
-     "CK209"
+     "GF"
     ],
     "transit": [
      "DOH转",
-     "FRA转",
-     "BAH转",
-     "AMS转"
+     "BAH转"
     ],
     "effective": [
      "2026-12-19",
-     "2026-10-26",
-     "未注明",
-     "2026-11-01"
+     "未注明"
     ]
    },
-   "NLU": {
-    "count": 1,
+   "ABV": {
+    "count": 2,
     "airlines": [
      "QR"
     ],
@@ -7470,11 +7847,12 @@
      "DOH转"
     ],
     "effective": [
+     "2027-01-05",
      "2026-12-19"
     ]
    },
-   "ZNZ": {
-    "count": 1,
+   "BEY": {
+    "count": 2,
     "airlines": [
      "QR"
     ],
@@ -7482,466 +7860,758 @@
      "DOH转"
     ],
     "effective": [
+     "2027-01-05",
      "2026-12-19"
     ]
    },
-   "HAM": {
-    "count": 3,
+   "CPH": {
+    "count": 10,
     "airlines": [
      "QR",
+     "VN",
      "CK209",
-     "MU707"
+     "MU707",
+     "LH"
     ],
     "transit": [
      "DOH转",
+     "SGN转",
      "AMS转",
-     "CPH转"
+     "直达",
+     "FRA转"
     ],
     "effective": [
+     "2027-01-05",
      "2026-12-19",
+     "2026-12-30",
      "2026-11-01",
-     "2026-11-26"
+     "未注明",
+     "2026-10-26"
     ]
    },
-   "LGW": {
-    "count": 3,
+   "FCO": {
+    "count": 2,
     "airlines": [
-     "QR",
-     "GF",
-     "CK209"
+     "QR"
     ],
     "transit": [
-     "DOH转",
-     "BAH转",
-     "AMS转"
+     "DOH转"
     ],
     "effective": [
-     "2026-12-19",
-     "未注明",
-     "2026-11-01"
+     "2027-01-05",
+     "2026-12-19"
     ]
    },
-   "NBO": {
+   "KWI": {
     "count": 3,
     "airlines": [
      "QR",
-     "SV",
      "GF"
     ],
     "transit": [
      "DOH转",
-     "RUH/JED",
      "BAH转"
     ],
     "effective": [
+     "2027-01-05",
      "2026-12-19",
      "未注明"
     ]
    },
-   "WAW": {
-    "count": 3,
+   "MPM": {
+    "count": 2,
     "airlines": [
-     "QR",
-     "LH",
-     "CK209"
+     "QR"
     ],
     "transit": [
-     "DOH转",
-     "FRA转",
-     "AMS转"
+     "DOH转"
     ],
     "effective": [
-     "2026-12-19",
-     "2026-10-26",
-     "2026-11-01"
+     "2027-01-05",
+     "2026-12-19"
     ]
    },
-   "DXB": {
+   "TBS": {
     "count": 4,
     "airlines": [
      "QR",
-     "MU",
-     "GF"
-    ],
-    "transit": [
-     "DOH转",
-     "MLE转",
-     "BAH转"
-    ],
-    "effective": [
-     "2026-12-19",
-     "2026-06-02",
-     "未注明"
-    ]
-   },
-   "JED": {
-    "count": 6,
-    "airlines": [
-     "QR",
-     "MU",
-     "SV979",
      "GF",
-     "GA"
+     "MU285"
     ],
     "transit": [
      "DOH转",
-     "MLE转",
-     "直飞",
      "BAH转",
-     "CGK(JKT)转"
-    ],
-    "effective": [
-     "2026-12-19",
-     "2026-06-02",
-     "未注明",
-     "2027-01-01"
-    ]
-   },
-   "MAD": {
-    "count": 9,
-    "airlines": [
-     "QR",
-     "MU",
-     "LH",
-     "MU709"
-    ],
-    "transit": [
-     "DOH转",
-     "GVA转",
-     "MLE转",
-     "FRA转",
      "直达"
     ],
     "effective": [
+     "2027-01-05",
      "2026-12-19",
-     "2026-11-01",
-     "2026-06-02",
-     "2026-10-26",
+     "未注明",
+     "2026-12-18"
+    ]
+   },
+   "LCA": {
+    "count": 2,
+    "airlines": [
+     "QR",
+     "GF"
+    ],
+    "transit": [
+     "DOH转",
+     "BAH转"
+    ],
+    "effective": [
+     "2026-12-19",
      "未注明"
     ]
    },
-   "RUH": {
+   "AMM": {
     "count": 5,
     "airlines": [
      "QR",
      "MU",
-     "GF",
-     "SV979"
+     "GF"
     ],
     "transit": [
      "DOH转",
      "MLE转",
-     "BAH转",
-     "直飞"
+     "BAH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2027-06-02",
+     "2026-12-19",
+     "未注明"
+    ]
+   },
+   "BSR": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19"
+    ]
+   },
+   "DUB": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19"
+    ]
+   },
+   "HYD": {
+    "count": 7,
+    "airlines": [
+     "QR",
+     "VN",
+     "统配"
+    ],
+    "transit": [
+     "DOH转",
+     "HAN转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-11-01",
+     "未注明",
+     "2026-12-29",
+     "2026-12-19"
+    ]
+   },
+   "LIS": {
+    "count": 3,
+    "airlines": [
+     "QR",
+     "LH"
+    ],
+    "transit": [
+     "DOH转",
+     "FRA转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19",
+     "2026-10-26"
+    ]
+   },
+   "NMI": {
+    "count": 5,
+    "airlines": [
+     "QR",
+     "统配"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "未注明",
+     "2026-12-29"
+    ]
+   },
+   "ZNZ": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19"
+    ]
+   },
+   "KTM": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
     ],
     "effective": [
      "2026-12-19",
-     "2026-06-02",
+     "2027-01-05"
+    ]
+   },
+   "STN": {
+    "count": 2,
+    "airlines": [
+     "QR",
+     "CK209"
+    ],
+    "transit": [
+     "DOH转",
+     "AMS转"
+    ],
+    "effective": [
+     "2026-12-19",
+     "2026-11-01"
+    ]
+   },
+   "ALG": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19"
+    ]
+   },
+   "BOM": {
+    "count": 6,
+    "airlines": [
+     "QR",
+     "统配",
+     "VN"
+    ],
+    "transit": [
+     "DOH转",
+     "HAN/SGN转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-29",
+     "2026-11-01",
+     "未注明",
+     "2026-12-19"
+    ]
+   },
+   "DMM": {
+    "count": 6,
+    "airlines": [
+     "QR",
+     "GF",
+     "MU",
+     "SV979"
+    ],
+    "transit": [
+     "DOH转",
+     "BAH转",
+     "MLE转",
+     "RUH/JED"
+    ],
+    "effective": [
+     "2027-01-05",
+     "未注明",
+     "2027-06-02",
+     "2026-12-19"
+    ]
+   },
+   "HEL": {
+    "count": 5,
+    "airlines": [
+     "QR",
+     "CK209",
+     "MU707",
+     "LH"
+    ],
+    "transit": [
+     "DOH转",
+     "AMS转",
+     "CPH转",
+     "FRA转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-11-01",
+     "2026-12-19",
+     "2026-11-26",
+     "2026-10-26"
+    ]
+   },
+   "NCE": {
+    "count": 3,
+    "airlines": [
+     "QR",
+     "LH"
+    ],
+    "transit": [
+     "DOH转",
+     "FRA转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19",
+     "2026-10-26"
+    ]
+   },
+   "ZAZ": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2026-12-19",
+     "2027-01-05"
+    ]
+   },
+   "BAH": {
+    "count": 3,
+    "airlines": [
+     "QR",
+     "GF"
+    ],
+    "transit": [
+     "DOH转",
+     "直达"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19",
      "未注明"
+    ]
+   },
+   "CDG": {
+    "count": 11,
+    "airlines": [
+     "QR",
+     "MU",
+     "CK209",
+     "MU255",
+     "GF",
+     "MU569"
+    ],
+    "transit": [
+     "DOH转",
+     "GVA转",
+     "AMS转",
+     "ZRH转",
+     "BAH转",
+     "直达"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-11-01",
+     "2026-12-19",
+     "未注明"
+    ]
+   },
+   "EBB": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19"
+    ]
+   },
+   "JNB": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19"
     ]
    },
    "MAN": {
     "count": 3,
     "airlines": [
-     "LH",
-     "CK209",
-     "GF"
-    ],
-    "transit": [
-     "FRA转",
-     "AMS转",
-     "BAH转"
-    ],
-    "effective": [
-     "2026-10-26",
-     "2026-11-01",
-     "未注明"
-    ]
-   },
-   "RIX": {
-    "count": 2,
-    "airlines": [
-     "LH",
-     "MU707"
-    ],
-    "transit": [
-     "FRA转",
-     "CPH转"
-    ],
-    "effective": [
-     "2026-10-26",
-     "2026-11-26"
-    ]
-   },
-   "TSR": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "DAD": {
-    "count": 5,
-    "airlines": [
-     "NX",
-     "VN"
-    ],
-    "transit": [
-     "MFM转",
-     "HAN/SGN转"
-    ],
-    "effective": [
-     "未注明",
-     "2027-04-01",
-     "2026-07-15"
-    ]
-   },
-   "KIX": {
-    "count": 3,
-    "airlines": [
-     "NX"
-    ],
-    "transit": [
-     "MFM转"
-    ],
-    "effective": [
-     "2027-04-01"
-    ]
-   },
-   "FUK": {
-    "count": 1,
-    "airlines": [
-     "MU517"
-    ],
-    "transit": [
-     "直达"
-    ],
-    "effective": [
-     "2026-10-14"
-    ]
-   },
-   "KUL": {
-    "count": 5,
-    "airlines": [
-     "MH",
-     "VN",
-     "FM863",
-     "CK281X"
-    ],
-    "transit": [
-     "直达",
-     "HAN/SGN转",
-     "PEN转"
-    ],
-    "effective": [
-     "未注明",
-     "2026-07-09",
-     "2027-01-01",
-     "2026-06-27"
-    ]
-   },
-   "JKT": {
-    "count": 12,
-    "airlines": [
-     "VN",
-     "MU5069",
-     "GA",
-     "CX"
-    ],
-    "transit": [
-     "HAN/SGN转",
-     "直达",
-     "HKG转"
-    ],
-    "effective": [
-     "2026-07-09",
-     "未注明",
-     "2027-01-01",
-     "2026-12-29",
-     "2027-01-05"
-    ]
-   },
-   "NMI": {
-    "count": 4,
-    "airlines": [
-     "统配"
-    ],
-    "transit": [],
-    "effective": [
-     "未注明",
-     "2026-12-29"
-    ]
-   },
-   "HYD": {
-    "count": 5,
-    "airlines": [
-     "统配",
-     "VN"
-    ],
-    "transit": [
-     "HAN转"
-    ],
-    "effective": [
-     "未注明",
-     "2026-11-01",
-     "2026-12-29"
-    ]
-   },
-   "AMS": {
-    "count": 13,
-    "airlines": [
-     "MU255",
      "QR",
-     "CK205",
-     "MU569",
-     "MU243",
-     "MU707",
-     "LH"
-    ],
-    "transit": [
-     "ZRH转",
-     "DOH转",
-     "直达",
-     "CDG转",
-     "MXP转",
-     "CPH转",
-     "FRA转"
-    ],
-    "effective": [
-     "2026-11-01",
-     "2026-12-19",
-     "未注明",
-     "2026-12-17",
-     "2026-11-26",
-     "2026-10-26",
-     "2027-01-05"
-    ]
-   },
-   "BUD": {
-    "count": 4,
-    "airlines": [
-     "CK209",
-     "MU255",
-     "LH",
-     "QR"
-    ],
-    "transit": [
-     "AMS转",
-     "ZRH转",
-     "FRA转",
-     "DOH转"
-    ],
-    "effective": [
-     "2026-11-01",
-     "2026-10-26",
-     "2026-12-19"
-    ]
-   },
-   "ATH": {
-    "count": 2,
-    "airlines": [
      "GF",
-     "QR"
-    ],
-    "transit": [
-     "BAH转",
-     "DOH转"
-    ],
-    "effective": [
-     "未注明",
-     "2026-12-19"
-    ]
-   },
-   "KHI": {
-    "count": 1,
-    "airlines": [
-     "GF"
-    ],
-    "transit": [
-     "BAH转"
-    ],
-    "effective": [
-     "未注明"
-    ]
-   },
-   "GRU": {
-    "count": 1,
-    "airlines": [
-     "GF"
-    ],
-    "transit": [
-     "BAH转"
-    ],
-    "effective": [
-     "未注明"
-    ]
-   },
-   "ADD": {
-    "count": 3,
-    "airlines": [
-     "MU",
-     "QR"
-    ],
-    "transit": [
-     "MLE转",
-     "DOH转"
-    ],
-    "effective": [
-     "2026-06-02",
-     "2026-12-19"
-    ]
-   },
-   "AMM": {
-    "count": 4,
-    "airlines": [
-     "QR",
-     "MU",
-     "GF"
-    ],
-    "transit": [
-     "DOH转",
-     "MLE转",
-     "BAH转"
-    ],
-    "effective": [
-     "2026-12-19",
-     "2026-06-02",
-     "未注明"
-    ]
-   },
-   "HOH": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "MST": {
-    "count": 2,
-    "airlines": [
-     "LH",
      "CK209"
     ],
     "transit": [
-     "FRA转",
+     "DOH转",
+     "BAH转",
      "AMS转"
     ],
     "effective": [
-     "2026-10-26",
+     "2027-01-05",
+     "未注明",
      "2026-11-01"
     ]
    },
-   "SNN": {
+   "NLU": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2026-12-19",
+     "2027-01-05"
+    ]
+   },
+   "BCN": {
+    "count": 4,
+    "airlines": [
+     "QR",
+     "MU249"
+    ],
+    "transit": [
+     "DOH转",
+     "直达"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19",
+     "未注明"
+    ]
+   },
+   "CMB": {
+    "count": 3,
+    "airlines": [
+     "QR",
+     "GF"
+    ],
+    "transit": [
+     "DOH转",
+     "BAH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "未注明",
+     "2026-12-19"
+    ]
+   },
+   "EBL": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19"
+    ]
+   },
+   "MCT": {
+    "count": 5,
+    "airlines": [
+     "QR",
+     "GF",
+     "MU"
+    ],
+    "transit": [
+     "DOH转",
+     "BAH转",
+     "MLE转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19",
+     "未注明",
+     "2027-06-02"
+    ]
+   },
+   "ZRH": {
+    "count": 12,
+    "airlines": [
+     "QR",
+     "LH",
+     "MU",
+     "CK209",
+     "MU255",
+     "MU243"
+    ],
+    "transit": [
+     "DOH转",
+     "FRA转",
+     "GVA转",
+     "AMS转",
+     "直达",
+     "MXP转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-10-26",
+     "2026-11-01",
+     "未注明",
+     "2026-12-17"
+    ]
+   },
+   "ADD": {
+    "count": 4,
+    "airlines": [
+     "QR",
+     "MU"
+    ],
+    "transit": [
+     "DOH转",
+     "MLE转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2027-06-02",
+     "2026-12-19"
+    ]
+   },
+   "BHX": {
+    "count": 3,
+    "airlines": [
+     "QR",
+     "LH"
+    ],
+    "transit": [
+     "DOH转",
+     "FRA转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19",
+     "2026-10-26"
+    ]
+   },
+   "DAC": {
+    "count": 3,
+    "airlines": [
+     "QR",
+     "GF"
+    ],
+    "transit": [
+     "DOH转",
+     "BAH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "未注明",
+     "2026-12-19"
+    ]
+   },
+   "GRU": {
+    "count": 3,
+    "airlines": [
+     "QR",
+     "GF"
+    ],
+    "transit": [
+     "DOH转",
+     "BAH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19",
+     "未注明"
+    ]
+   },
+   "MAA": {
+    "count": 5,
+    "airlines": [
+     "QR",
+     "统配"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2026-12-19",
+     "2026-12-29",
+     "未注明"
+    ]
+   },
+   "ABJ": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19"
+    ]
+   },
+   "BER": {
+    "count": 3,
+    "airlines": [
+     "QR",
+     "CK209"
+    ],
+    "transit": [
+     "DOH转",
+     "AMS转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19",
+     "2026-11-01"
+    ]
+   },
+   "COK": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19"
+    ]
+   },
+   "EVN": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19"
+    ]
+   },
+   "TAS": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19"
+    ]
+   },
+   "AMD": {
+    "count": 3,
+    "airlines": [
+     "QR",
+     "NX"
+    ],
+    "transit": [
+     "DOH转",
+     "MFM转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2027-04-01",
+     "2026-12-19"
+    ]
+   },
+   "BRU": {
+    "count": 6,
+    "airlines": [
+     "QR",
+     "CK209",
+     "MU255",
+     "MU",
+     "MU243"
+    ],
+    "transit": [
+     "DOH转",
+     "AMS转",
+     "ZRH转",
+     "GVA转",
+     "MXP转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-11-01",
+     "2026-12-19",
+     "2026-12-17"
+    ]
+   },
+   "DOH": {
+    "count": 5,
+    "airlines": [
+     "QR",
+     "GF",
+     "MU"
+    ],
+    "transit": [
+     "直达",
+     "BAH转",
+     "MLE转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "未注明",
+     "2027-06-02",
+     "2026-12-19"
+    ]
+   },
+   "HRE": {
+    "count": 2,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2027-01-05",
+     "2026-12-19"
+    ]
+   },
+   "SVG": {
     "count": 1,
     "airlines": [
      "LH"
@@ -7956,203 +8626,45 @@
    "RGN": {
     "count": 2,
     "airlines": [
-     "NX",
-     "MU/FM"
-    ],
-    "transit": [
-     "MFM转",
-     "BKK转"
-    ],
-    "effective": [
-     "2026-08-01",
-     "未注明"
-    ]
-   },
-   "KTI": {
-    "count": 3,
-    "airlines": [
-     "NX",
-     "MU759",
-     "VN"
-    ],
-    "transit": [
-     "MFM转",
-     "直达",
-     "HAN/SGN转"
-    ],
-    "effective": [
-     "2027-04-23",
-     "2026-09-17",
-     "2026-07-09"
-    ]
-   },
-   "MNL": {
-    "count": 5,
-    "airlines": [
-     "CX",
-     "MU211",
-     "VN",
+     "MU/FM",
      "NX"
     ],
     "transit": [
-     "HKG转",
-     "直达",
-     "HAN/SGN转",
+     "BKK转",
      "MFM转"
     ],
     "effective": [
-     "2026-12-29",
-     "2026-11-10",
      "未注明",
-     "2026-07-09",
-     "2026-12-01"
+     "2026-08-01"
     ]
    },
-   "LED": {
+   "HKG": {
     "count": 2,
     "airlines": [
-     "MU259"
+     "MU507",
+     "CK263"
     ],
     "transit": [
      "直达"
     ],
     "effective": [
-     "未注明",
-     "2027-01-01"
-    ]
-   },
-   "MAA": {
-    "count": 4,
-    "airlines": [
-     "统配"
-    ],
-    "transit": [],
-    "effective": [
-     "未注明",
+     "2026-10-19",
      "2026-12-29"
     ]
    },
-   "BRU": {
-    "count": 8,
+   "LYS": {
+    "count": 2,
     "airlines": [
      "MU",
-     "CK209",
-     "MU255",
-     "LH",
-     "MU243",
-     "MU569",
-     "QR",
-     "MU707"
+     "LH"
     ],
     "transit": [
      "GVA转",
-     "AMS转",
-     "ZRH转",
-     "FRA转",
-     "MXP转",
-     "CDG转",
-     "DOH转",
-     "CPH转"
-    ],
-    "effective": [
-     "2026-11-01",
-     "2026-10-26",
-     "2026-12-17",
-     "2026-12-19",
-     "2026-11-26"
-    ]
-   },
-   "CDG": {
-    "count": 11,
-    "airlines": [
-     "MU255",
-     "GF",
-     "CK209",
-     "MU",
-     "MU569",
-     "MU243",
-     "QR"
-    ],
-    "transit": [
-     "ZRH转",
-     "BAH转",
-     "AMS转",
-     "GVA转",
-     "直达",
-     "MXP转",
-     "DOH转"
-    ],
-    "effective": [
-     "2026-11-01",
-     "未注明",
-     "2026-12-17",
-     "2026-12-19",
-     "2027-01-02"
-    ]
-   },
-   "MUC": {
-    "count": 5,
-    "airlines": [
-     "CK209",
-     "LH",
-     "MU255",
-     "MU",
-     "MU569"
-    ],
-    "transit": [
-     "AMS转",
-     "FRA转",
-     "ZRH转",
-     "GVA转",
-     "CDG转"
+     "FRA转"
     ],
     "effective": [
      "2026-11-01",
      "2026-10-26"
-    ]
-   },
-   "DMM": {
-    "count": 5,
-    "airlines": [
-     "GF",
-     "MU",
-     "SV979",
-     "QR"
-    ],
-    "transit": [
-     "BAH转",
-     "MLE转",
-     "RUH/JED",
-     "DOH转"
-    ],
-    "effective": [
-     "未注明",
-     "2026-06-02",
-     "2026-12-19"
-    ]
-   },
-   "LHE": {
-    "count": 1,
-    "airlines": [
-     "GF"
-    ],
-    "transit": [
-     "BAH转"
-    ],
-    "effective": [
-     "未注明"
-    ]
-   },
-   "PUJ": {
-    "count": 1,
-    "airlines": [
-     "GF"
-    ],
-    "transit": [
-     "BAH转"
-    ],
-    "effective": [
-     "未注明"
     ]
    },
    "ELQ": {
@@ -8167,7 +8679,31 @@
      "未注明"
     ]
    },
-   "NTE": {
+   "CCS": {
+    "count": 1,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2026-12-19"
+    ]
+   },
+   "DWC": {
+    "count": 1,
+    "airlines": [
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2026-12-19"
+    ]
+   },
+   "SOF": {
     "count": 1,
     "airlines": [
      "LH"
@@ -8179,40 +8715,22 @@
      "2026-10-26"
     ]
    },
-   "MFM": {
-    "count": 5,
+   "KTI": {
+    "count": 3,
     "airlines": [
-     "NX",
-     "MU817",
-     "FM805",
-     "MU239"
+     "MU759",
+     "VN",
+     "NX"
     ],
     "transit": [
      "直达",
-     "直飞"
-    ],
-    "effective": [
-     "2027-04-01",
-     "2026-11-19",
-     "2026-11-01"
-    ]
-   },
-   "DEL": {
-    "count": 6,
-    "airlines": [
-     "VN",
-     "统配",
-     "QR"
-    ],
-    "transit": [
      "HAN/SGN转",
-     "DOH转"
+     "MFM转"
     ],
     "effective": [
-     "2026-12-30",
-     "未注明",
-     "2026-12-29",
-     "2026-12-19"
+     "2026-09-17",
+     "2027-07-09",
+     "2027-04-23"
     ]
    },
    "SVO": {
@@ -8230,166 +8748,42 @@
      "未注明"
     ]
    },
-   "BLR": {
-    "count": 6,
-    "airlines": [
-     "统配",
-     "VN",
-     "QR"
-    ],
-    "transit": [
-     "HAN转",
-     "DOH转"
-    ],
-    "effective": [
-     "未注明",
-     "2026-12-29",
-     "2026-11-01",
-     "2026-12-19"
-    ]
-   },
    "FRA": {
-    "count": 13,
+    "count": 8,
     "airlines": [
      "MU",
      "CK209",
-     "MU255",
      "GF",
-     "LH",
-     "MU243",
-     "MU569"
+     "QR",
+     "MU255",
+     "LH"
     ],
     "transit": [
      "GVA转",
      "AMS转",
-     "ZRH转",
      "BAH转",
-     "直达",
-     "MXP转",
-     "CDG转"
+     "DOH转",
+     "ZRH转",
+     "直达"
     ],
     "effective": [
      "2026-11-01",
      "未注明",
-     "2026-12-17",
-     "2027-01-06"
-    ]
-   },
-   "DAC": {
-    "count": 1,
-    "airlines": [
-     "GF"
-    ],
-    "transit": [
-     "BAH转"
-    ],
-    "effective": [
-     "未注明"
-    ]
-   },
-   "AUH": {
-    "count": 4,
-    "airlines": [
-     "MU",
-     "GF",
-     "QR"
-    ],
-    "transit": [
-     "MLE转",
-     "BAH转",
-     "DOH转"
-    ],
-    "effective": [
-     "2026-06-02",
-     "未注明",
      "2026-12-19"
-    ]
-   },
-   "MED": {
-    "count": 1,
-    "airlines": [
-     "SV"
-    ],
-    "transit": [
-     "RUH/JED"
-    ],
-    "effective": [
-     "未注明"
-    ]
-   },
-   "NUE": {
-    "count": 3,
-    "airlines": [
-     "LH",
-     "CK209",
-     "MU569"
-    ],
-    "transit": [
-     "FRA转",
-     "AMS转",
-     "CDG转"
-    ],
-    "effective": [
-     "2026-10-26",
-     "2026-11-01"
-    ]
-   },
-   "SVG": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "ALA": {
-    "count": 2,
-    "airlines": [
-     "MU6041",
-     "QR"
-    ],
-    "transit": [
-     "直达",
-     "DOH转"
-    ],
-    "effective": [
-     "2026-11-07",
-     "2026-12-19"
-    ]
-   },
-   "HKG": {
-    "count": 2,
-    "airlines": [
-     "CK263",
-     "MU507"
-    ],
-    "transit": [
-     "直达"
-    ],
-    "effective": [
-     "2026-12-29",
-     "2026-10-19"
     ]
    },
    "LIL": {
-    "count": 3,
+    "count": 2,
     "airlines": [
      "MU255",
-     "LH",
      "MU"
     ],
     "transit": [
      "ZRH转",
-     "FRA转",
      "GVA转"
     ],
     "effective": [
-     "2026-11-01",
-     "2026-10-26"
+     "2026-11-01"
     ]
    },
    "PRG": {
@@ -8407,156 +8801,7 @@
      "2026-10-26"
     ]
    },
-   "DOH": {
-    "count": 3,
-    "airlines": [
-     "GF",
-     "MU"
-    ],
-    "transit": [
-     "BAH转",
-     "MLE转"
-    ],
-    "effective": [
-     "未注明",
-     "2026-06-02"
-    ]
-   },
-   "CMN": {
-    "count": 4,
-    "airlines": [
-     "MU",
-     "GF",
-     "FM871"
-    ],
-    "transit": [
-     "MLE转",
-     "BAH转",
-     "直达"
-    ],
-    "effective": [
-     "2026-06-02",
-     "未注明"
-    ]
-   },
-   "ABJ": {
-    "count": 1,
-    "airlines": [
-     "QR"
-    ],
-    "transit": [
-     "DOH转"
-    ],
-    "effective": [
-     "2026-12-19"
-    ]
-   },
-   "MRS": {
-    "count": 2,
-    "airlines": [
-     "LH",
-     "MU"
-    ],
-    "transit": [
-     "FRA转",
-     "GVA转"
-    ],
-    "effective": [
-     "2026-10-26",
-     "2026-11-01"
-    ]
-   },
-   "SKP": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "VNO": {
-    "count": 2,
-    "airlines": [
-     "LH",
-     "MU707"
-    ],
-    "transit": [
-     "FRA转",
-     "CPH转"
-    ],
-    "effective": [
-     "2026-10-26",
-     "2026-11-26"
-    ]
-   },
-   "SGN": {
-    "count": 7,
-    "airlines": [
-     "NX",
-     "CX",
-     "VN",
-     "9G635"
-    ],
-    "transit": [
-     "MFM转",
-     "HKG转",
-     "直达"
-    ],
-    "effective": [
-     "2026-10-01",
-     "2026-11-26",
-     "2026-12-30",
-     "未注明",
-     "2027-01-04"
-    ]
-   },
-   "CPH": {
-    "count": 10,
-    "airlines": [
-     "CK209",
-     "VN",
-     "MU707",
-     "LH",
-     "QR"
-    ],
-    "transit": [
-     "AMS转",
-     "SGN转",
-     "直达",
-     "FRA转",
-     "DOH转"
-    ],
-    "effective": [
-     "2026-11-01",
-     "2026-12-30",
-     "未注明",
-     "2026-10-26",
-     "2026-12-19",
-     "2026-12-28"
-    ]
-   },
-   "CAI": {
-    "count": 5,
-    "airlines": [
-     "GF",
-     "SV",
-     "MU223"
-    ],
-    "transit": [
-     "BAH转",
-     "RUH/JED",
-     "直达"
-    ],
-    "effective": [
-     "未注明",
-     "2027-01-01"
-    ]
-   },
-   "PTY": {
+   "SCL": {
     "count": 1,
     "airlines": [
      "GF"
@@ -8568,7 +8813,7 @@
      "未注明"
     ]
    },
-   "AHB": {
+   "HBE": {
     "count": 1,
     "airlines": [
      "SV"
@@ -8580,158 +8825,7 @@
      "未注明"
     ]
    },
-   "LJU": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "ORY": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "SZG": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "KHH": {
-    "count": 2,
-    "airlines": [
-     "NX"
-    ],
-    "transit": [
-     "MFM转"
-    ],
-    "effective": [
-     "2027-04-01"
-    ]
-   },
-   "BOM": {
-    "count": 5,
-    "airlines": [
-     "VN",
-     "统配",
-     "QR"
-    ],
-    "transit": [
-     "HAN/SGN转",
-     "DOH转"
-    ],
-    "effective": [
-     "2026-11-01",
-     "未注明",
-     "2026-12-29",
-     "2026-12-19"
-    ]
-   },
-   "ARN": {
-    "count": 7,
-    "airlines": [
-     "CK209",
-     "QR",
-     "MU289",
-     "MU707"
-    ],
-    "transit": [
-     "AMS转",
-     "DOH转",
-     "直达",
-     "CPH转"
-    ],
-    "effective": [
-     "2026-11-01",
-     "2026-12-19",
-     "2027-01-04",
-     "未注明",
-     "2026-11-26"
-    ]
-   },
-   "GYD": {
-    "count": 1,
-    "airlines": [
-     "GF"
-    ],
-    "transit": [
-     "BAH转"
-    ],
-    "effective": [
-     "未注明"
-    ]
-   },
-   "KTW": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "MXP": {
-    "count": 13,
-    "airlines": [
-     "LH",
-     "CK209",
-     "GF",
-     "MU255",
-     "MU",
-     "MU243",
-     "MU785"
-    ],
-    "transit": [
-     "FRA转",
-     "AMS转",
-     "BAH转",
-     "ZRH转",
-     "GVA转",
-     "直达",
-     "VCE转"
-    ],
-    "effective": [
-     "2026-10-26",
-     "2026-11-01",
-     "未注明",
-     "2027-01-01"
-    ]
-   },
-   "SOF": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "ZAG": {
+   "SKP": {
     "count": 1,
     "airlines": [
      "LH"
@@ -8755,6 +8849,28 @@
      "2027-04-01"
     ]
    },
+   "MNL": {
+    "count": 5,
+    "airlines": [
+     "CX",
+     "VN",
+     "NX",
+     "MU211"
+    ],
+    "transit": [
+     "HKG转",
+     "HAN/SGN转",
+     "MFM转",
+     "直达"
+    ],
+    "effective": [
+     "未注明",
+     "2027-07-09",
+     "2026-12-01",
+     "2026-11-10",
+     "2026-12-29"
+    ]
+   },
    "PER": {
     "count": 1,
     "airlines": [
@@ -8768,29 +8884,15 @@
     ]
    },
    "BSL": {
-    "count": 2,
-    "airlines": [
-     "MU",
-     "MU255"
-    ],
-    "transit": [
-     "GVA转",
-     "ZRH转"
-    ],
-    "effective": [
-     "2026-11-01"
-    ]
-   },
-   "FMO": {
     "count": 3,
     "airlines": [
-     "CK209",
-     "MU569",
+     "MU",
+     "MU255",
      "LH"
     ],
     "transit": [
-     "AMS转",
-     "CDG转",
+     "GVA转",
+     "ZRH转",
      "FRA转"
     ],
     "effective": [
@@ -8798,21 +8900,34 @@
      "2026-10-26"
     ]
    },
-   "CMB": {
+   "GOT": {
     "count": 2,
     "airlines": [
-     "GF",
-     "MU6017"
+     "CK209",
+     "LH"
     ],
     "transit": [
-     "BAH转",
-     "直达"
+     "AMS转",
+     "FRA转"
     ],
     "effective": [
-     "未注明"
+     "2026-11-01",
+     "2026-10-26"
     ]
    },
-   "SCL": {
+   "NUE": {
+    "count": 1,
+    "airlines": [
+     "CK209"
+    ],
+    "transit": [
+     "AMS转"
+    ],
+    "effective": [
+     "2026-11-01"
+    ]
+   },
+   "PTY": {
     "count": 1,
     "airlines": [
      "GF"
@@ -8824,7 +8939,66 @@
      "未注明"
     ]
    },
-   "TIF": {
+   "STR": {
+    "count": 2,
+    "airlines": [
+     "LH",
+     "CK209"
+    ],
+    "transit": [
+     "FRA转",
+     "AMS转"
+    ],
+    "effective": [
+     "2026-10-26",
+     "2026-11-01"
+    ]
+   },
+   "MFM": {
+    "count": 5,
+    "airlines": [
+     "NX",
+     "FM805",
+     "MU817",
+     "MU239"
+    ],
+    "transit": [
+     "直达",
+     "直飞"
+    ],
+    "effective": [
+     "2027-04-01",
+     "2026-11-19",
+     "2026-11-01"
+    ]
+   },
+   "HAJ": {
+    "count": 2,
+    "airlines": [
+     "CK209",
+     "MU569"
+    ],
+    "transit": [
+     "AMS转",
+     "CDG转"
+    ],
+    "effective": [
+     "2026-11-01"
+    ]
+   },
+   "SJO": {
+    "count": 1,
+    "airlines": [
+     "GF"
+    ],
+    "transit": [
+     "BAH转"
+    ],
+    "effective": [
+     "未注明"
+    ]
+   },
+   "AHB": {
     "count": 1,
     "airlines": [
      "SV"
@@ -8836,7 +9010,22 @@
      "未注明"
     ]
    },
-   "TRS": {
+   "ATH": {
+    "count": 2,
+    "airlines": [
+     "QR",
+     "GF"
+    ],
+    "transit": [
+     "DOH转",
+     "BAH转"
+    ],
+    "effective": [
+     "2026-12-19",
+     "未注明"
+    ]
+   },
+   "TRN": {
     "count": 1,
     "airlines": [
      "LH"
@@ -8872,257 +9061,115 @@
     ],
     "effective": [
      "2026-11-09",
-     "2026-07-09"
+     "2027-07-09"
+    ]
+   },
+   "KUL": {
+    "count": 4,
+    "airlines": [
+     "MH",
+     "VN",
+     "FM863"
+    ],
+    "transit": [
+     "直达",
+     "HAN/SGN转"
+    ],
+    "effective": [
+     "未注明",
+     "2027-01-01",
+     "2027-07-09"
     ]
    },
    "CGK": {
-    "count": 14,
+    "count": 9,
     "airlines": [
      "VN",
-     "CX",
      "MU5069",
-     "GA"
+     "GA",
+     "CX"
     ],
     "transit": [
      "HAN/SGN转",
-     "HKG转",
-     "直达"
+     "直达",
+     "HKG转"
     ],
     "effective": [
-     "2026-07-09",
+     "2027-07-09",
      "未注明",
-     "2027-01-05",
-     "2027-01-01",
-     "2026-12-29"
+     "2027-01-01"
     ]
    },
-   "ZRH": {
-    "count": 9,
+   "ACC": {
+    "count": 1,
     "airlines": [
-     "MU",
-     "LH",
-     "CK209",
-     "MU255"
+     "QR"
     ],
     "transit": [
-     "GVA转",
-     "FRA转",
-     "AMS转",
-     "直达"
+     "DOH转"
     ],
     "effective": [
-     "2026-11-01",
-     "2026-10-26",
-     "未注明",
-     "2027-01-10"
+     "2026-12-19"
     ]
    },
-   "LUX": {
-    "count": 2,
+   "BGW": {
+    "count": 1,
     "airlines": [
-     "CK209",
+     "QR"
+    ],
+    "transit": [
+     "DOH转"
+    ],
+    "effective": [
+     "2026-12-19"
+    ]
+   },
+   "TLL": {
+    "count": 1,
+    "airlines": [
      "LH"
     ],
     "transit": [
-     "AMS转",
      "FRA转"
     ],
     "effective": [
-     "2026-11-01",
      "2026-10-26"
     ]
    },
-   "JFK": {
-    "count": 1,
-    "airlines": [
-     "GF"
-    ],
-    "transit": [
-     "BAH转"
-    ],
-    "effective": [
-     "未注明"
-    ]
-   },
-   "GIG": {
-    "count": 1,
-    "airlines": [
-     "GF"
-    ],
-    "transit": [
-     "BAH转"
-    ],
-    "effective": [
-     "未注明"
-    ]
-   },
-   "MRU": {
+   "KHH": {
     "count": 2,
     "airlines": [
-     "SV",
-     "MU"
-    ],
-    "transit": [
-     "RUH/JED",
-     "MLE转"
-    ],
-    "effective": [
-     "未注明",
-     "2026-06-02"
-    ]
-   },
-   "AMD": {
-    "count": 2,
-    "airlines": [
-     "QR",
      "NX"
     ],
     "transit": [
-     "DOH转",
      "MFM转"
     ],
     "effective": [
-     "2026-12-19",
      "2027-04-01"
     ]
    },
-   "MLH": {
-    "count": 1,
+   "SGN": {
+    "count": 7,
     "airlines": [
-     "LH"
+     "CX",
+     "9G635",
+     "NX",
+     "VN"
     ],
     "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "RNS": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "VCE": {
-    "count": 8,
-    "airlines": [
-     "LH",
-     "MU785",
-     "MU243"
-    ],
-    "transit": [
-     "FRA转",
+     "HKG转",
      "直达",
-     "MXP转"
+     "MFM转"
     ],
     "effective": [
-     "2026-10-26",
      "未注明",
-     "2026-12-17"
+     "2027-01-04",
+     "2026-11-26",
+     "2026-10-01",
+     "2026-12-30"
     ]
    },
-   "NGO": {
-    "count": 1,
-    "airlines": [
-     "MU719"
-    ],
-    "transit": [
-     "直达"
-    ],
-    "effective": [
-     "2026-10-14"
-    ]
-   },
-   "PEN": {
-    "count": 5,
-    "airlines": [
-     "MH",
-     "CK281X"
-    ],
-    "transit": [
-     "KUL 转",
-     "直飞"
-    ],
-    "effective": [
-     "2027-01-01",
-     "未注明",
-     "2026-12-24"
-    ]
-   },
-   "MMX": {
-    "count": 3,
-    "airlines": [
-     "CK209",
-     "LH",
-     "MU707"
-    ],
-    "transit": [
-     "AMS转",
-     "FRA转",
-     "CPH转"
-    ],
-    "effective": [
-     "2026-11-01",
-     "2026-10-26",
-     "2026-11-26"
-    ]
-   },
-   "GUA": {
-    "count": 1,
-    "airlines": [
-     "GF"
-    ],
-    "transit": [
-     "BAH转"
-    ],
-    "effective": [
-     "未注明"
-    ]
-   },
-   "SJJ": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "VLC": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "PQC": {
-    "count": 1,
-    "airlines": [
-     "FM7237"
-    ],
-    "transit": [
-     "直达"
-    ],
-    "effective": [
-     "2027-02-02"
-    ]
-   },
-   "CGN": {
+   "BRE": {
     "count": 2,
     "airlines": [
      "CK209",
@@ -9136,73 +9183,40 @@
      "2026-11-01"
     ]
    },
-   "MMA": {
-    "count": 2,
+   "CMN": {
+    "count": 6,
     "airlines": [
-     "CK209",
-     "MU707"
+     "MU",
+     "QR",
+     "GF",
+     "FM871"
     ],
     "transit": [
-     "AMS转",
-     "CPH转"
+     "MLE转",
+     "DOH转",
+     "BAH转",
+     "直达"
     ],
     "effective": [
-     "2026-11-01",
-     "2026-11-26"
+     "2027-06-02",
+     "2026-12-19",
+     "未注明",
+     "2027-01-08"
     ]
    },
-   "BAH": {
-    "count": 2,
+   "EDI": {
+    "count": 1,
     "airlines": [
-     "GF",
      "QR"
     ],
     "transit": [
-     "直达",
      "DOH转"
     ],
     "effective": [
-     "未注明",
      "2026-12-19"
     ]
    },
-   "LCA": {
-    "count": 1,
-    "airlines": [
-     "GF"
-    ],
-    "transit": [
-     "BAH转"
-    ],
-    "effective": [
-     "未注明"
-    ]
-   },
-   "LIM": {
-    "count": 1,
-    "airlines": [
-     "GF"
-    ],
-    "transit": [
-     "BAH转"
-    ],
-    "effective": [
-     "未注明"
-    ]
-   },
-   "HBE": {
-    "count": 1,
-    "airlines": [
-     "SV"
-    ],
-    "transit": [
-     "RUH/JED"
-    ],
-    "effective": [
-     "未注明"
-    ]
-   },
-   "OPO": {
+   "SNN": {
     "count": 1,
     "airlines": [
      "LH"
@@ -9212,6 +9226,46 @@
     ],
     "effective": [
      "2026-10-26"
+    ]
+   },
+   "ZAG": {
+    "count": 1,
+    "airlines": [
+     "LH"
+    ],
+    "transit": [
+     "FRA转"
+    ],
+    "effective": [
+     "2026-10-26"
+    ]
+   },
+   "DAD": {
+    "count": 5,
+    "airlines": [
+     "VN",
+     "NX"
+    ],
+    "transit": [
+     "HAN/SGN转",
+     "MFM转"
+    ],
+    "effective": [
+     "2027-07-15",
+     "2027-04-01",
+     "未注明"
+    ]
+   },
+   "PUJ": {
+    "count": 1,
+    "airlines": [
+     "GF"
+    ],
+    "transit": [
+     "BAH转"
+    ],
+    "effective": [
+     "未注明"
     ]
    },
    "SWK": {
@@ -9226,69 +9280,31 @@
      "2026-10-26"
     ]
    },
-   "HAJ": {
-    "count": 2,
+   "SYD": {
+    "count": 3,
     "airlines": [
-     "CK209",
-     "MU569"
+     "VN",
+     "MU561"
     ],
     "transit": [
-     "AMS转",
-     "CDG转"
+     "HAN/SGN转",
+     "直达"
     ],
     "effective": [
-     "2026-11-01"
+     "2026-12-30",
+     "未注明"
     ]
    },
-   "STR": {
-    "count": 2,
-    "airlines": [
-     "CK209",
-     "LH"
-    ],
-    "transit": [
-     "AMS转",
-     "FRA转"
-    ],
-    "effective": [
-     "2026-11-01",
-     "2026-10-26"
-    ]
-   },
-   "ABV": {
+   "TIF": {
     "count": 1,
     "airlines": [
-     "QR"
+     "SV"
     ],
     "transit": [
-     "DOH转"
+     "RUH/JED"
     ],
     "effective": [
-     "2026-12-19"
-    ]
-   },
-   "LIS": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "ORK": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
+     "未注明"
     ]
    },
    "SXB": {
@@ -9315,25 +9331,7 @@
      "2026-09-10"
     ]
    },
-   "SYD": {
-    "count": 6,
-    "airlines": [
-     "VN",
-     "MU561",
-     "GA"
-    ],
-    "transit": [
-     "HAN/SGN转",
-     "直达",
-     "CGK(JKT)转"
-    ],
-    "effective": [
-     "2026-12-30",
-     "未注明",
-     "2026-11-01"
-    ]
-   },
-   "LYS": {
+   "MRS": {
     "count": 2,
     "airlines": [
      "MU",
@@ -9348,31 +9346,169 @@
      "2026-10-26"
     ]
    },
-   "HEL": {
+   "TUU": {
     "count": 1,
     "airlines": [
-     "CK209"
+     "SV"
     ],
     "transit": [
-     "AMS转"
+     "RUH/JED"
+    ],
+    "effective": [
+     "未注明"
+    ]
+   },
+   "TLS": {
+    "count": 1,
+    "airlines": [
+     "LH"
+    ],
+    "transit": [
+     "FRA转"
+    ],
+    "effective": [
+     "2026-10-26"
+    ]
+   },
+   "LUX": {
+    "count": 2,
+    "airlines": [
+     "CK209",
+     "MU569"
+    ],
+    "transit": [
+     "AMS转",
+     "CDG转"
     ],
     "effective": [
      "2026-11-01"
     ]
    },
-   "STN": {
-    "count": 1,
+   "MRU": {
+    "count": 2,
     "airlines": [
-     "CK209"
+     "MU",
+     "SV"
     ],
     "transit": [
-     "AMS转"
+     "MLE转",
+     "RUH/JED"
     ],
     "effective": [
-     "2026-11-01"
+     "2027-06-02",
+     "未注明"
     ]
    },
-   "ACC": {
+   "TRS": {
+    "count": 1,
+    "airlines": [
+     "LH"
+    ],
+    "transit": [
+     "FRA转"
+    ],
+    "effective": [
+     "2026-10-26"
+    ]
+   },
+   "KIX": {
+    "count": 3,
+    "airlines": [
+     "NX"
+    ],
+    "transit": [
+     "MFM转"
+    ],
+    "effective": [
+     "2027-04-01"
+    ]
+   },
+   "FUK": {
+    "count": 1,
+    "airlines": [
+     "MU517"
+    ],
+    "transit": [
+     "直达"
+    ],
+    "effective": [
+     "2026-10-14"
+    ]
+   },
+   "PEN": {
+    "count": 5,
+    "airlines": [
+     "MH",
+     "CK281X"
+    ],
+    "transit": [
+     "KUL 转",
+     "直飞"
+    ],
+    "effective": [
+     "2027-01-01",
+     "未注明",
+     "2026-12-24"
+    ]
+   },
+   "JKT": {
+    "count": 6,
+    "airlines": [
+     "VN",
+     "MU5069",
+     "CX",
+     "GA"
+    ],
+    "transit": [
+     "HAN/SGN转",
+     "直达",
+     "HKG转"
+    ],
+    "effective": [
+     "2027-07-09",
+     "未注明"
+    ]
+   },
+   "MMX": {
+    "count": 2,
+    "airlines": [
+     "CK209",
+     "MU707"
+    ],
+    "transit": [
+     "AMS转",
+     "CPH转"
+    ],
+    "effective": [
+     "2026-11-01",
+     "2026-11-26"
+    ]
+   },
+   "JFK": {
+    "count": 1,
+    "airlines": [
+     "GF"
+    ],
+    "transit": [
+     "BAH转"
+    ],
+    "effective": [
+     "未注明"
+    ]
+   },
+   "EZE": {
+    "count": 1,
+    "airlines": [
+     "GF"
+    ],
+    "transit": [
+     "BAH转"
+    ],
+    "effective": [
+     "未注明"
+    ]
+   },
+   "CPT": {
     "count": 1,
     "airlines": [
      "QR"
@@ -9384,7 +9520,268 @@
      "2026-12-19"
     ]
    },
-   "LNZ": {
+   "TSR": {
+    "count": 1,
+    "airlines": [
+     "LH"
+    ],
+    "transit": [
+     "FRA转"
+    ],
+    "effective": [
+     "2026-10-26"
+    ]
+   },
+   "NGO": {
+    "count": 1,
+    "airlines": [
+     "MU719"
+    ],
+    "transit": [
+     "直达"
+    ],
+    "effective": [
+     "2026-10-14"
+    ]
+   },
+   "CGN": {
+    "count": 1,
+    "airlines": [
+     "CK209"
+    ],
+    "transit": [
+     "AMS转"
+    ],
+    "effective": [
+     "2026-11-01"
+    ]
+   },
+   "MMA": {
+    "count": 1,
+    "airlines": [
+     "CK209"
+    ],
+    "transit": [
+     "AMS转"
+    ],
+    "effective": [
+     "2026-11-01"
+    ]
+   },
+   "GIG": {
+    "count": 1,
+    "airlines": [
+     "GF"
+    ],
+    "transit": [
+     "BAH转"
+    ],
+    "effective": [
+     "未注明"
+    ]
+   },
+   "DAM": {
+    "count": 1,
+    "airlines": [
+     "MU"
+    ],
+    "transit": [
+     "MLE转"
+    ],
+    "effective": [
+     "2027-06-02"
+    ]
+   },
+   "SZG": {
+    "count": 1,
+    "airlines": [
+     "LH"
+    ],
+    "transit": [
+     "FRA转"
+    ],
+    "effective": [
+     "2026-10-26"
+    ]
+   },
+   "MEL": {
+    "count": 3,
+    "airlines": [
+     "VN",
+     "GA",
+     "MU737"
+    ],
+    "transit": [
+     "HAN/SGN转",
+     "CGK(JKT)转",
+     "直达"
+    ],
+    "effective": [
+     "2026-12-30",
+     "2026-11-01",
+     "2026-12-23"
+    ]
+   },
+   "BLL": {
+    "count": 2,
+    "airlines": [
+     "CK209",
+     "MU707"
+    ],
+    "transit": [
+     "AMS转",
+     "CPH转"
+    ],
+    "effective": [
+     "2026-11-01",
+     "2026-11-26"
+    ]
+   },
+   "GYD": {
+    "count": 1,
+    "airlines": [
+     "GF"
+    ],
+    "transit": [
+     "BAH转"
+    ],
+    "effective": [
+     "未注明"
+    ]
+   },
+   "BEG": {
+    "count": 2,
+    "airlines": [
+     "QR",
+     "LH"
+    ],
+    "transit": [
+     "DOH转",
+     "FRA转"
+    ],
+    "effective": [
+     "2026-12-19",
+     "2026-10-26"
+    ]
+   },
+   "VLC": {
+    "count": 1,
+    "airlines": [
+     "LH"
+    ],
+    "transit": [
+     "FRA转"
+    ],
+    "effective": [
+     "2026-10-26"
+    ]
+   },
+   "LED": {
+    "count": 2,
+    "airlines": [
+     "MU259"
+    ],
+    "transit": [
+     "直达"
+    ],
+    "effective": [
+     "未注明",
+     "2027-01-01"
+    ]
+   },
+   "BRN": {
+    "count": 2,
+    "airlines": [
+     "MU",
+     "LH"
+    ],
+    "transit": [
+     "GVA转",
+     "FRA转"
+    ],
+    "effective": [
+     "2026-11-01",
+     "2026-10-26"
+    ]
+   },
+   "GUA": {
+    "count": 1,
+    "airlines": [
+     "GF"
+    ],
+    "transit": [
+     "BAH转"
+    ],
+    "effective": [
+     "未注明"
+    ]
+   },
+   "VNO": {
+    "count": 2,
+    "airlines": [
+     "LH",
+     "MU707"
+    ],
+    "transit": [
+     "FRA转",
+     "CPH转"
+    ],
+    "effective": [
+     "2026-10-26",
+     "2026-11-26"
+    ]
+   },
+   "FMO": {
+    "count": 2,
+    "airlines": [
+     "CK209",
+     "MU569"
+    ],
+    "transit": [
+     "AMS转",
+     "CDG转"
+    ],
+    "effective": [
+     "2026-11-01"
+    ]
+   },
+   "LIM": {
+    "count": 1,
+    "airlines": [
+     "GF"
+    ],
+    "transit": [
+     "BAH转"
+    ],
+    "effective": [
+     "未注明"
+    ]
+   },
+   "PQC": {
+    "count": 1,
+    "airlines": [
+     "FM7237"
+    ],
+    "transit": [
+     "直达"
+    ],
+    "effective": [
+     "2027-02-02"
+    ]
+   },
+   "MST": {
+    "count": 1,
+    "airlines": [
+     "CK209"
+    ],
+    "transit": [
+     "AMS转"
+    ],
+    "effective": [
+     "2026-11-01"
+    ]
+   },
+   "ORY": {
     "count": 1,
     "airlines": [
      "LH"
@@ -9408,183 +9805,6 @@
      "2026-10-26"
     ]
    },
-   "TLL": {
-    "count": 2,
-    "airlines": [
-     "LH",
-     "MU707"
-    ],
-    "transit": [
-     "FRA转",
-     "CPH转"
-    ],
-    "effective": [
-     "2026-10-26",
-     "2026-11-26"
-    ]
-   },
-   "MEL": {
-    "count": 4,
-    "airlines": [
-     "VN",
-     "MU737"
-    ],
-    "transit": [
-     "HAN/SGN转",
-     "直达"
-    ],
-    "effective": [
-     "2026-12-30",
-     "未注明",
-     "2026-12-23"
-    ]
-   },
-   "BER": {
-    "count": 4,
-    "airlines": [
-     "CK209",
-     "MU569",
-     "LH",
-     "QR"
-    ],
-    "transit": [
-     "AMS转",
-     "CDG转",
-     "FRA转",
-     "DOH转"
-    ],
-    "effective": [
-     "2026-11-01",
-     "2026-10-26",
-     "2026-12-19"
-    ]
-   },
-   "AGP": {
-    "count": 1,
-    "airlines": [
-     "QR"
-    ],
-    "transit": [
-     "DOH转"
-    ],
-    "effective": [
-     "2026-12-19"
-    ]
-   },
-   "OTP": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "TLS": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "BLL": {
-    "count": 3,
-    "airlines": [
-     "CK209",
-     "LH",
-     "MU707"
-    ],
-    "transit": [
-     "AMS转",
-     "FRA转",
-     "CPH转"
-    ],
-    "effective": [
-     "2026-11-01",
-     "2026-10-26",
-     "2026-11-26"
-    ]
-   },
-   "IST": {
-    "count": 1,
-    "airlines": [
-     "GF"
-    ],
-    "transit": [
-     "BAH转"
-    ],
-    "effective": [
-     "未注明"
-    ]
-   },
-   "LEJ": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "NCE": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "GOT": {
-    "count": 1,
-    "airlines": [
-     "CK209"
-    ],
-    "transit": [
-     "AMS转"
-    ],
-    "effective": [
-     "2026-11-01"
-    ]
-   },
-   "SJO": {
-    "count": 1,
-    "airlines": [
-     "GF"
-    ],
-    "transit": [
-     "BAH转"
-    ],
-    "effective": [
-     "未注明"
-    ]
-   },
-   "TUU": {
-    "count": 1,
-    "airlines": [
-     "SV"
-    ],
-    "transit": [
-     "RUH/JED"
-    ],
-    "effective": [
-     "未注明"
-    ]
-   },
    "PAD": {
     "count": 1,
     "airlines": [
@@ -9597,148 +9817,19 @@
      "2026-10-26"
     ]
    },
-   "TRN": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "BRN": {
-    "count": 1,
-    "airlines": [
-     "MU"
-    ],
-    "transit": [
-     "GVA转"
-    ],
-    "effective": [
-     "2026-11-01"
-    ]
-   },
-   "BRE": {
-    "count": 3,
-    "airlines": [
-     "CK209",
-     "MU569",
-     "LH"
-    ],
-    "transit": [
-     "AMS转",
-     "CDG转",
-     "FRA转"
-    ],
-    "effective": [
-     "2026-11-01",
-     "2026-10-26"
-    ]
-   },
-   "EZE": {
-    "count": 1,
-    "airlines": [
-     "GF"
-    ],
-    "transit": [
-     "BAH转"
-    ],
-    "effective": [
-     "未注明"
-    ]
-   },
-   "DAM": {
-    "count": 1,
-    "airlines": [
-     "MU"
-    ],
-    "transit": [
-     "MLE转"
-    ],
-    "effective": [
-     "2026-06-02"
-    ]
-   },
-   "ALG": {
-    "count": 1,
-    "airlines": [
-     "QR"
-    ],
-    "transit": [
-     "DOH转"
-    ],
-    "effective": [
-     "2026-12-19"
-    ]
-   },
-   "BOG": {
-    "count": 1,
-    "airlines": [
-     "QR"
-    ],
-    "transit": [
-     "DOH转"
-    ],
-    "effective": [
-     "2026-12-19"
-    ]
-   },
    "DPS": {
     "count": 2,
     "airlines": [
-     "GA",
-     "MU5029"
-    ],
-    "transit": [
-     "CGK(JKT)转",
-     "直达"
-    ],
-    "effective": [
-     "2026-09-21",
-     "2026-10-19"
-    ]
-   },
-   "BCN": {
-    "count": 7,
-    "airlines": [
-     "MU249",
-     "QR"
+     "MU5029",
+     "GA"
     ],
     "transit": [
      "直达",
-     "DOH转"
+     "CGK(JKT)转"
     ],
     "effective": [
-     "未注明",
-     "2026-12-19",
-     "2027-01-06"
-    ]
-   },
-   "GOA": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "CCS": {
-    "count": 1,
-    "airlines": [
-     "QR"
-    ],
-    "transit": [
-     "DOH转"
-    ],
-    "effective": [
-     "2026-12-19"
+     "2026-10-19",
+     "2026-09-21"
     ]
    },
    "BNE": {
@@ -9754,7 +9845,7 @@
      "2026-12-25"
     ]
    },
-   "BEG": {
+   "GLA": {
     "count": 1,
     "airlines": [
      "LH"
@@ -9766,20 +9857,7 @@
      "2026-10-26"
     ]
    },
-   "AKL": {
-    "count": 4,
-    "airlines": [
-     "MU779"
-    ],
-    "transit": [
-     "直达"
-    ],
-    "effective": [
-     "2026-12-27",
-     "未注明"
-    ]
-   },
-   "EMA": {
+   "LNZ": {
     "count": 1,
     "airlines": [
      "LH"
@@ -9789,175 +9867,6 @@
     ],
     "effective": [
      "2026-10-26"
-    ]
-   },
-   "BEY": {
-    "count": 1,
-    "airlines": [
-     "QR"
-    ],
-    "transit": [
-     "DOH转"
-    ],
-    "effective": [
-     "2026-12-19"
-    ]
-   },
-   "DRS": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "DAR": {
-    "count": 1,
-    "airlines": [
-     "QR"
-    ],
-    "transit": [
-     "DOH转"
-    ],
-    "effective": [
-     "2026-12-19"
-    ]
-   },
-   "BFS": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "DUB": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "CCU": {
-    "count": 1,
-    "airlines": [
-     "QR"
-    ],
-    "transit": [
-     "DOH转"
-    ],
-    "effective": [
-     "2026-12-19"
-    ]
-   },
-   "BHX": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "BIO": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "EDI": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "COK": {
-    "count": 1,
-    "airlines": [
-     "QR"
-    ],
-    "transit": [
-     "DOH转"
-    ],
-    "effective": [
-     "2026-12-19"
-    ]
-   },
-   "ADL": {
-    "count": 2,
-    "airlines": [
-     "MU781"
-    ],
-    "transit": [
-     "直达"
-    ],
-    "effective": [
-     "2026-12-17",
-     "未注明"
-    ]
-   },
-   "BLQ": {
-    "count": 1,
-    "airlines": [
-     "LH"
-    ],
-    "transit": [
-     "FRA转"
-    ],
-    "effective": [
-     "2026-10-26"
-    ]
-   },
-   "BGW": {
-    "count": 1,
-    "airlines": [
-     "QR"
-    ],
-    "transit": [
-     "DOH转"
-    ],
-    "effective": [
-     "2026-12-19"
-    ]
-   },
-   "CPT": {
-    "count": 1,
-    "airlines": [
-     "QR"
-    ],
-    "transit": [
-     "DOH转"
-    ],
-    "effective": [
-     "2026-12-19"
     ]
    },
    "BOD": {
@@ -9984,16 +9893,52 @@
      "2026-10-26"
     ]
    },
-   "SRG": {
+   "ORK": {
     "count": 1,
     "airlines": [
-     "GA"
+     "LH"
     ],
     "transit": [
-     "CGK(JKT)转"
+     "FRA转"
     ],
     "effective": [
-     "2026-09-21"
+     "2026-10-26"
+    ]
+   },
+   "AKL": {
+    "count": 1,
+    "airlines": [
+     "MU779"
+    ],
+    "transit": [
+     "直达"
+    ],
+    "effective": [
+     "未注明"
+    ]
+   },
+   "ADL": {
+    "count": 1,
+    "airlines": [
+     "MU781"
+    ],
+    "transit": [
+     "直达"
+    ],
+    "effective": [
+     "未注明"
+    ]
+   },
+   "ABZ": {
+    "count": 1,
+    "airlines": [
+     "LH"
+    ],
+    "transit": [
+     "FRA转"
+    ],
+    "effective": [
+     "2026-10-26"
     ]
    },
    "BTS": {
@@ -10020,28 +9965,16 @@
      "2026-10-26"
     ]
    },
-   "BSR": {
+   "LEJ": {
     "count": 1,
     "airlines": [
-     "QR"
+     "LH"
     ],
     "transit": [
-     "DOH转"
+     "FRA转"
     ],
     "effective": [
-     "2026-12-19"
-    ]
-   },
-   "SUB": {
-    "count": 1,
-    "airlines": [
-     "GA"
-    ],
-    "transit": [
-     "CGK(JKT)转"
-    ],
-    "effective": [
-     "2026-09-21"
+     "2026-10-26"
     ]
    }
   }

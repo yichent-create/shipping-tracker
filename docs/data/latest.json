@@ -17,10 +17,8 @@
    "time": "2026-12-31 05:57"
   },
   "drewry": {
-   "ok": false,
-   "time": "2027-01-01 00:15",
-   "error": "ValueError: HTTP 429（最终地址 https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry）",
-   "last_ok": "2026-12-24 08:11"
+   "ok": true,
+   "time": "2027-01-01 20:30"
   },
   "terminals": {
    "ok": true,
@@ -40,7 +38,7 @@
   },
   "kpl": {
    "ok": true,
-   "time": "2027-01-01 00:17"
+   "time": "2027-01-01 20:32"
   },
   "quotes": {
    "ok": true,
@@ -389,19 +387,19 @@
  },
  "drewry": {
   "url": "https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry",
-  "title": "Drewry - Service Expertise - World Container Index - 17 Dec",
-  "period": "2026-12-17",
-  "composite": 4609.0,
+  "title": "Drewry - Service Expertise - World Container Index - 31 Dec",
+  "period": "2026-12-31",
+  "composite": 4924.0,
   "routes": {
-   "上海 → 鹿特丹": 4869.0,
-   "上海 → 热那亚": 6670.0,
-   "上海 → 洛杉矶": 6316.0,
-   "上海 → 纽约": 7660.0
+   "On Shanghai → 鹿特丹": 5331.0,
+   "上海 → 热那亚": 7120.0,
+   "上海 → 纽约": 8132.0,
+   "上海 → 洛杉矶": 6735.0
   },
   "commentary": [
-   "The Drewry World Container Index (WCI), the benchmark widely referenced by procurement teams, rose 6% to $4,609 per 40ft container this week, recording its third consecutive weekly increase. The increase was mainly driven by rising rates on the Asia–Europe trade routes amid strengthening demand.",
-   "On the Asia-Europe/Med trade route, spot rates from Shanghai to Rotterdam and Shanghai to Genoa increased 15% to $4,869 and $6,670 per 40ft container, respectively, following the implementation of carrier surcharges. According to Drewry’s Container Capacity Insight , only one blank sailing has been announced for next week, down from three this week, indicating an increase in effective capacity. Meanwhile, demand is strengthening due to cargo frontloading ahead of the Chinese New Year (CNY) and the Asia–Europe contract season. Since carriers have announced higher FAK rates and PSS for January, Drewry expects rates to increase further in the coming weeks.",
-   "On the Transpacific trade route, rates from Shanghai to Los Angeles fell 3% to $6,316 per 40ft container, while those from Shanghai to New York increased 4% to $7,660 per 40ft container. According to Drewry's Container Capacity Insight , six blank sailings (2 USEC, 4 USWC) have been announced for next week, unchanged from this week. While the number of announced blank sailings remains stable, capacity has been increasing on USEC routes and decreasing on USWC routes. Nevertheless, strong consumer demand and cargo frontloading ahead of the proposed tariff changes by the Trump administration are expected to support import volumes at US ports. Drewry expects rates to remain broadly stable next week."
+   "The Drewry World Container Index (WCI), the benchmark widely referenced by procurement teams, increased 7% to $4,924 per 40ft container this week and reached its highest level since September 2024. The increase was mainly due to rising rates on the Asia–Europe/Med and Transpacific trade routes.",
+   "On the Asia-Europe/Med trade route, spot rates continue to rise. On Shanghai to Rotterdam, rates increased 9% to $5,331 per 40ft container, and those on Shanghai to Genoa rose 7% to $7,120 per 40ft container. According to Drewry’s Container Capacity Insight, three blank sailings have been announced for next week, the same as this week, indicating stable effective capacity. Carriers have announced higher FAK rates and peak season surcharges (PSS) for January, as the Asia–Europe contract season continues and demand strengthens ahead of the Chinese New Year (CNY). Hence, Drewry expects rates to increase further in the next week.",
+   "On the Transpacific trade route, rates from Shanghai to New York rose 6% to $8,132 per 40ft container and those from Shanghai to Los Angeles increased 7% to $6,735 per 40ft container. According to Drewry's Container Capacity Insight, four blank sailings have been announced for next week, down from seven this week, indicating increasing capacity. Carriers are raising capacity amid strong demand ahead of the CNY and extension of US tariffs until July 2027. Drewry expects rates to increase further next week."
   ]
  },
  "schedules": {
@@ -454,7 +452,7 @@
    "马士基 Maersk"
   ]
  },
- "updated_at": "2027-01-01 00:17",
+ "updated_at": "2027-01-01 20:32",
  "sino": {
   "url": "https://www.sino-shipping.com/lane-tracker/latest.json",
   "page": "https://www.sino-shipping.com/zh/lane-tracker/",
@@ -6967,7 +6965,7 @@
   "pages": 20,
   "truncated": true,
   "currency": "未注明",
-  "fetched": "2027-01-01 00:17",
+  "fetched": "2027-01-01 20:32",
   "publish_prices": false,
   "total": 600,
   "by_pod": {

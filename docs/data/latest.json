@@ -17,8 +17,10 @@
    "time": "2026-12-31 05:57"
   },
   "drewry": {
-   "ok": true,
-   "time": "2027-01-01 20:30"
+   "ok": false,
+   "time": "2027-01-02 13:50",
+   "error": "ValueError: HTTP 429（最终地址 https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry）",
+   "last_ok": "2027-01-01 20:30"
   },
   "terminals": {
    "ok": true,
@@ -38,7 +40,7 @@
   },
   "kpl": {
    "ok": true,
-   "time": "2027-01-01 20:32"
+   "time": "2027-01-02 13:52"
   },
   "quotes": {
    "ok": true,
@@ -452,7 +454,7 @@
    "马士基 Maersk"
   ]
  },
- "updated_at": "2027-01-01 20:32",
+ "updated_at": "2027-01-02 13:52",
  "sino": {
   "url": "https://www.sino-shipping.com/lane-tracker/latest.json",
   "page": "https://www.sino-shipping.com/zh/lane-tracker/",
@@ -6965,7 +6967,7 @@
   "pages": 20,
   "truncated": true,
   "currency": "未注明",
-  "fetched": "2027-01-01 20:32",
+  "fetched": "2027-01-02 13:52",
   "publish_prices": false,
   "total": 600,
   "by_pod": {
